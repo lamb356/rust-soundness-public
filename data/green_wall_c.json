@@ -1,0 +1,4870 @@
+{
+  "category_counts": {
+    "assoc_gat_item_bound": 1,
+    "assoc_item_bound_chain": 3,
+    "assoc_structural_shrinking": 1,
+    "coinductive_auto_trait": 13,
+    "mixed_inductive_coinductive": 3,
+    "negative_auto_coexistence": 3,
+    "opaque_alias_bound": 4
+  },
+  "count": 28,
+  "data_sha256": "38a3378fc39490316edaf31c6bbae33abc9693351be51d161f2a7bc8f069ee46",
+  "entries": [
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family1_recursive_adt_auto",
+      "id": "gwc_01_rec_node_send",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_01_rec_node_send",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "wf_node",
+            "kind": "wf",
+            "ty": {
+              "kind": "adt",
+              "name": "Node"
+            }
+          },
+          {
+            "expect": "hold",
+            "id": "node_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Node"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "val",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Node"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Node"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct Node {\n    val: i32,\n    next: Option<Box<Node>>,\n}\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    let tail = Node { val: 2, next: None };\n    let head = Node { val: 1, next: Some(Box::new(tail)) };\n    assert_eq!(head.val, 1);\n    assert_eq!(head.next.as_ref().unwrap().val, 2);\n    require_send::<Node>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Productive coinduction along built-in ADT field decomposition for Send with i32 payload.",
+      "title": "Recursive struct Node { val: i32, next: Option<Box<Node>> } satisfies Send",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct Node {\n    val: i32,\n    next: Option<Box<Node>>,\n}\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    let tail = Node { val: 2, next: None };\n    let head = Node { val: 1, next: Some(Box::new(tail)) };\n    assert_eq!(head.val, 1);\n    assert_eq!(head.next.as_ref().unwrap().val, 2);\n    require_send::<Node>();\n}\n",
+      "verbatim_sha256": "2531d3b048beed1fcaee1233714004ad8d06733af36c1b17dcf1f80e962928b9",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family1_recursive_adt_auto",
+      "id": "gwc_02_rec_tree_sync",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_02_rec_tree_sync",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "wf_tree",
+            "kind": "wf",
+            "ty": {
+              "kind": "adt",
+              "name": "Tree"
+            }
+          },
+          {
+            "expect": "hold",
+            "id": "tree_sync",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Tree"
+            },
+            "trait": "Sync"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "val",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              },
+              {
+                "name": "left",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Tree"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              },
+              {
+                "name": "right",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Tree"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Tree"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sync"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct Tree {\n    val: bool,\n    left: Option<Box<Tree>>,\n    right: Option<Box<Tree>>,\n}\n\nfn require_sync<T: Sync>() {}\n\nfn main() {\n    let leaf_l = Tree { val: true, left: None, right: None };\n    let leaf_r = Tree { val: false, left: None, right: None };\n    let root = Tree {\n        val: true,\n        left: Some(Box::new(leaf_l)),\n        right: Some(Box::new(leaf_r)),\n    };\n    assert!(root.val);\n    assert!(root.left.as_ref().unwrap().val);\n    assert!(!root.right.as_ref().unwrap().val);\n    require_sync::<Tree>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Two-branch recursive ADT verifying guarded WF and productive coinduction for Sync.",
+      "title": "Recursive binary Tree { val: bool, left, right } satisfies Sync",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct Tree {\n    val: bool,\n    left: Option<Box<Tree>>,\n    right: Option<Box<Tree>>,\n}\n\nfn require_sync<T: Sync>() {}\n\nfn main() {\n    let leaf_l = Tree { val: true, left: None, right: None };\n    let leaf_r = Tree { val: false, left: None, right: None };\n    let root = Tree {\n        val: true,\n        left: Some(Box::new(leaf_l)),\n        right: Some(Box::new(leaf_r)),\n    };\n    assert!(root.val);\n    assert!(root.left.as_ref().unwrap().val);\n    assert!(!root.right.as_ref().unwrap().val);\n    require_sync::<Tree>();\n}\n",
+      "verbatim_sha256": "0ab634d836e7ea8e225d76e1afffb108dddd42dc38841468de1e25be34b86b7b",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family1_recursive_adt_auto",
+      "id": "gwc_03_rec_generic_list_send",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_03_rec_generic_list_send",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "trait": "Send"
+                }
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "expect": "hold",
+            "id": "list_generic_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "List"
+            },
+            "trait": "Send"
+          },
+          {
+            "expect": "hold",
+            "id": "list_i32_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "List"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "head",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              },
+              {
+                "name": "tail",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "args": [
+                                {
+                                  "kind": "ty",
+                                  "ty": {
+                                    "kind": "param",
+                                    "name": "T"
+                                  }
+                                }
+                              ],
+                              "kind": "adt",
+                              "name": "List"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "List"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct List<T> {\n    head: T,\n    tail: Option<Box<List<T>>>,\n}\n\nfn require_send<T: Send>() {}\nfn check_generic<T: Send>() {\n    require_send::<List<T>>();\n}\n\nfn main() {\n    let xs = List {\n        head: 10i32,\n        tail: Some(Box::new(List { head: 20i32, tail: None })),\n    };\n    assert_eq!(xs.head + xs.tail.as_ref().unwrap().head, 30);\n    check_generic::<i32>();\n    require_send::<List<bool>>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Parametric recursive ADT with param-env T: Send bound combined with productive ADT cycle.",
+      "title": "Generic recursive List<T: Send> satisfies Send generically and at List<i32>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct List<T> {\n    head: T,\n    tail: Option<Box<List<T>>>,\n}\n\nfn require_send<T: Send>() {}\nfn check_generic<T: Send>() {\n    require_send::<List<T>>();\n}\n\nfn main() {\n    let xs = List {\n        head: 10i32,\n        tail: Some(Box::new(List { head: 20i32, tail: None })),\n    };\n    assert_eq!(xs.head + xs.tail.as_ref().unwrap().head, 30);\n    check_generic::<i32>();\n    require_send::<List<bool>>();\n}\n",
+      "verbatim_sha256": "44e58baa2ad0a652c2917478a2e4896da5192bde5d566c198995792114bd4750",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family1_recursive_adt_auto",
+      "id": "gwc_04_rec_borrowed_node_send_unpin",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_04_rec_borrowed_node_send_unpin",
+        "obligations": [
+          {
+            "env": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "expect": "hold",
+            "id": "wf_refnode",
+            "kind": "wf",
+            "ty": {
+              "args": [
+                {
+                  "kind": "lt",
+                  "lt": "'a"
+                }
+              ],
+              "kind": "adt",
+              "name": "RefNode"
+            }
+          },
+          {
+            "env": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "expect": "hold",
+            "id": "refnode_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "lt",
+                  "lt": "'a"
+                }
+              ],
+              "kind": "adt",
+              "name": "RefNode"
+            },
+            "trait": "Send"
+          },
+          {
+            "env": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "expect": "hold",
+            "id": "refnode_unpin",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "lt",
+                  "lt": "'a"
+                }
+              ],
+              "kind": "adt",
+              "name": "RefNode"
+            },
+            "trait": "Unpin"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "val",
+                "ty": {
+                  "inner": {
+                    "kind": "prim",
+                    "name": "i32"
+                  },
+                  "kind": "ref",
+                  "lt": "'a"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "args": [
+                                {
+                                  "kind": "lt",
+                                  "lt": "'a"
+                                }
+                              ],
+                              "kind": "adt",
+                              "name": "RefNode"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "name": "RefNode"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          },
+          {
+            "name": "Unpin"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct RefNode<'a> {\n    val: &'a i32,\n    next: Option<Box<RefNode<'a>>>,\n}\n\nfn require_send_unpin<T: Send + Unpin>() {}\n\nfn main() {\n    let x = 7i32;\n    let y = 9i32;\n    let n2 = RefNode { val: &y, next: None };\n    let n1 = RefNode { val: &x, next: Some(Box::new(n2)) };\n    assert_eq!(*n1.val + *n1.next.as_ref().unwrap().val, 16);\n    require_send_unpin::<RefNode<'_>>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Recursive ADT carrying a lifetime parameter and &'a i32 payload; checks guarded WF and Send/Unpin.",
+      "title": "Recursive RefNode<'a> { val: &'a i32, next: Option<Box<RefNode<'a>>> } satisfies Send and Unpin",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct RefNode<'a> {\n    val: &'a i32,\n    next: Option<Box<RefNode<'a>>>,\n}\n\nfn require_send_unpin<T: Send + Unpin>() {}\n\nfn main() {\n    let x = 7i32;\n    let y = 9i32;\n    let n2 = RefNode { val: &y, next: None };\n    let n1 = RefNode { val: &x, next: Some(Box::new(n2)) };\n    assert_eq!(*n1.val + *n1.next.as_ref().unwrap().val, 16);\n    require_send_unpin::<RefNode<'_>>();\n}\n",
+      "verbatim_sha256": "499a6ed467247436f34a264ff9f000d5b5d09be093ab430730ee1120af00b3e5",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family1_recursive_adt_auto",
+      "id": "gwc_05_rec_enum_freeze_send",
+      "ir": {
+        "enums": [
+          {
+            "name": "Expr",
+            "variants": [
+              {
+                "fields": [
+                  {
+                    "name": "n",
+                    "ty": {
+                      "kind": "prim",
+                      "name": "i32"
+                    }
+                  }
+                ],
+                "name": "Lit"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "b",
+                    "ty": {
+                      "kind": "prim",
+                      "name": "bool"
+                    }
+                  }
+                ],
+                "name": "Flag"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "adt",
+                            "name": "Expr"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  }
+                ],
+                "name": "Neg"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "a",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "adt",
+                            "name": "Expr"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  },
+                  {
+                    "name": "b",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "adt",
+                            "name": "Expr"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  }
+                ],
+                "name": "Add"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_05_rec_enum_freeze_send",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "expr_freeze",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Expr"
+            },
+            "trait": "Freeze"
+          },
+          {
+            "expect": "hold",
+            "id": "expr_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Expr"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Freeze"
+          },
+          {
+            "name": "Send"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(freeze)]\n\nuse std::marker::Freeze;\n\nenum Expr {\n    Lit(i32),\n    Flag(bool),\n    Neg(Box<Expr>),\n    Add(Box<Expr>, Box<Expr>),\n}\n\nfn eval(e: &Expr) -> i32 {\n    match e {\n        Expr::Lit(n) => *n,\n        Expr::Flag(b) => if *b { 1 } else { 0 },\n        Expr::Neg(x) => -eval(x),\n        Expr::Add(a, b) => eval(a) + eval(b),\n    }\n}\n\nfn require_freeze_send<T: Freeze + Send>() {}\n\nfn main() {\n    let e = Expr::Add(\n        Box::new(Expr::Lit(5)),\n        Box::new(Expr::Neg(Box::new(Expr::Flag(true)))),\n    );\n    assert_eq!(eval(&e), 4);\n    require_freeze_send::<Expr>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Recursive enum with primitive and boxed recursive variants proving Freeze and Send.",
+      "title": "Multi-variant recursive enum Expr satisfies Freeze and Send",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(freeze)]\n\nuse std::marker::Freeze;\n\nenum Expr {\n    Lit(i32),\n    Flag(bool),\n    Neg(Box<Expr>),\n    Add(Box<Expr>, Box<Expr>),\n}\n\nfn eval(e: &Expr) -> i32 {\n    match e {\n        Expr::Lit(n) => *n,\n        Expr::Flag(b) => if *b { 1 } else { 0 },\n        Expr::Neg(x) => -eval(x),\n        Expr::Add(a, b) => eval(a) + eval(b),\n    }\n}\n\nfn require_freeze_send<T: Freeze + Send>() {}\n\nfn main() {\n    let e = Expr::Add(\n        Box::new(Expr::Lit(5)),\n        Box::new(Expr::Neg(Box::new(Expr::Flag(true)))),\n    );\n    assert_eq!(eval(&e), 4);\n    require_freeze_send::<Expr>();\n}\n",
+      "verbatim_sha256": "f26f81e5968397222c11c49d1fc24f8cd8898ca281b61e441869b8ea9eced9ec",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family2_mutual_recursive_adt",
+      "id": "gwc_06_mutual_even_odd_send",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_06_mutual_even_odd_send",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "even_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Even"
+            },
+            "trait": "Send"
+          },
+          {
+            "expect": "hold",
+            "id": "odd_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Odd"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Odd"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Even"
+          },
+          {
+            "fields": [
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Even"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Odd"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct Even {\n    next: Option<Box<Odd>>,\n}\n\nstruct Odd {\n    next: Option<Box<Even>>,\n}\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    let e0 = Even { next: None };\n    let o1 = Odd { next: Some(Box::new(e0)) };\n    let e2 = Even { next: Some(Box::new(o1)) };\n    assert!(e2.next.as_ref().unwrap().next.is_some());\n    require_send::<Even>();\n    require_send::<Odd>();\n}\n",
+      "rust_flags": [],
+      "source_note": "2-cycle mutual ADT recursion verifying productive coinduction across distinct ADT heads.",
+      "title": "Mutually recursive Even <-> Odd structs satisfy Send",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct Even {\n    next: Option<Box<Odd>>,\n}\n\nstruct Odd {\n    next: Option<Box<Even>>,\n}\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    let e0 = Even { next: None };\n    let o1 = Odd { next: Some(Box::new(e0)) };\n    let e2 = Even { next: Some(Box::new(o1)) };\n    assert!(e2.next.as_ref().unwrap().next.is_some());\n    require_send::<Even>();\n    require_send::<Odd>();\n}\n",
+      "verbatim_sha256": "b517b3e81c406c4075bc7f3b459d6d922c1a24017b29f6774e2dad9f31005028",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family2_mutual_recursive_adt",
+      "id": "gwc_07_mutual_3cycle_abc_sync",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_07_mutual_3cycle_abc_sync",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "a_sync",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "A"
+            },
+            "trait": "Sync"
+          },
+          {
+            "expect": "hold",
+            "id": "b_sync",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "B"
+            },
+            "trait": "Sync"
+          },
+          {
+            "expect": "hold",
+            "id": "c_sync",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "C"
+            },
+            "trait": "Sync"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "b",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "B"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "A"
+          },
+          {
+            "fields": [
+              {
+                "name": "flag",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              },
+              {
+                "name": "c",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "C"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "B"
+          },
+          {
+            "fields": [
+              {
+                "name": "a",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "A"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "C"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sync"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct A {\n    v: i32,\n    b: Option<Box<B>>,\n}\n\nstruct B {\n    flag: bool,\n    c: Option<Box<C>>,\n}\n\nstruct C {\n    a: Option<Box<A>>,\n}\n\nfn require_sync<T: Sync>() {}\n\nfn main() {\n    let a0 = A { v: 1, b: None };\n    let c0 = C { a: Some(Box::new(a0)) };\n    let b0 = B { flag: true, c: Some(Box::new(c0)) };\n    let a1 = A { v: 2, b: Some(Box::new(b0)) };\n    assert_eq!(a1.v, 2);\n    assert!(a1.b.as_ref().unwrap().flag);\n    assert_eq!(a1.b.as_ref().unwrap().c.as_ref().unwrap().a.as_ref().unwrap().v, 1);\n    require_sync::<A>();\n    require_sync::<B>();\n    require_sync::<C>();\n}\n",
+      "rust_flags": [],
+      "source_note": "3-node ADT cycle verifying multi-hop CycleStack productivity tracking for Sync.",
+      "title": "Three-way mutually recursive A -> B -> C -> A satisfies Sync",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct A {\n    v: i32,\n    b: Option<Box<B>>,\n}\n\nstruct B {\n    flag: bool,\n    c: Option<Box<C>>,\n}\n\nstruct C {\n    a: Option<Box<A>>,\n}\n\nfn require_sync<T: Sync>() {}\n\nfn main() {\n    let a0 = A { v: 1, b: None };\n    let c0 = C { a: Some(Box::new(a0)) };\n    let b0 = B { flag: true, c: Some(Box::new(c0)) };\n    let a1 = A { v: 2, b: Some(Box::new(b0)) };\n    assert_eq!(a1.v, 2);\n    assert!(a1.b.as_ref().unwrap().flag);\n    assert_eq!(a1.b.as_ref().unwrap().c.as_ref().unwrap().a.as_ref().unwrap().v, 1);\n    require_sync::<A>();\n    require_sync::<B>();\n    require_sync::<C>();\n}\n",
+      "verbatim_sha256": "0b8c5e60f35fb1bf068fef2b1f36be5fd77fc21e184a5b289e35bf331dedfe7e",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family2_mutual_recursive_adt",
+      "id": "gwc_08_mutual_enum_expr_stmt_send",
+      "ir": {
+        "enums": [
+          {
+            "name": "Expr",
+            "variants": [
+              {
+                "fields": [
+                  {
+                    "name": "n",
+                    "ty": {
+                      "kind": "prim",
+                      "name": "i32"
+                    }
+                  }
+                ],
+                "name": "Val"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "s",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "adt",
+                            "name": "Stmt"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  }
+                ],
+                "name": "Block"
+              }
+            ]
+          },
+          {
+            "name": "Stmt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "Empty"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "e",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "adt",
+                            "name": "Expr"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  }
+                ],
+                "name": "Eval"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "a",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "adt",
+                            "name": "Stmt"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  },
+                  {
+                    "name": "b",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "adt",
+                            "name": "Stmt"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  }
+                ],
+                "name": "Seq"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_08_mutual_enum_expr_stmt_send",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "expr_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Expr"
+            },
+            "trait": "Send"
+          },
+          {
+            "expect": "hold",
+            "id": "stmt_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Stmt"
+            },
+            "trait": "Send"
+          },
+          {
+            "expect": "hold",
+            "id": "expr_unpin",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Expr"
+            },
+            "trait": "Unpin"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          },
+          {
+            "name": "Unpin"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nenum Expr {\n    Val(i32),\n    Block(Box<Stmt>),\n}\n\nenum Stmt {\n    Empty,\n    Eval(Box<Expr>),\n    Seq(Box<Stmt>, Box<Stmt>),\n}\n\nfn score_expr(e: &Expr) -> i32 {\n    match e {\n        Expr::Val(n) => *n,\n        Expr::Block(s) => score_stmt(s),\n    }\n}\n\nfn score_stmt(s: &Stmt) -> i32 {\n    match s {\n        Stmt::Empty => 0,\n        Stmt::Eval(e) => score_expr(e),\n        Stmt::Seq(a, b) => score_stmt(a) + score_stmt(b),\n    }\n}\n\nfn require_send_unpin<T: Send + Unpin>() {}\n\nfn main() {\n    let st = Stmt::Seq(\n        Box::new(Stmt::Eval(Box::new(Expr::Val(3)))),\n        Box::new(Stmt::Eval(Box::new(Expr::Block(Box::new(Stmt::Empty))))),\n    );\n    assert_eq!(score_stmt(&st), 3);\n    require_send_unpin::<Expr>();\n    require_send_unpin::<Stmt>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Mutually recursive multi-variant enums exercising productive coinduction over nested enum fields.",
+      "title": "Mutually recursive enums Expr <-> Stmt satisfy Send and Unpin",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nenum Expr {\n    Val(i32),\n    Block(Box<Stmt>),\n}\n\nenum Stmt {\n    Empty,\n    Eval(Box<Expr>),\n    Seq(Box<Stmt>, Box<Stmt>),\n}\n\nfn score_expr(e: &Expr) -> i32 {\n    match e {\n        Expr::Val(n) => *n,\n        Expr::Block(s) => score_stmt(s),\n    }\n}\n\nfn score_stmt(s: &Stmt) -> i32 {\n    match s {\n        Stmt::Empty => 0,\n        Stmt::Eval(e) => score_expr(e),\n        Stmt::Seq(a, b) => score_stmt(a) + score_stmt(b),\n    }\n}\n\nfn require_send_unpin<T: Send + Unpin>() {}\n\nfn main() {\n    let st = Stmt::Seq(\n        Box::new(Stmt::Eval(Box::new(Expr::Val(3)))),\n        Box::new(Stmt::Eval(Box::new(Expr::Block(Box::new(Stmt::Empty))))),\n    );\n    assert_eq!(score_stmt(&st), 3);\n    require_send_unpin::<Expr>();\n    require_send_unpin::<Stmt>();\n}\n",
+      "verbatim_sha256": "df10c37922066e5f2a14a87f572e143a7dd6c9f88e9d3c04cf86d2a672f97a5d",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family2_mutual_recursive_adt",
+      "id": "gwc_09_mutual_generic_ping_pong_send",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_09_mutual_generic_ping_pong_send",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "trait": "Send"
+                }
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "expect": "hold",
+            "id": "ping_generic_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Ping"
+            },
+            "trait": "Send"
+          },
+          {
+            "expect": "hold",
+            "id": "pong_bool_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pong"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "item",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "args": [
+                                {
+                                  "kind": "ty",
+                                  "ty": {
+                                    "kind": "param",
+                                    "name": "T"
+                                  }
+                                }
+                              ],
+                              "kind": "adt",
+                              "name": "Pong"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Ping"
+          },
+          {
+            "fields": [
+              {
+                "name": "item",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "args": [
+                                {
+                                  "kind": "ty",
+                                  "ty": {
+                                    "kind": "param",
+                                    "name": "T"
+                                  }
+                                }
+                              ],
+                              "kind": "adt",
+                              "name": "Ping"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Pong"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct Ping<T> {\n    item: T,\n    next: Option<Box<Pong<T>>>,\n}\n\nstruct Pong<T> {\n    item: T,\n    next: Option<Box<Ping<T>>>,\n}\n\nfn require_send<T: Send>() {}\nfn check_generic<T: Send>() {\n    require_send::<Ping<T>>();\n    require_send::<Pong<T>>();\n}\n\nfn main() {\n    let p = Ping {\n        item: true,\n        next: Some(Box::new(Pong { item: false, next: None })),\n    };\n    assert!(p.item);\n    assert!(!p.next.as_ref().unwrap().item);\n    check_generic::<bool>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Generic 2-cycle ADTs combining param-env assumption T: Send with mutual productive coinduction.",
+      "title": "Generic mutually recursive Ping<T> <-> Pong<T> satisfies Send when T: Send",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct Ping<T> {\n    item: T,\n    next: Option<Box<Pong<T>>>,\n}\n\nstruct Pong<T> {\n    item: T,\n    next: Option<Box<Ping<T>>>,\n}\n\nfn require_send<T: Send>() {}\nfn check_generic<T: Send>() {\n    require_send::<Ping<T>>();\n    require_send::<Pong<T>>();\n}\n\nfn main() {\n    let p = Ping {\n        item: true,\n        next: Some(Box::new(Pong { item: false, next: None })),\n    };\n    assert!(p.item);\n    assert!(!p.next.as_ref().unwrap().item);\n    check_generic::<bool>();\n}\n",
+      "verbatim_sha256": "264eed6d4f3a3bce38ff359b636a4383efe8b9f6b9f26b3400dcd497ffcd42b2",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family3_custom_and_manual_auto",
+      "id": "gwc_10_custom_auto_mark_rec_node",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_10_custom_auto_mark_rec_node",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "node_auto",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Node"
+            },
+            "trait": "AutoMark"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Node"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Node"
+          }
+        ],
+        "traits": [
+          {
+            "name": "AutoMark"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(auto_traits)]\n\nauto trait AutoMark {}\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\nfn require_auto<T: AutoMark>() {}\n\nfn main() {\n    let n = Node {\n        v: 42,\n        next: Some(Box::new(Node { v: 1, next: None })),\n    };\n    assert_eq!(n.v + n.next.as_ref().unwrap().v, 43);\n    require_auto::<Node>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests strict rust_ir_v1 Auto* marker trait recognition with productive ADT coinduction.",
+      "title": "Custom marker auto trait AutoMark satisfied by recursive Node",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(auto_traits)]\n\nauto trait AutoMark {}\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\nfn require_auto<T: AutoMark>() {}\n\nfn main() {\n    let n = Node {\n        v: 42,\n        next: Some(Box::new(Node { v: 1, next: None })),\n    };\n    assert_eq!(n.v + n.next.as_ref().unwrap().v, 43);\n    require_auto::<Node>();\n}\n",
+      "verbatim_sha256": "4b5d70a1173160ac7b4277d48cad349832e42cdbad9c43901e3bdfedc32abb2d",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family3_custom_and_manual_auto",
+      "id": "gwc_11_custom_auto_tag_tree",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Tree",
+            "variants": [
+              {
+                "fields": [
+                  {
+                    "name": "v",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Leaf"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "l",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "args": [
+                              {
+                                "kind": "ty",
+                                "ty": {
+                                  "kind": "param",
+                                  "name": "T"
+                                }
+                              }
+                            ],
+                            "kind": "adt",
+                            "name": "Tree"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  },
+                  {
+                    "name": "r",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "args": [
+                              {
+                                "kind": "ty",
+                                "ty": {
+                                  "kind": "param",
+                                  "name": "T"
+                                }
+                              }
+                            ],
+                            "kind": "adt",
+                            "name": "Tree"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Box"
+                    }
+                  }
+                ],
+                "name": "Branch"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_11_custom_auto_tag_tree",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "trait": "AutoTag"
+                }
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "expect": "hold",
+            "id": "tree_generic_tag",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Tree"
+            },
+            "trait": "AutoTag"
+          },
+          {
+            "expect": "hold",
+            "id": "tree_i32_tag",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Tree"
+            },
+            "trait": "AutoTag"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          }
+        ],
+        "traits": [
+          {
+            "name": "AutoTag"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(auto_traits)]\n\nauto trait AutoTag {}\n\nenum Tree<T> {\n    Leaf(T),\n    Branch(Box<Tree<T>>, Box<Tree<T>>),\n}\n\nfn require_tag<T: AutoTag>() {}\nfn check_tree<T: AutoTag>() {\n    require_tag::<Tree<T>>();\n}\n\nfn main() {\n    let t = Tree::Branch(Box::new(Tree::Leaf(1i32)), Box::new(Tree::Leaf(2i32)));\n    match t {\n        Tree::Branch(a, b) => match (*a, *b) {\n            (Tree::Leaf(x), Tree::Leaf(y)) => assert_eq!(x + y, 3),\n            _ => unreachable!(),\n        },\n        Tree::Leaf(_) => unreachable!(),\n    }\n    check_tree::<i32>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests Auto* marker trait on generic recursive enum both parametrically and concretely.",
+      "title": "Custom marker auto trait AutoTag satisfied by generic recursive enum Tree<T>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(auto_traits)]\n\nauto trait AutoTag {}\n\nenum Tree<T> {\n    Leaf(T),\n    Branch(Box<Tree<T>>, Box<Tree<T>>),\n}\n\nfn require_tag<T: AutoTag>() {}\nfn check_tree<T: AutoTag>() {\n    require_tag::<Tree<T>>();\n}\n\nfn main() {\n    let t = Tree::Branch(Box::new(Tree::Leaf(1i32)), Box::new(Tree::Leaf(2i32)));\n    match t {\n        Tree::Branch(a, b) => match (*a, *b) {\n            (Tree::Leaf(x), Tree::Leaf(y)) => assert_eq!(x + y, 3),\n            _ => unreachable!(),\n        },\n        Tree::Leaf(_) => unreachable!(),\n    }\n    check_tree::<i32>();\n}\n",
+      "verbatim_sha256": "9af0b7675ab5f6cd81d928dcc0ad8b97a8e4cd71e891123286f4b3689bae1b13",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family3_custom_and_manual_auto",
+      "id": "gwc_12_manual_unpin_concrete_wrapper",
+      "ir": {
+        "impls": [
+          {
+            "id": "neg_pinned_unpin",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "PinnedCell"
+            },
+            "trait": "Unpin"
+          },
+          {
+            "id": "pos_safe_unpin",
+            "self_ty": {
+              "kind": "adt",
+              "name": "SafeUnpin"
+            },
+            "trait": "Unpin"
+          }
+        ],
+        "name": "gwc_12_manual_unpin_concrete_wrapper",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_unpin",
+            "kind": "check_coherence",
+            "trait": "Unpin"
+          },
+          {
+            "expect": "hold",
+            "id": "safe_unpin",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "SafeUnpin"
+            },
+            "trait": "Unpin"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "val",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "PinnedCell"
+          },
+          {
+            "fields": [
+              {
+                "name": "inner",
+                "ty": {
+                  "kind": "adt",
+                  "name": "PinnedCell"
+                }
+              }
+            ],
+            "name": "SafeUnpin"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Unpin"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nuse std::marker::PhantomPinned;\n\nstruct PinnedCell {\n    val: i32,\n    _pin: PhantomPinned,\n}\n\nstruct SafeUnpin {\n    inner: PinnedCell,\n}\n\nimpl Unpin for SafeUnpin {}\n\nfn require_unpin<T: Unpin>() {}\n\nfn main() {\n    let s = SafeUnpin {\n        inner: PinnedCell { val: 11, _pin: PhantomPinned },\n    };\n    assert_eq!(s.inner.val, 11);\n    require_unpin::<SafeUnpin>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive contrast to #149743: non-cyclic manual auto-trait impl succeeds inductively (0 cycles).",
+      "title": "Valid non-cyclic manual impl Unpin for SafeUnpin wrapping !Unpin PinnedCell",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nuse std::marker::PhantomPinned;\n\nstruct PinnedCell {\n    val: i32,\n    _pin: PhantomPinned,\n}\n\nstruct SafeUnpin {\n    inner: PinnedCell,\n}\n\nimpl Unpin for SafeUnpin {}\n\nfn require_unpin<T: Unpin>() {}\n\nfn main() {\n    let s = SafeUnpin {\n        inner: PinnedCell { val: 11, _pin: PhantomPinned },\n    };\n    assert_eq!(s.inner.val, 11);\n    require_unpin::<SafeUnpin>();\n}\n",
+      "verbatim_sha256": "2d2f48880cc21e3dbdd63b80a5e58becbc79339e0f3a1451d6a111630efd919e",
+      "wall": "C"
+    },
+    {
+      "category": "coinductive_auto_trait",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family3_custom_and_manual_auto",
+      "id": "gwc_13_manual_auto_generic_acyclic_wrapper",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "id": "neg_raw",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "Raw"
+            },
+            "trait": "AutoMark"
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "pos_safebox",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "SafeBox"
+            },
+            "trait": "AutoMark",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "AutoMark"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_13_manual_auto_generic_acyclic_wrapper",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_auto",
+            "kind": "check_coherence",
+            "trait": "AutoMark"
+          },
+          {
+            "expect": "hold",
+            "id": "safebox_i32",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "SafeBox"
+            },
+            "trait": "AutoMark"
+          },
+          {
+            "expect": "hold",
+            "id": "safebox_node",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "adt",
+                    "name": "Node"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "SafeBox"
+            },
+            "trait": "AutoMark"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "Raw"
+          },
+          {
+            "fields": [
+              {
+                "name": "raw",
+                "ty": {
+                  "kind": "adt",
+                  "name": "Raw"
+                }
+              },
+              {
+                "name": "val",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "SafeBox"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Node"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Node"
+          }
+        ],
+        "traits": [
+          {
+            "name": "AutoMark"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(auto_traits, negative_impls)]\n\nauto trait AutoMark {}\n\nstruct Raw(i32);\nimpl !AutoMark for Raw {}\n\nstruct SafeBox<T> {\n    raw: Raw,\n    val: T,\n}\n\nimpl<T: AutoMark> AutoMark for SafeBox<T> {}\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\nfn require_auto<T: AutoMark>() {}\n\nfn main() {\n    let b = SafeBox {\n        raw: Raw(5),\n        val: Node { v: 9, next: None },\n    };\n    assert_eq!(b.raw.0 + b.val.v, 14);\n    assert!(b.val.next.is_none());\n    require_auto::<SafeBox<i32>>();\n    require_auto::<SafeBox<Node>>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Combines inductive manual auto-trait impl (resets CycleStack) with fresh productive coinduction on T=Node.",
+      "title": "Valid non-cyclic manual impl<T: AutoMark> AutoMark for SafeBox<T> instantiated at recursive Node",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(auto_traits, negative_impls)]\n\nauto trait AutoMark {}\n\nstruct Raw(i32);\nimpl !AutoMark for Raw {}\n\nstruct SafeBox<T> {\n    raw: Raw,\n    val: T,\n}\n\nimpl<T: AutoMark> AutoMark for SafeBox<T> {}\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\nfn require_auto<T: AutoMark>() {}\n\nfn main() {\n    let b = SafeBox {\n        raw: Raw(5),\n        val: Node { v: 9, next: None },\n    };\n    assert_eq!(b.raw.0 + b.val.v, 14);\n    assert!(b.val.next.is_none());\n    require_auto::<SafeBox<i32>>();\n    require_auto::<SafeBox<Node>>();\n}\n",
+      "verbatim_sha256": "c479c6888f5db9e09201d566879addc42d7f2da23904488fc743459ae7024f2c",
+      "wall": "C"
+    },
+    {
+      "category": "opaque_alias_bound",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family4_acyclic_opaque_bounds",
+      "id": "gwc_14_opaque_single_and_super",
+      "ir": {
+        "impls": [
+          {
+            "id": "base_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Base"
+          },
+          {
+            "id": "sub_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Sub"
+          }
+        ],
+        "name": "gwc_14_opaque_single_and_super",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "op_sub",
+            "kind": "trait_bound",
+            "self_ty": {
+              "bounds": [
+                {
+                  "trait": "Sub"
+                }
+              ],
+              "kind": "opaque",
+              "name": "Op1"
+            },
+            "trait": "Sub"
+          },
+          {
+            "expect": "hold",
+            "id": "op_base",
+            "kind": "trait_bound",
+            "self_ty": {
+              "bounds": [
+                {
+                  "trait": "Sub"
+                }
+              ],
+              "kind": "opaque",
+              "name": "Op1"
+            },
+            "trait": "Base"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Base"
+          },
+          {
+            "name": "Sub",
+            "supertraits": [
+              {
+                "trait": "Base"
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Base {\n    fn base(&self) -> i32;\n}\n\ntrait Sub: Base {}\n\nimpl Base for i32 {\n    fn base(&self) -> i32 { *self }\n}\n\nimpl Sub for i32 {}\n\nfn make_sub() -> impl Sub {\n    7i32\n}\n\nfn use_base<T: Base>(x: &T) -> i32 {\n    x.base()\n}\n\nfn main() {\n    let v = make_sub();\n    assert_eq!(use_base(&v), 7);\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive contrast to #109387: non-cyclic opaque alias bound and supertrait elaboration.",
+      "title": "Single acyclic opaque impl Sub proves Sub and supertrait Base via alias bound",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Base {\n    fn base(&self) -> i32;\n}\n\ntrait Sub: Base {}\n\nimpl Base for i32 {\n    fn base(&self) -> i32 { *self }\n}\n\nimpl Sub for i32 {}\n\nfn make_sub() -> impl Sub {\n    7i32\n}\n\nfn use_base<T: Base>(x: &T) -> i32 {\n    x.base()\n}\n\nfn main() {\n    let v = make_sub();\n    assert_eq!(use_base(&v), 7);\n}\n",
+      "verbatim_sha256": "7d652c11a88a5cbedc3abdc9c9f7684ec3cab362c61628198394129d0d4207b3",
+      "wall": "C"
+    },
+    {
+      "category": "opaque_alias_bound",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family4_acyclic_opaque_bounds",
+      "id": "gwc_15_opaque_chained_depth2",
+      "ir": {
+        "impls": [
+          {
+            "id": "mark_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Mark"
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "mark_wrap",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Mark",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Mark"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_15_opaque_chained_depth2",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "wrap_op1_mark",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "bounds": [
+                      {
+                        "trait": "Mark"
+                      }
+                    ],
+                    "kind": "opaque",
+                    "name": "Op1"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Mark"
+          },
+          {
+            "expect": "hold",
+            "id": "op2_mark",
+            "kind": "trait_bound",
+            "self_ty": {
+              "bounds": [
+                {
+                  "trait": "Mark"
+                }
+              ],
+              "kind": "opaque",
+              "name": "Op2"
+            },
+            "trait": "Mark"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Mark"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn mark(&self) -> i32;\n}\n\nstruct Wrap<T>(T);\n\nimpl Mark for i32 {\n    fn mark(&self) -> i32 { *self }\n}\n\nimpl<T: Mark> Mark for Wrap<T> {\n    fn mark(&self) -> i32 { self.0.mark() + 1 }\n}\n\nfn inner_op() -> impl Mark {\n    10i32\n}\n\nfn outer_op() -> impl Mark {\n    Wrap(inner_op())\n}\n\nfn main() {\n    let o = outer_op();\n    assert_eq!(o.mark(), 11);\n}\n",
+      "rust_flags": [],
+      "source_note": "Non-cyclic two-stage opaque chain where outer wrapper delegates to inner opaque alias bound.",
+      "title": "Chained depth-2 acyclic opaque Wrap<impl Mark> satisfies Mark",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn mark(&self) -> i32;\n}\n\nstruct Wrap<T>(T);\n\nimpl Mark for i32 {\n    fn mark(&self) -> i32 { *self }\n}\n\nimpl<T: Mark> Mark for Wrap<T> {\n    fn mark(&self) -> i32 { self.0.mark() + 1 }\n}\n\nfn inner_op() -> impl Mark {\n    10i32\n}\n\nfn outer_op() -> impl Mark {\n    Wrap(inner_op())\n}\n\nfn main() {\n    let o = outer_op();\n    assert_eq!(o.mark(), 11);\n}\n",
+      "verbatim_sha256": "c3abff61b80c92de6afb62b344f98db190eea710cb63a50fa73004ab81652a33",
+      "wall": "C"
+    },
+    {
+      "category": "opaque_alias_bound",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family4_acyclic_opaque_bounds",
+      "id": "gwc_16_opaque_with_assoc_item_bound",
+      "ir": {
+        "impls": [
+          {
+            "id": "mark_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Item",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ],
+            "id": "prod_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Producer"
+          }
+        ],
+        "name": "gwc_16_opaque_with_assoc_item_bound",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "wf_op_item",
+            "kind": "wf",
+            "ty": {
+              "assoc": "Item",
+              "kind": "proj",
+              "self_ty": {
+                "bounds": [
+                  {
+                    "trait": "Producer"
+                  }
+                ],
+                "kind": "opaque",
+                "name": "ProdOp"
+              },
+              "trait": "Producer"
+            }
+          },
+          {
+            "expect": "hold",
+            "id": "op_item_mark",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "Item",
+              "kind": "proj",
+              "self_ty": {
+                "bounds": [
+                  {
+                    "trait": "Producer"
+                  }
+                ],
+                "kind": "opaque",
+                "name": "ProdOp"
+              },
+              "trait": "Producer"
+            },
+            "trait": "Mark"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Item",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Producer"
+                    },
+                    "trait": "Mark"
+                  }
+                ],
+                "name": "Item"
+              }
+            ],
+            "name": "Producer"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn flag(&self) -> bool;\n}\n\ntrait Producer {\n    type Item: Mark;\n    fn produce(&self) -> Self::Item;\n}\n\nimpl Mark for bool {\n    fn flag(&self) -> bool { *self }\n}\n\nimpl Producer for i32 {\n    type Item = bool;\n    fn produce(&self) -> bool { *self > 0 }\n}\n\nfn make_prod() -> impl Producer {\n    5i32\n}\n\nfn check_item<P: Producer>(p: &P) -> bool {\n    let it: P::Item = p.produce();\n    it.flag()\n}\n\nfn main() {\n    let p = make_prod();\n    assert!(check_item(&p));\n}\n",
+      "rust_flags": [],
+      "source_note": "Combines opaque alias bound with acyclic associated-type item-bound elaboration.",
+      "title": "Acyclic opaque impl Producer proves <Op as Producer>::Item: Mark via item bound",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn flag(&self) -> bool;\n}\n\ntrait Producer {\n    type Item: Mark;\n    fn produce(&self) -> Self::Item;\n}\n\nimpl Mark for bool {\n    fn flag(&self) -> bool { *self }\n}\n\nimpl Producer for i32 {\n    type Item = bool;\n    fn produce(&self) -> bool { *self > 0 }\n}\n\nfn make_prod() -> impl Producer {\n    5i32\n}\n\nfn check_item<P: Producer>(p: &P) -> bool {\n    let it: P::Item = p.produce();\n    it.flag()\n}\n\nfn main() {\n    let p = make_prod();\n    assert!(check_item(&p));\n}\n",
+      "verbatim_sha256": "2e4723a4434767f0038b16c3ce4c6a9c64731b38f99ff500ae24bb03525d48b0",
+      "wall": "C"
+    },
+    {
+      "category": "opaque_alias_bound",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family4_acyclic_opaque_bounds",
+      "id": "gwc_17_opaque_with_outlives",
+      "ir": {
+        "impls": [
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "mark_ref",
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "Mark"
+          }
+        ],
+        "name": "gwc_17_opaque_with_outlives",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "a": "'a",
+                  "b": "'b",
+                  "kind": "outlives_lt"
+                }
+              ],
+              "lifetimes": [
+                "'a",
+                "'b"
+              ]
+            },
+            "expect": "hold",
+            "id": "op_outlives",
+            "kind": "outlives_ty",
+            "lt": "'b",
+            "ty": {
+              "bounds": [
+                {
+                  "trait": "Mark"
+                }
+              ],
+              "kind": "opaque",
+              "name": "RefOp",
+              "outlives": [
+                "'a"
+              ]
+            }
+          },
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "a": "'a",
+                  "b": "'b",
+                  "kind": "outlives_lt"
+                }
+              ],
+              "lifetimes": [
+                "'a",
+                "'b"
+              ]
+            },
+            "expect": "hold",
+            "id": "wf_ref_op",
+            "kind": "wf",
+            "ty": {
+              "inner": {
+                "bounds": [
+                  {
+                    "trait": "Mark"
+                  }
+                ],
+                "kind": "opaque",
+                "name": "RefOp",
+                "outlives": [
+                  "'a"
+                ]
+              },
+              "kind": "ref",
+              "lt": "'b"
+            }
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Mark"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn get(&self) -> i32;\n}\n\nimpl<'a> Mark for &'a i32 {\n    fn get(&self) -> i32 { **self }\n}\n\nfn make_ref<'a>(x: &'a i32) -> impl Mark + 'a {\n    x\n}\n\nfn borrow_shorter<'a: 'b, 'b, T: Mark + 'a>(x: &'b T) -> i32 {\n    x.get()\n}\n\nfn main() {\n    let v = 99i32;\n    let op = make_ref(&v);\n    assert_eq!(borrow_shorter(&op), 99);\n}\n",
+      "rust_flags": [],
+      "source_note": "Exercises opaque outlives bounds and reference WF without cyclic alias justification.",
+      "title": "Acyclic opaque impl Mark + 'a satisfies outlives 'b and &'b Op WF when 'a: 'b",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn get(&self) -> i32;\n}\n\nimpl<'a> Mark for &'a i32 {\n    fn get(&self) -> i32 { **self }\n}\n\nfn make_ref<'a>(x: &'a i32) -> impl Mark + 'a {\n    x\n}\n\nfn borrow_shorter<'a: 'b, 'b, T: Mark + 'a>(x: &'b T) -> i32 {\n    x.get()\n}\n\nfn main() {\n    let v = 99i32;\n    let op = make_ref(&v);\n    assert_eq!(borrow_shorter(&op), 99);\n}\n",
+      "verbatim_sha256": "08338227f11ef4304f3184d86cab0c4593ca2ea930a41fe299304e755ba5a9b6",
+      "wall": "C"
+    },
+    {
+      "category": "assoc_item_bound_chain",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family5_acyclic_assoc_chains",
+      "id": "gwc_18_assoc_chain_depth2",
+      "ir": {
+        "impls": [
+          {
+            "id": "leaf_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Leaf"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "id": "step2_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "Step2"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ],
+            "id": "step1_unit",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Step1"
+          }
+        ],
+        "name": "gwc_18_assoc_chain_depth2",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "trait": "Step1"
+                }
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "expect": "hold",
+            "id": "chain2_generic",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "Out",
+              "kind": "proj",
+              "self_ty": {
+                "assoc": "Out",
+                "kind": "proj",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Step1"
+              },
+              "trait": "Step2"
+            },
+            "trait": "Leaf"
+          },
+          {
+            "assoc": "Out",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "id": "chain2_norm",
+            "kind": "normalize",
+            "self_ty": {
+              "assoc": "Out",
+              "kind": "proj",
+              "self_ty": {
+                "kind": "prim",
+                "name": "unit"
+              },
+              "trait": "Step1"
+            },
+            "trait": "Step2"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Leaf"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Step2"
+                    },
+                    "trait": "Leaf"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "Step2"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Step1"
+                    },
+                    "trait": "Step2"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "Step1"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Leaf {\n    fn leaf(&self) -> i32;\n}\n\ntrait Step2 {\n    type Out: Leaf;\n}\n\ntrait Step1 {\n    type Out: Step2;\n}\n\nimpl Leaf for i32 {\n    fn leaf(&self) -> i32 { *self }\n}\n\nimpl Step2 for bool {\n    type Out = i32;\n}\n\nimpl Step1 for () {\n    type Out = bool;\n}\n\nfn require_leaf<T: Leaf>() {}\nfn check_chain<T: Step1>() {\n    require_leaf::<<<T as Step1>::Out as Step2>::Out>();\n}\n\nfn main() {\n    let x: <<() as Step1>::Out as Step2>::Out = 42i32;\n    assert_eq!(x.leaf(), 42);\n    check_chain::<()>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive contrast to #135011/#135246: acyclic 2-hop item-bound chain and normalization.",
+      "title": "Acyclic associated-type item-bound chain of depth 2 (Step1 -> Step2 -> Leaf)",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Leaf {\n    fn leaf(&self) -> i32;\n}\n\ntrait Step2 {\n    type Out: Leaf;\n}\n\ntrait Step1 {\n    type Out: Step2;\n}\n\nimpl Leaf for i32 {\n    fn leaf(&self) -> i32 { *self }\n}\n\nimpl Step2 for bool {\n    type Out = i32;\n}\n\nimpl Step1 for () {\n    type Out = bool;\n}\n\nfn require_leaf<T: Leaf>() {}\nfn check_chain<T: Step1>() {\n    require_leaf::<<<T as Step1>::Out as Step2>::Out>();\n}\n\nfn main() {\n    let x: <<() as Step1>::Out as Step2>::Out = 42i32;\n    assert_eq!(x.leaf(), 42);\n    check_chain::<()>();\n}\n",
+      "verbatim_sha256": "a56a6ba21f904e7f93606eb1329ce24605063a92959f5aefe7cfdec9362122eb",
+      "wall": "C"
+    },
+    {
+      "category": "assoc_item_bound_chain",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family5_acyclic_assoc_chains",
+      "id": "gwc_19_assoc_chain_depth3",
+      "ir": {
+        "impls": [
+          {
+            "id": "leaf_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Leaf"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "id": "s3_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "Step3"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ],
+            "id": "s2_unit",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Step2"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "assoc": "Out",
+                  "kind": "proj",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "trait": "Step2"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "s1_blanket",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Step1",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Step2"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_19_assoc_chain_depth3",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "trait": "Step1"
+                }
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "expect": "hold",
+            "id": "chain3_generic",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "Out",
+              "kind": "proj",
+              "self_ty": {
+                "assoc": "Out",
+                "kind": "proj",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Step1"
+              },
+              "trait": "Step3"
+            },
+            "trait": "Leaf"
+          },
+          {
+            "assoc": "Out",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "id": "chain3_norm",
+            "kind": "normalize",
+            "self_ty": {
+              "assoc": "Out",
+              "kind": "proj",
+              "self_ty": {
+                "kind": "prim",
+                "name": "unit"
+              },
+              "trait": "Step1"
+            },
+            "trait": "Step3"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Leaf"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Step3"
+                    },
+                    "trait": "Leaf"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "Step3"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Step2"
+                    },
+                    "trait": "Step3"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "Step2"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Step1"
+                    },
+                    "trait": "Step3"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "Step1"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Leaf {}\ntrait Step3 { type Out: Leaf; }\ntrait Step2 { type Out: Step3; }\ntrait Step1 { type Out: Step3; }\n\nimpl Leaf for i32 {}\nimpl Step3 for bool { type Out = i32; }\nimpl Step2 for () { type Out = bool; }\nimpl<T: Step2> Step1 for T {\n    type Out = <T as Step2>::Out;\n}\n\nfn require_leaf<T: Leaf>() {}\nfn check_chain<T: Step1>() {\n    require_leaf::<<<T as Step1>::Out as Step3>::Out>();\n}\n\nfn main() {\n    let x: <<() as Step1>::Out as Step3>::Out = 7i32;\n    assert_eq!(x, 7);\n    check_chain::<()>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests acyclic AssocDepGraph delegation Step1::Out = <T as Step2>::Out -> Step3 -> Leaf.",
+      "title": "Acyclic associated-type chain of depth 3 with projection RHS delegation",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Leaf {}\ntrait Step3 { type Out: Leaf; }\ntrait Step2 { type Out: Step3; }\ntrait Step1 { type Out: Step3; }\n\nimpl Leaf for i32 {}\nimpl Step3 for bool { type Out = i32; }\nimpl Step2 for () { type Out = bool; }\nimpl<T: Step2> Step1 for T {\n    type Out = <T as Step2>::Out;\n}\n\nfn require_leaf<T: Leaf>() {}\nfn check_chain<T: Step1>() {\n    require_leaf::<<<T as Step1>::Out as Step3>::Out>();\n}\n\nfn main() {\n    let x: <<() as Step1>::Out as Step3>::Out = 7i32;\n    assert_eq!(x, 7);\n    check_chain::<()>();\n}\n",
+      "verbatim_sha256": "315eeaff4d8dc525de92decd559375f97b7f30a660b10e12088b42ae58206834",
+      "wall": "C"
+    },
+    {
+      "category": "assoc_item_bound_chain",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family5_acyclic_assoc_chains",
+      "id": "gwc_20_assoc_chain_depth4",
+      "ir": {
+        "impls": [
+          {
+            "id": "leaf_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Leaf"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "D",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "id": "t4_s4",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S4"
+            },
+            "trait": "T4"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "C",
+                "ty": {
+                  "kind": "adt",
+                  "name": "S4"
+                }
+              }
+            ],
+            "id": "t3_s3",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S3"
+            },
+            "trait": "T3"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "B",
+                "ty": {
+                  "kind": "adt",
+                  "name": "S3"
+                }
+              }
+            ],
+            "id": "t2_s2",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S2"
+            },
+            "trait": "T2"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "A",
+                "ty": {
+                  "kind": "adt",
+                  "name": "S2"
+                }
+              }
+            ],
+            "id": "t1_s1",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S1"
+            },
+            "trait": "T1"
+          }
+        ],
+        "name": "gwc_20_assoc_chain_depth4",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "X"
+                  },
+                  "trait": "T1"
+                }
+              ],
+              "types": [
+                "X"
+              ]
+            },
+            "expect": "hold",
+            "id": "depth4_generic",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "D",
+              "kind": "proj",
+              "self_ty": {
+                "assoc": "C",
+                "kind": "proj",
+                "self_ty": {
+                  "assoc": "B",
+                  "kind": "proj",
+                  "self_ty": {
+                    "assoc": "A",
+                    "kind": "proj",
+                    "self_ty": {
+                      "kind": "param",
+                      "name": "X"
+                    },
+                    "trait": "T1"
+                  },
+                  "trait": "T2"
+                },
+                "trait": "T3"
+              },
+              "trait": "T4"
+            },
+            "trait": "Leaf"
+          },
+          {
+            "assoc": "D",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "id": "depth4_norm",
+            "kind": "normalize",
+            "self_ty": {
+              "assoc": "C",
+              "kind": "proj",
+              "self_ty": {
+                "assoc": "B",
+                "kind": "proj",
+                "self_ty": {
+                  "assoc": "A",
+                  "kind": "proj",
+                  "self_ty": {
+                    "kind": "adt",
+                    "name": "S1"
+                  },
+                  "trait": "T1"
+                },
+                "trait": "T2"
+              },
+              "trait": "T3"
+            },
+            "trait": "T4"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "S1"
+          },
+          {
+            "name": "S2"
+          },
+          {
+            "name": "S3"
+          },
+          {
+            "name": "S4"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Leaf"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "D",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "T4"
+                    },
+                    "trait": "Leaf"
+                  }
+                ],
+                "name": "D"
+              }
+            ],
+            "name": "T4"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "C",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "T3"
+                    },
+                    "trait": "T4"
+                  }
+                ],
+                "name": "C"
+              }
+            ],
+            "name": "T3"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "B",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "T2"
+                    },
+                    "trait": "T3"
+                  }
+                ],
+                "name": "B"
+              }
+            ],
+            "name": "T2"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "A",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "T1"
+                    },
+                    "trait": "T2"
+                  }
+                ],
+                "name": "A"
+              }
+            ],
+            "name": "T1"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Leaf {}\ntrait T4 { type D: Leaf; }\ntrait T3 { type C: T4; }\ntrait T2 { type B: T3; }\ntrait T1 { type A: T2; }\n\nstruct S1;\nstruct S2;\nstruct S3;\nstruct S4;\n\nimpl Leaf for i32 {}\nimpl T4 for S4 { type D = i32; }\nimpl T3 for S3 { type C = S4; }\nimpl T2 for S2 { type B = S3; }\nimpl T1 for S1 { type A = S2; }\n\nfn require_leaf<T: Leaf>() {}\nfn check_depth4<X: T1>() {\n    require_leaf::<\n        <<<<X as T1>::A as T2>::B as T3>::C as T4>::D\n    >();\n}\n\nfn main() {\n    let _ = (S1, S2, S3, S4);\n    let v: <<<<S1 as T1>::A as T2>::B as T3>::C as T4>::D = 123i32;\n    assert_eq!(v, 123);\n    check_depth4::<S1>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Verifies BoundedItemBoundElab preserves deep 4-hop acyclic item-bound chains without truncation.",
+      "title": "Acyclic associated-type item-bound chain of depth 4 (T1 -> T2 -> T3 -> T4 -> Leaf)",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Leaf {}\ntrait T4 { type D: Leaf; }\ntrait T3 { type C: T4; }\ntrait T2 { type B: T3; }\ntrait T1 { type A: T2; }\n\nstruct S1;\nstruct S2;\nstruct S3;\nstruct S4;\n\nimpl Leaf for i32 {}\nimpl T4 for S4 { type D = i32; }\nimpl T3 for S3 { type C = S4; }\nimpl T2 for S2 { type B = S3; }\nimpl T1 for S1 { type A = S2; }\n\nfn require_leaf<T: Leaf>() {}\nfn check_depth4<X: T1>() {\n    require_leaf::<\n        <<<<X as T1>::A as T2>::B as T3>::C as T4>::D\n    >();\n}\n\nfn main() {\n    let _ = (S1, S2, S3, S4);\n    let v: <<<<S1 as T1>::A as T2>::B as T3>::C as T4>::D = 123i32;\n    assert_eq!(v, 123);\n    check_depth4::<S1>();\n}\n",
+      "verbatim_sha256": "068c9bb8dfbf8c9a72ae10145adadf7340a9edcf231ab77f41fd185a74e33a0b",
+      "wall": "C"
+    },
+    {
+      "category": "assoc_structural_shrinking",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family5_acyclic_assoc_chains",
+      "id": "gwc_21_assoc_structural_shrinking_wrap",
+      "ir": {
+        "impls": [
+          {
+            "id": "mark_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "id": "tr_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "assoc": "Assoc",
+                  "kind": "proj",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "trait": "Tr"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_wrap",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Tr",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Tr"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_21_assoc_structural_shrinking_wrap",
+        "obligations": [
+          {
+            "assoc": "Assoc",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "id": "norm_wrap2",
+            "kind": "normalize",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "prim",
+                          "name": "i32"
+                        }
+                      }
+                    ],
+                    "kind": "adt",
+                    "name": "Wrap"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Tr"
+          },
+          {
+            "expect": "hold",
+            "id": "mark_wrap2",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "Assoc",
+              "kind": "proj",
+              "self_ty": {
+                "args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "prim",
+                            "name": "i32"
+                          }
+                        }
+                      ],
+                      "kind": "adt",
+                      "name": "Wrap"
+                    }
+                  }
+                ],
+                "kind": "adt",
+                "name": "Wrap"
+              },
+              "trait": "Tr"
+            },
+            "trait": "Mark"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Tr"
+                    },
+                    "trait": "Mark"
+                  }
+                ],
+                "name": "Assoc"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn tag(&self) -> i32;\n}\n\nimpl Mark for i32 {\n    fn tag(&self) -> i32 { *self }\n}\n\ntrait Tr {\n    type Assoc: Mark;\n}\n\nstruct Wrap<T>(T);\n\nimpl Tr for i32 {\n    type Assoc = i32;\n}\n\nimpl<T: Tr> Tr for Wrap<T> {\n    type Assoc = <T as Tr>::Assoc;\n}\n\nfn require_mark<T: Mark>() {}\n\nfn main() {\n    let w = Wrap(Wrap(55i32));\n    assert_eq!(w.0.0, 55);\n    let x: <Wrap<Wrap<i32>> as Tr>::Assoc = 55i32;\n    assert_eq!(x.tag(), 55);\n    require_mark::<<Wrap<Wrap<i32>> as Tr>::Assoc>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Exact positive boundary of C3a (StrictSubterm(T, Wrap<T>)) and C3b (self item-bound allowed on smaller T).",
+      "title": "Structural-shrinking recursive assoc impl<T: Tr> Tr for Wrap<T> { type Assoc = <T as Tr>::Assoc; }",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn tag(&self) -> i32;\n}\n\nimpl Mark for i32 {\n    fn tag(&self) -> i32 { *self }\n}\n\ntrait Tr {\n    type Assoc: Mark;\n}\n\nstruct Wrap<T>(T);\n\nimpl Tr for i32 {\n    type Assoc = i32;\n}\n\nimpl<T: Tr> Tr for Wrap<T> {\n    type Assoc = <T as Tr>::Assoc;\n}\n\nfn require_mark<T: Mark>() {}\n\nfn main() {\n    let w = Wrap(Wrap(55i32));\n    assert_eq!(w.0.0, 55);\n    let x: <Wrap<Wrap<i32>> as Tr>::Assoc = 55i32;\n    assert_eq!(x.tag(), 55);\n    require_mark::<<Wrap<Wrap<i32>> as Tr>::Assoc>();\n}\n",
+      "verbatim_sha256": "348b7f20abe116fca596a7991ba1a632c2d502950839745e9f42c50a68a29590",
+      "wall": "C"
+    },
+    {
+      "category": "assoc_gat_item_bound",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family5_acyclic_assoc_chains",
+      "id": "gwc_22_assoc_acyclic_gat_item_bound",
+      "ir": {
+        "impls": [
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "mark_ref_i32",
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Item",
+                "generics": {
+                  "lifetimes": [
+                    "'a"
+                  ]
+                },
+                "ty": {
+                  "inner": {
+                    "kind": "prim",
+                    "name": "i32"
+                  },
+                  "kind": "ref",
+                  "lt": "'a"
+                }
+              }
+            ],
+            "id": "lender_holder",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Holder"
+            },
+            "trait": "Lender"
+          }
+        ],
+        "name": "gwc_22_assoc_acyclic_gat_item_bound",
+        "obligations": [
+          {
+            "env": {
+              "lifetimes": [
+                "'r"
+              ]
+            },
+            "expect": "hold",
+            "id": "gat_wf",
+            "kind": "wf",
+            "ty": {
+              "assoc": "Item",
+              "assoc_args": [
+                {
+                  "kind": "lt",
+                  "lt": "'r"
+                }
+              ],
+              "kind": "proj",
+              "self_ty": {
+                "kind": "adt",
+                "name": "Holder"
+              },
+              "trait": "Lender"
+            }
+          },
+          {
+            "assoc": "Item",
+            "assoc_args": [
+              {
+                "kind": "lt",
+                "lt": "'r"
+              }
+            ],
+            "env": {
+              "lifetimes": [
+                "'r"
+              ]
+            },
+            "expect": "hold",
+            "expected": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "ref",
+              "lt": "'r"
+            },
+            "id": "gat_norm",
+            "kind": "normalize",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Holder"
+            },
+            "trait": "Lender"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "Holder"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "generics": {
+                  "lifetimes": [
+                    "'a"
+                  ]
+                },
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Item",
+                      "assoc_args": [
+                        {
+                          "kind": "lt",
+                          "lt": "'a"
+                        }
+                      ],
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Lender"
+                    },
+                    "trait": "Mark"
+                  }
+                ],
+                "name": "Item",
+                "where_clauses": [
+                  {
+                    "kind": "outlives_ty",
+                    "lt": "'a",
+                    "ty": {
+                      "kind": "param",
+                      "name": "Self"
+                    }
+                  }
+                ]
+              }
+            ],
+            "name": "Lender"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn read(&self) -> i32;\n}\n\nimpl<'a> Mark for &'a i32 {\n    fn read(&self) -> i32 { **self }\n}\n\ntrait Lender {\n    type Item<'a>: Mark where Self: 'a;\n    fn lend<'a>(&'a self) -> Self::Item<'a>;\n}\n\nstruct Holder(i32);\n\nimpl Lender for Holder {\n    type Item<'a> = &'a i32 where Self: 'a;\n    fn lend<'a>(&'a self) -> &'a i32 { &self.0 }\n}\n\nfn use_lender<L: Lender>(l: &L) -> i32 {\n    let it = l.lend();\n    it.read()\n}\n\nfn main() {\n    let h = Holder(88);\n    assert_eq!(use_lender(&h), 88);\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive contrast to GAT cyclic exploits (#135011 Diverges, #149743 Weird): acyclic GAT with item bound.",
+      "title": "Acyclic GAT type Item<'a>: Mark where Self: 'a normalizes cleanly and satisfies item bound",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Mark {\n    fn read(&self) -> i32;\n}\n\nimpl<'a> Mark for &'a i32 {\n    fn read(&self) -> i32 { **self }\n}\n\ntrait Lender {\n    type Item<'a>: Mark where Self: 'a;\n    fn lend<'a>(&'a self) -> Self::Item<'a>;\n}\n\nstruct Holder(i32);\n\nimpl Lender for Holder {\n    type Item<'a> = &'a i32 where Self: 'a;\n    fn lend<'a>(&'a self) -> &'a i32 { &self.0 }\n}\n\nfn use_lender<L: Lender>(l: &L) -> i32 {\n    let it = l.lend();\n    it.read()\n}\n\nfn main() {\n    let h = Holder(88);\n    assert_eq!(use_lender(&h), 88);\n}\n",
+      "verbatim_sha256": "1de4366f6e287e003baaa19e29f3115a4e811f52cdf73a4198978d205f61c0d6",
+      "wall": "C"
+    },
+    {
+      "category": "mixed_inductive_coinductive",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family6_inductive_over_coinductive",
+      "id": "gwc_23_inductive_supertrait_over_rec_node_send",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "id": "my_node",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Node"
+            },
+            "trait": "MyTrait",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "adt",
+                  "name": "Node"
+                },
+                "trait": "Send"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_23_inductive_supertrait_over_rec_node_send",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "node_my",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Node"
+            },
+            "trait": "MyTrait"
+          },
+          {
+            "expect": "hold",
+            "id": "node_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Node"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Node"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Node"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          },
+          {
+            "name": "MyTrait",
+            "supertraits": [
+              {
+                "trait": "Send"
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\ntrait MyTrait: Send {\n    fn head_val(&self) -> i32;\n}\n\nimpl MyTrait for Node {\n    fn head_val(&self) -> i32 { self.v }\n}\n\nfn use_my<T: MyTrait>(x: &T) -> i32 {\n    x.head_val()\n}\n\nfn main() {\n    let n = Node { v: 19, next: Some(Box::new(Node { v: 2, next: None })) };\n    assert_eq!(use_my(&n), 19);\n    assert_eq!(n.next.as_ref().unwrap().v, 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Valid nesting: inductive MyTrait resets CycleStack, then proves supertrait Node: Send productively.",
+      "title": "Inductive supertrait trait MyTrait: Send {} implemented for recursive Node",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\ntrait MyTrait: Send {\n    fn head_val(&self) -> i32;\n}\n\nimpl MyTrait for Node {\n    fn head_val(&self) -> i32 { self.v }\n}\n\nfn use_my<T: MyTrait>(x: &T) -> i32 {\n    x.head_val()\n}\n\nfn main() {\n    let n = Node { v: 19, next: Some(Box::new(Node { v: 2, next: None })) };\n    assert_eq!(use_my(&n), 19);\n    assert_eq!(n.next.as_ref().unwrap().v, 2);\n}\n",
+      "verbatim_sha256": "03e29111d5f6ed904248db840c0ddbdb8113b051b87cad1c6fd4de820c7b70f4",
+      "wall": "C"
+    },
+    {
+      "category": "mixed_inductive_coinductive",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family6_inductive_over_coinductive",
+      "id": "gwc_24_inductive_blanket_over_rec_node_send",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "sendable_all",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Sendable",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Send"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_24_inductive_blanket_over_rec_node_send",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "node_sendable",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Node"
+            },
+            "trait": "Sendable"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Node"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Node"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          },
+          {
+            "name": "Sendable"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\ntrait Sendable {\n    fn ok(&self) -> bool;\n}\n\nimpl<T: Send> Sendable for T {\n    fn ok(&self) -> bool { true }\n}\n\nfn check<T: Sendable>(x: &T) -> bool {\n    x.ok()\n}\n\nfn main() {\n    let n = Node { v: 3, next: None };\n    assert_eq!(n.v, 3);\n    assert!(n.next.is_none());\n    assert!(check(&n));\n}\n",
+      "rust_flags": [],
+      "source_note": "Inductive non-auto blanket impl dispatches T: Send to productive coinduction on Node.",
+      "title": "Ordinary blanket impl<T: Send> Sendable for T instantiated at recursive Node",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct Node {\n    v: i32,\n    next: Option<Box<Node>>,\n}\n\ntrait Sendable {\n    fn ok(&self) -> bool;\n}\n\nimpl<T: Send> Sendable for T {\n    fn ok(&self) -> bool { true }\n}\n\nfn check<T: Sendable>(x: &T) -> bool {\n    x.ok()\n}\n\nfn main() {\n    let n = Node { v: 3, next: None };\n    assert_eq!(n.v, 3);\n    assert!(n.next.is_none());\n    assert!(check(&n));\n}\n",
+      "verbatim_sha256": "62cbb16ff420b0e351bfb89e9f7db0c14da5e43e3be992cd83c8c0e7ef919c74",
+      "wall": "C"
+    },
+    {
+      "category": "mixed_inductive_coinductive",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family6_inductive_over_coinductive",
+      "id": "gwc_25_inductive_wrapper_over_mutual_even_sync",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "checksync_wrap",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "CheckSync",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Sync"
+              }
+            ]
+          }
+        ],
+        "name": "gwc_25_inductive_wrapper_over_mutual_even_sync",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "wrap_even_check",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "adt",
+                    "name": "Even"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "CheckSync"
+          },
+          {
+            "expect": "hold",
+            "id": "wrap_odd_check",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "adt",
+                    "name": "Odd"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "CheckSync"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Odd"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Even"
+          },
+          {
+            "fields": [
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Even"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Odd"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sync"
+          },
+          {
+            "name": "CheckSync",
+            "supertraits": [
+              {
+                "trait": "Sync"
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\nstruct Even {\n    v: i32,\n    next: Option<Box<Odd>>,\n}\n\nstruct Odd {\n    next: Option<Box<Even>>,\n}\n\nstruct Wrap<T>(T);\n\ntrait CheckSync: Sync {\n    fn check(&self) -> bool;\n}\n\nimpl<T: Sync> CheckSync for Wrap<T> {\n    fn check(&self) -> bool { true }\n}\n\nfn require_check<T: CheckSync>(x: &T) -> bool {\n    x.check()\n}\n\nfn main() {\n    let e = Even { v: 4, next: Some(Box::new(Odd { next: None })) };\n    let w = Wrap(e);\n    assert_eq!(w.0.v, 4);\n    assert!(w.0.next.as_ref().unwrap().next.is_none());\n    assert!(require_check(&w));\n}\n",
+      "rust_flags": [],
+      "source_note": "Combines inductive generic wrapper impl with mutual productive coinduction on Even <-> Odd.",
+      "title": "Inductive trait CheckSync: Sync implemented for Wrap<T: Sync> at mutually recursive Even",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nstruct Even {\n    v: i32,\n    next: Option<Box<Odd>>,\n}\n\nstruct Odd {\n    next: Option<Box<Even>>,\n}\n\nstruct Wrap<T>(T);\n\ntrait CheckSync: Sync {\n    fn check(&self) -> bool;\n}\n\nimpl<T: Sync> CheckSync for Wrap<T> {\n    fn check(&self) -> bool { true }\n}\n\nfn require_check<T: CheckSync>(x: &T) -> bool {\n    x.check()\n}\n\nfn main() {\n    let e = Even { v: 4, next: Some(Box::new(Odd { next: None })) };\n    let w = Wrap(e);\n    assert_eq!(w.0.v, 4);\n    assert!(w.0.next.as_ref().unwrap().next.is_none());\n    assert!(require_check(&w));\n}\n",
+      "verbatim_sha256": "b5cd98fd43be3d32eb1c5b824ba1dba25c4afd3105f7f66e7a7f5c4e4781d3ad",
+      "wall": "C"
+    },
+    {
+      "category": "negative_auto_coexistence",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family7_neg_auto_coexistence",
+      "id": "gwc_26_neg_send_rclike_coexists_node",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "id": "neg_rclike_send",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "RcLike"
+            },
+            "trait": "Send"
+          }
+        ],
+        "name": "gwc_26_neg_send_rclike_coexists_node",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_send",
+            "kind": "check_coherence",
+            "trait": "Send"
+          },
+          {
+            "expect": "hold",
+            "id": "good_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Good"
+            },
+            "trait": "Send"
+          },
+          {
+            "expect": "hold",
+            "id": "node_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Node"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "RcLike"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "Good"
+          },
+          {
+            "fields": [
+              {
+                "name": "g",
+                "ty": {
+                  "kind": "adt",
+                  "name": "Good"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Node"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Node"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\nstruct RcLike(i32);\nimpl !Send for RcLike {}\n\nstruct Good(i32);\n\nstruct Node {\n    g: Good,\n    next: Option<Box<Node>>,\n}\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    let r = RcLike(1);\n    let n = Node {\n        g: Good(2),\n        next: Some(Box::new(Node { g: Good(3), next: None })),\n    };\n    assert_eq!(r.0 + n.g.0 + n.next.as_ref().unwrap().g.0, 6);\n    require_send::<Good>();\n    require_send::<Node>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Verifies C2(d) negative-impl check isolates RcLike without blocking disjoint ADTs Good and Node.",
+      "title": "Negative impl !Send for RcLike coexists with Good: Send and recursive Node: Send",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\nstruct RcLike(i32);\nimpl !Send for RcLike {}\n\nstruct Good(i32);\n\nstruct Node {\n    g: Good,\n    next: Option<Box<Node>>,\n}\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    let r = RcLike(1);\n    let n = Node {\n        g: Good(2),\n        next: Some(Box::new(Node { g: Good(3), next: None })),\n    };\n    assert_eq!(r.0 + n.g.0 + n.next.as_ref().unwrap().g.0, 6);\n    require_send::<Good>();\n    require_send::<Node>();\n}\n",
+      "verbatim_sha256": "9e50d05f0b7a121413869f21bee66c39a6d042ef51b27c2a4987eac247a45795",
+      "wall": "C"
+    },
+    {
+      "category": "negative_auto_coexistence",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family7_neg_auto_coexistence",
+      "id": "gwc_27_neg_sync_generic_cell_coexists_mutual",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "neg_cell_sync",
+            "negative": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "CellLike"
+            },
+            "trait": "Sync"
+          }
+        ],
+        "name": "gwc_27_neg_sync_generic_cell_coexists_mutual",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_sync",
+            "kind": "check_coherence",
+            "trait": "Sync"
+          },
+          {
+            "expect": "hold",
+            "id": "even_sync",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Even"
+            },
+            "trait": "Sync"
+          },
+          {
+            "expect": "hold",
+            "id": "odd_sync",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Odd"
+            },
+            "trait": "Sync"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "CellLike"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Odd"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Even"
+          },
+          {
+            "fields": [
+              {
+                "name": "flag",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "Even"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "Odd"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sync"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\nstruct CellLike<T>(T);\nimpl<T> !Sync for CellLike<T> {}\n\nstruct Even {\n    v: i32,\n    next: Option<Box<Odd>>,\n}\n\nstruct Odd {\n    flag: bool,\n    next: Option<Box<Even>>,\n}\n\nfn require_sync<T: Sync>() {}\n\nfn main() {\n    let c = CellLike(10i32);\n    let e = Even {\n        v: 4,\n        next: Some(Box::new(Odd { flag: true, next: None })),\n    };\n    assert_eq!(c.0 + e.v, 14);\n    assert!(e.next.as_ref().unwrap().flag);\n    require_sync::<Even>();\n    require_sync::<Odd>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Verifies generic negative impl matching CellLike<_> leaves disjoint mutual recursion Sync intact.",
+      "title": "Generic negative impl<T> !Sync for CellLike<T> coexists with mutual Even <-> Odd: Sync",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\nstruct CellLike<T>(T);\nimpl<T> !Sync for CellLike<T> {}\n\nstruct Even {\n    v: i32,\n    next: Option<Box<Odd>>,\n}\n\nstruct Odd {\n    flag: bool,\n    next: Option<Box<Even>>,\n}\n\nfn require_sync<T: Sync>() {}\n\nfn main() {\n    let c = CellLike(10i32);\n    let e = Even {\n        v: 4,\n        next: Some(Box::new(Odd { flag: true, next: None })),\n    };\n    assert_eq!(c.0 + e.v, 14);\n    assert!(e.next.as_ref().unwrap().flag);\n    require_sync::<Even>();\n    require_sync::<Odd>();\n}\n",
+      "verbatim_sha256": "09f08710205ee962c7e8153c7a61ddb939f8cd1b9b121c255c4eacea747858df",
+      "wall": "C"
+    },
+    {
+      "category": "negative_auto_coexistence",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "family": "family7_neg_auto_coexistence",
+      "id": "gwc_28_neg_auto_mark_fnptr_coexists",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Opt",
+            "variants": [
+              {
+                "fields": [],
+                "name": "None"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "x",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Some"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "id": "neg_bad_auto",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "Bad"
+            },
+            "trait": "AutoMark"
+          }
+        ],
+        "name": "gwc_28_neg_auto_mark_fnptr_coexists",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_auto",
+            "kind": "check_coherence",
+            "trait": "AutoMark"
+          },
+          {
+            "expect": "hold",
+            "id": "fnptr_auto",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "fn_ptr",
+              "params": [
+                {
+                  "kind": "adt",
+                  "name": "Bad"
+                }
+              ],
+              "ret": {
+                "kind": "adt",
+                "name": "Bad"
+              }
+            },
+            "trait": "AutoMark"
+          },
+          {
+            "expect": "hold",
+            "id": "safefn_auto",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "SafeFn"
+            },
+            "trait": "AutoMark"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "Bad"
+          },
+          {
+            "fields": [
+              {
+                "name": "f",
+                "ty": {
+                  "kind": "fn_ptr",
+                  "params": [
+                    {
+                      "kind": "adt",
+                      "name": "Bad"
+                    }
+                  ],
+                  "ret": {
+                    "kind": "adt",
+                    "name": "Bad"
+                  }
+                }
+              },
+              {
+                "name": "next",
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "adt",
+                              "name": "SafeFn"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Box"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "Opt"
+                }
+              }
+            ],
+            "name": "SafeFn"
+          }
+        ],
+        "traits": [
+          {
+            "name": "AutoMark"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(auto_traits, negative_impls)]\n\nauto trait AutoMark {}\n\nstruct Bad(i32);\nimpl !AutoMark for Bad {}\n\nstruct SafeFn {\n    f: fn(Bad) -> Bad,\n    next: Option<Box<SafeFn>>,\n}\n\nfn id_bad(x: Bad) -> Bad {\n    Bad(x.0 + 1)\n}\n\nfn require_auto<T: AutoMark>() {}\n\nfn main() {\n    let s = SafeFn { f: id_bad, next: None };\n    let out = (s.f)(Bad(41));\n    assert_eq!(out.0, 42);\n    assert!(s.next.is_none());\n    require_auto::<fn(Bad) -> Bad>();\n    require_auto::<SafeFn>();\n}\n",
+      "rust_flags": [],
+      "source_note": "Verifies Auto-Leaf fnPtr rule in C1/C4: function pointers over !AutoMark types remain AutoMark.",
+      "title": "Negative impl !AutoMark for Bad coexists with fn(Bad)->Bad and recursive SafeFn: AutoMark",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(auto_traits, negative_impls)]\n\nauto trait AutoMark {}\n\nstruct Bad(i32);\nimpl !AutoMark for Bad {}\n\nstruct SafeFn {\n    f: fn(Bad) -> Bad,\n    next: Option<Box<SafeFn>>,\n}\n\nfn id_bad(x: Bad) -> Bad {\n    Bad(x.0 + 1)\n}\n\nfn require_auto<T: AutoMark>() {}\n\nfn main() {\n    let s = SafeFn { f: id_bad, next: None };\n    let out = (s.f)(Bad(41));\n    assert_eq!(out.0, 42);\n    assert!(s.next.is_none());\n    require_auto::<fn(Bad) -> Bad>();\n    require_auto::<SafeFn>();\n}\n",
+      "verbatim_sha256": "916371b623a9974c5c405aa8a26b541f00e1dda95d25e810c426ee02dc000d22",
+      "wall": "C"
+    }
+  ],
+  "family_counts": {
+    "family1_recursive_adt_auto": 5,
+    "family2_mutual_recursive_adt": 4,
+    "family3_custom_and_manual_auto": 4,
+    "family4_acyclic_opaque_bounds": 4,
+    "family5_acyclic_assoc_chains": 5,
+    "family6_inductive_over_coinductive": 3,
+    "family7_neg_auto_coexistence": 3
+  },
+  "ir_count": 28,
+  "schema": "rust_ty_zoo_green_v1",
+  "version": "1.0.0",
+  "wall": "C"
+}

@@ -1,0 +1,10 @@
+name = "MiniRustTy"
+version = "1.0.0"
+defaultTargets = ["MiniRustTy", "minirustty-check"]
+
+[[lean_lib]]
+name = "MiniRustTy"
+
+[[lean_exe]]
+name = "minirustty-check"
+root = "MiniRustTy.Checker.Main"

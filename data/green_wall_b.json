@@ -1,0 +1,4916 @@
+{
+  "category_counts": {
+    "coherence": 2,
+    "dyn": 3,
+    "min_specialization": 25
+  },
+  "count": 30,
+  "data_sha256": "b1cf715b59a987e2300e15a9612adffe211cdb3290407f1729485e931f3420f1",
+  "entries": [
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_01_concrete_three_arms",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "T",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "i_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "T",
+                "value": 1
+              }
+            ],
+            "id": "i_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Tag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "T",
+                "value": 2
+              }
+            ],
+            "id": "i_bool",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "Tag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "T",
+                "value": 3
+              }
+            ],
+            "id": "i_unit",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Tag"
+          }
+        ],
+        "name": "gwb_01_concrete_three_arms",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tag"
+          },
+          {
+            "expect": "hold",
+            "id": "sel_i32",
+            "kind": "select_impl",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Tag"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "T",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tag"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Tag {\n    fn tag() -> i32;\n}\nimpl<T> Tag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl Tag for i32 {\n    fn tag() -> i32 { 1 }\n}\nimpl Tag for bool {\n    fn tag() -> i32 { 2 }\n}\nimpl Tag for () {\n    fn tag() -> i32 { 3 }\n}\n\nfn main() {\n    assert_eq!(<i32 as Tag>::tag(), 1);\n    assert_eq!(<bool as Tag>::tag(), 2);\n    assert_eq!(<() as Tag>::tag(), 3);\n    assert_eq!(<u8 as Tag>::tag(), 0);\n}\n",
+      "rust_flags": [],
+      "source_note": "Valid always_applicable flat specialization tree with 3 concrete leaf arms.",
+      "title": "Blanket impl<T> specialized by three disjoint primitives i32, bool, ()",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Tag {\n    fn tag() -> i32;\n}\nimpl<T> Tag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl Tag for i32 {\n    fn tag() -> i32 { 1 }\n}\nimpl Tag for bool {\n    fn tag() -> i32 { 2 }\n}\nimpl Tag for () {\n    fn tag() -> i32 { 3 }\n}\n\nfn main() {\n    assert_eq!(<i32 as Tag>::tag(), 1);\n    assert_eq!(<bool as Tag>::tag(), 2);\n    assert_eq!(<() as Tag>::tag(), 3);\n    assert_eq!(<u8 as Tag>::tag(), 0);\n}\n",
+      "verbatim_sha256": "0e8e045ef0f1c34ff5867c1b8cf88c61cbd5632d209a10e9df2d3919185fb254"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_02_nested_wrapper_4level",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "D",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "d0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Depth"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "D",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "d1",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Depth"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "D",
+                "value": 2
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "d2",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "param",
+                          "name": "T"
+                        }
+                      }
+                    ],
+                    "kind": "adt",
+                    "name": "Wrap"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Depth"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "D",
+                "value": 3
+              }
+            ],
+            "id": "d3",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "prim",
+                          "name": "i32"
+                        }
+                      }
+                    ],
+                    "kind": "adt",
+                    "name": "Wrap"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Depth"
+          }
+        ],
+        "name": "gwb_02_nested_wrapper_4level",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Depth"
+          },
+          {
+            "expect": "hold",
+            "id": "sel_d3",
+            "kind": "select_impl",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "prim",
+                          "name": "i32"
+                        }
+                      }
+                    ],
+                    "kind": "adt",
+                    "name": "Wrap"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Depth"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "D",
+                "ty": "i32"
+              }
+            ],
+            "name": "Depth"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Wrap<T>(T);\n\ntrait Depth {\n    fn depth() -> i32;\n}\nimpl<T> Depth for T {\n    default fn depth() -> i32 { 0 }\n}\nimpl<T> Depth for Wrap<T> {\n    default fn depth() -> i32 { 1 }\n}\nimpl<T> Depth for Wrap<Wrap<T>> {\n    default fn depth() -> i32 { 2 }\n}\nimpl Depth for Wrap<Wrap<i32>> {\n    fn depth() -> i32 { 3 }\n}\n\nfn main() {\n    let w = Wrap(Wrap(42i32));\n    let _ = w.0.0;\n    assert_eq!(<i32 as Depth>::depth(), 0);\n    assert_eq!(<Wrap<bool> as Depth>::depth(), 1);\n    assert_eq!(<Wrap<Wrap<bool>> as Depth>::depth(), 2);\n    assert_eq!(<Wrap<Wrap<i32>> as Depth>::depth(), 3);\n}\n",
+      "rust_flags": [],
+      "source_note": "Strict 4-level SpecLt chain testing transitive ordering and intermediate default impls.",
+      "title": "Four-level specialization chain T -> Wrap<T> -> Wrap<Wrap<T>> -> Wrap<Wrap<i32>>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Wrap<T>(T);\n\ntrait Depth {\n    fn depth() -> i32;\n}\nimpl<T> Depth for T {\n    default fn depth() -> i32 { 0 }\n}\nimpl<T> Depth for Wrap<T> {\n    default fn depth() -> i32 { 1 }\n}\nimpl<T> Depth for Wrap<Wrap<T>> {\n    default fn depth() -> i32 { 2 }\n}\nimpl Depth for Wrap<Wrap<i32>> {\n    fn depth() -> i32 { 3 }\n}\n\nfn main() {\n    let w = Wrap(Wrap(42i32));\n    let _ = w.0.0;\n    assert_eq!(<i32 as Depth>::depth(), 0);\n    assert_eq!(<Wrap<bool> as Depth>::depth(), 1);\n    assert_eq!(<Wrap<Wrap<bool>> as Depth>::depth(), 2);\n    assert_eq!(<Wrap<Wrap<i32>> as Depth>::depth(), 3);\n}\n",
+      "verbatim_sha256": "c95754123ebb453d181ac34699cf1273e96df62090051c645a1cec2055f7960d"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_03_pair_partial_chain",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "X",
+                "Y"
+              ]
+            },
+            "id": "p0",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "X"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "Y"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Kind"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "X"
+              ]
+            },
+            "id": "p1",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "X"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Kind"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "id": "p2",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Kind"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "id": "p3",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Kind"
+          }
+        ],
+        "name": "gwb_03_pair_partial_chain",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Kind"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "a",
+                "ty": {
+                  "kind": "param",
+                  "name": "X"
+                }
+              },
+              {
+                "name": "b",
+                "ty": {
+                  "kind": "param",
+                  "name": "Y"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "X",
+                "Y"
+              ]
+            },
+            "name": "Pair"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Kind"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Kind {\n    fn kind() -> i32;\n}\nimpl<A, B> Kind for (A, B) {\n    default fn kind() -> i32 { 0 }\n}\nimpl<A> Kind for (A, i32) {\n    default fn kind() -> i32 { 1 }\n}\nimpl Kind for (bool, i32) {\n    fn kind() -> i32 { 2 }\n}\nimpl Kind for (i32, i32) {\n    fn kind() -> i32 { 3 }\n}\n\nfn main() {\n    assert_eq!(<(bool, bool) as Kind>::kind(), 0);\n    assert_eq!(<((), i32) as Kind>::kind(), 1);\n    assert_eq!(<(bool, i32) as Kind>::kind(), 2);\n    assert_eq!(<(i32, i32) as Kind>::kind(), 3);\n}\n",
+      "rust_flags": [],
+      "source_note": "Linear multi-parameter Pair specialization chain with two disjoint concrete leaves.",
+      "title": "Tuple/Pair chain (A, B) -> (A, i32) -> (bool, i32) and (i32, i32)",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Kind {\n    fn kind() -> i32;\n}\nimpl<A, B> Kind for (A, B) {\n    default fn kind() -> i32 { 0 }\n}\nimpl<A> Kind for (A, i32) {\n    default fn kind() -> i32 { 1 }\n}\nimpl Kind for (bool, i32) {\n    fn kind() -> i32 { 2 }\n}\nimpl Kind for (i32, i32) {\n    fn kind() -> i32 { 3 }\n}\n\nfn main() {\n    assert_eq!(<(bool, bool) as Kind>::kind(), 0);\n    assert_eq!(<((), i32) as Kind>::kind(), 1);\n    assert_eq!(<(bool, i32) as Kind>::kind(), 2);\n    assert_eq!(<(i32, i32) as Kind>::kind(), 3);\n}\n",
+      "verbatim_sha256": "3b252659bbb048d139acd56dc7e44e3c141cc67b2f65e8eb443b546b2447ef99"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_04_trait_arg_2level_chain",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T",
+                "A",
+                "B"
+              ]
+            },
+            "id": "t0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "A"
+                }
+              },
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "B"
+                }
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T",
+                "B"
+              ]
+            },
+            "id": "t1",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "B"
+                }
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "t2",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              },
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "gwb_04_trait_arg_2level_chain",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "generics": {
+              "types": [
+                "A",
+                "B"
+              ]
+            },
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Tr<A, B> {\n    fn tag() -> i32;\n}\nimpl<T, A, B> Tr<A, B> for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T, B> Tr<i32, B> for T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<T> Tr<i32, bool> for T {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    assert_eq!(<() as Tr<bool, ()>>::tag(), 0);\n    assert_eq!(<() as Tr<i32, ()>>::tag(), 1);\n    assert_eq!(<() as Tr<i32, bool>>::tag(), 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Specializes strictly on trait_args while keeping self_ty generic T.",
+      "title": "Trait-argument specialization chain Tr<A, B> -> Tr<i32, B> -> Tr<i32, bool>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Tr<A, B> {\n    fn tag() -> i32;\n}\nimpl<T, A, B> Tr<A, B> for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T, B> Tr<i32, B> for T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<T> Tr<i32, bool> for T {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    assert_eq!(<() as Tr<bool, ()>>::tag(), 0);\n    assert_eq!(<() as Tr<i32, ()>>::tag(), 1);\n    assert_eq!(<() as Tr<i32, bool>>::tag(), 2);\n}\n",
+      "verbatim_sha256": "7a87c22bac7e2aa0d06af0178a4e4d726fa0fec2713797c95fa7b4c441df577c"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_05_self_and_trait_arg_chain",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "id": "c0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Conv",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "U"
+                }
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "c1",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Conv",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "id": "c2",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Conv",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "gwb_05_self_and_trait_arg_chain",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Conv"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "generics": {
+              "types": [
+                "U"
+              ]
+            },
+            "name": "Conv"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Wrap<T>(T);\n\ntrait Conv<U> {\n    fn tag() -> i32;\n}\nimpl<T, U> Conv<U> for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> Conv<i32> for Wrap<T> {\n    default fn tag() -> i32 { 1 }\n}\nimpl Conv<i32> for Wrap<bool> {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    let w = Wrap(true);\n    assert!(w.0);\n    assert_eq!(<Wrap<bool> as Conv<bool>>::tag(), 0);\n    assert_eq!(<Wrap<i32> as Conv<i32>>::tag(), 1);\n    assert_eq!(<Wrap<bool> as Conv<i32>>::tag(), 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests joint (self_ty, trait_args) pattern subsumption with distinct linear type params.",
+      "title": "Joint self_ty and trait_arg specialization Conv<U> for T -> Conv<i32> for Wrap<T> -> Conv<i32> for Wrap<bool>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Wrap<T>(T);\n\ntrait Conv<U> {\n    fn tag() -> i32;\n}\nimpl<T, U> Conv<U> for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> Conv<i32> for Wrap<T> {\n    default fn tag() -> i32 { 1 }\n}\nimpl Conv<i32> for Wrap<bool> {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    let w = Wrap(true);\n    assert!(w.0);\n    assert_eq!(<Wrap<bool> as Conv<bool>>::tag(), 0);\n    assert_eq!(<Wrap<i32> as Conv<i32>>::tag(), 1);\n    assert_eq!(<Wrap<bool> as Conv<i32>>::tag(), 2);\n}\n",
+      "verbatim_sha256": "a703b38f5eccae816dc4816deb4887dd9a469821bf7ab6e3619c29b6d4454e18"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_06_raw_ptr_const_mut_branches",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "r0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "PtrKind"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "rc1",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "param",
+                "name": "T"
+              },
+              "kind": "raw_ptr"
+            },
+            "trait": "PtrKind"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "id": "rc2",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "raw_ptr"
+            },
+            "trait": "PtrKind"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "rm1",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "param",
+                "name": "T"
+              },
+              "kind": "raw_ptr",
+              "mut": true
+            },
+            "trait": "PtrKind"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 4
+              }
+            ],
+            "id": "rm2",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "bool"
+              },
+              "kind": "raw_ptr",
+              "mut": true
+            },
+            "trait": "PtrKind"
+          }
+        ],
+        "name": "gwb_06_raw_ptr_const_mut_branches",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "PtrKind"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "PtrKind"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait PtrKind {\n    fn tag() -> i32;\n}\nimpl<T> PtrKind for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> PtrKind for *const T {\n    default fn tag() -> i32 { 1 }\n}\nimpl PtrKind for *const i32 {\n    fn tag() -> i32 { 2 }\n}\nimpl<T> PtrKind for *mut T {\n    default fn tag() -> i32 { 3 }\n}\nimpl PtrKind for *mut bool {\n    fn tag() -> i32 { 4 }\n}\n\nfn main() {\n    assert_eq!(<i32 as PtrKind>::tag(), 0);\n    assert_eq!(<*const bool as PtrKind>::tag(), 1);\n    assert_eq!(<*const i32 as PtrKind>::tag(), 2);\n    assert_eq!(<*mut i32 as PtrKind>::tag(), 3);\n    assert_eq!(<*mut bool as PtrKind>::tag(), 4);\n}\n",
+      "rust_flags": [],
+      "source_note": "Disjoint *const and *mut mutability branches specializing blanket impl<T>.",
+      "title": "Raw pointer specialization: T -> *const T -> *const i32 and *mut T -> *mut bool",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait PtrKind {\n    fn tag() -> i32;\n}\nimpl<T> PtrKind for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> PtrKind for *const T {\n    default fn tag() -> i32 { 1 }\n}\nimpl PtrKind for *const i32 {\n    fn tag() -> i32 { 2 }\n}\nimpl<T> PtrKind for *mut T {\n    default fn tag() -> i32 { 3 }\n}\nimpl PtrKind for *mut bool {\n    fn tag() -> i32 { 4 }\n}\n\nfn main() {\n    assert_eq!(<i32 as PtrKind>::tag(), 0);\n    assert_eq!(<*const bool as PtrKind>::tag(), 1);\n    assert_eq!(<*const i32 as PtrKind>::tag(), 2);\n    assert_eq!(<*mut i32 as PtrKind>::tag(), 3);\n    assert_eq!(<*mut bool as PtrKind>::tag(), 4);\n}\n",
+      "verbatim_sha256": "d513d0decbe10b454773c5173a168ca25511db9e1caf42c4b14a5315de0967df"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_07_fn_ptr_4level_chain",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "f0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "FnTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A",
+                "R"
+              ]
+            },
+            "id": "f1",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "fn_ptr",
+              "params": [
+                {
+                  "kind": "param",
+                  "name": "A"
+                }
+              ],
+              "ret": {
+                "kind": "param",
+                "name": "R"
+              }
+            },
+            "trait": "FnTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "R"
+              ]
+            },
+            "id": "f2",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "fn_ptr",
+              "params": [
+                {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              ],
+              "ret": {
+                "kind": "param",
+                "name": "R"
+              }
+            },
+            "trait": "FnTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "id": "f3",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "fn_ptr",
+              "params": [
+                {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              ],
+              "ret": {
+                "kind": "prim",
+                "name": "bool"
+              }
+            },
+            "trait": "FnTag"
+          }
+        ],
+        "name": "gwb_07_fn_ptr_4level_chain",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "FnTag"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "FnTag"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait FnTag {\n    fn tag() -> i32;\n}\nimpl<T> FnTag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<A, R> FnTag for fn(A) -> R {\n    default fn tag() -> i32 { 1 }\n}\nimpl<R> FnTag for fn(i32) -> R {\n    default fn tag() -> i32 { 2 }\n}\nimpl FnTag for fn(i32) -> bool {\n    fn tag() -> i32 { 3 }\n}\n\nfn main() {\n    assert_eq!(<i32 as FnTag>::tag(), 0);\n    assert_eq!(<fn(bool) -> i32 as FnTag>::tag(), 1);\n    assert_eq!(<fn(i32) -> i32 as FnTag>::tag(), 2);\n    assert_eq!(<fn(i32) -> bool as FnTag>::tag(), 3);\n}\n",
+      "rust_flags": [],
+      "source_note": "Linear always_applicable specialization over Ty::FnPtr parameters and return type.",
+      "title": "FnPtr 4-level specialization chain T -> fn(A)->R -> fn(i32)->R -> fn(i32)->bool",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait FnTag {\n    fn tag() -> i32;\n}\nimpl<T> FnTag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<A, R> FnTag for fn(A) -> R {\n    default fn tag() -> i32 { 1 }\n}\nimpl<R> FnTag for fn(i32) -> R {\n    default fn tag() -> i32 { 2 }\n}\nimpl FnTag for fn(i32) -> bool {\n    fn tag() -> i32 { 3 }\n}\n\nfn main() {\n    assert_eq!(<i32 as FnTag>::tag(), 0);\n    assert_eq!(<fn(bool) -> i32 as FnTag>::tag(), 1);\n    assert_eq!(<fn(i32) -> i32 as FnTag>::tag(), 2);\n    assert_eq!(<fn(i32) -> bool as FnTag>::tag(), 3);\n}\n",
+      "verbatim_sha256": "98beb667c18fad07d53cd1e48734a982edd3fdc736908edc89481f8fc77c7cad"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_08_multi_branch_pair_tree",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "b0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A",
+                "B"
+              ]
+            },
+            "id": "b1",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "A"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "B"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A"
+              ]
+            },
+            "id": "b2",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "A"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "id": "b3",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 4
+              }
+            ],
+            "id": "b4",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 5
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A"
+              ]
+            },
+            "id": "b5",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "A"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 6
+              }
+            ],
+            "id": "b6",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "gwb_08_multi_branch_pair_tree",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "a",
+                "ty": {
+                  "kind": "param",
+                  "name": "A"
+                }
+              },
+              {
+                "name": "b",
+                "ty": {
+                  "kind": "param",
+                  "name": "B"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "A",
+                "B"
+              ]
+            },
+            "name": "Pair"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Pair<A, B>(A, B);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<A, B> Tr for Pair<A, B> {\n    default fn tag() -> i32 { 1 }\n}\nimpl<A> Tr for Pair<A, i32> {\n    default fn tag() -> i32 { 2 }\n}\nimpl Tr for Pair<i32, i32> {\n    fn tag() -> i32 { 3 }\n}\nimpl Tr for Pair<bool, i32> {\n    fn tag() -> i32 { 4 }\n}\nimpl<A> Tr for Pair<A, bool> {\n    default fn tag() -> i32 { 5 }\n}\nimpl Tr for Pair<i32, bool> {\n    fn tag() -> i32 { 6 }\n}\n\nfn main() {\n    let p = Pair(1i32, true);\n    assert_eq!(p.0, 1);\n    assert!(p.1);\n    assert_eq!(<() as Tr>::tag(), 0);\n    assert_eq!(<Pair<(), ()> as Tr>::tag(), 1);\n    assert_eq!(<Pair<(), i32> as Tr>::tag(), 2);\n    assert_eq!(<Pair<i32, i32> as Tr>::tag(), 3);\n    assert_eq!(<Pair<bool, i32> as Tr>::tag(), 4);\n    assert_eq!(<Pair<(), bool> as Tr>::tag(), 5);\n    assert_eq!(<Pair<i32, bool> as Tr>::tag(), 6);\n}\n",
+      "rust_flags": [],
+      "source_note": "Seven-impl specialization tree testing non-overlapping sibling subtrees under a shared parent.",
+      "title": "Multi-branch 4-depth Pair specialization tree with disjoint subtrees",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Pair<A, B>(A, B);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<A, B> Tr for Pair<A, B> {\n    default fn tag() -> i32 { 1 }\n}\nimpl<A> Tr for Pair<A, i32> {\n    default fn tag() -> i32 { 2 }\n}\nimpl Tr for Pair<i32, i32> {\n    fn tag() -> i32 { 3 }\n}\nimpl Tr for Pair<bool, i32> {\n    fn tag() -> i32 { 4 }\n}\nimpl<A> Tr for Pair<A, bool> {\n    default fn tag() -> i32 { 5 }\n}\nimpl Tr for Pair<i32, bool> {\n    fn tag() -> i32 { 6 }\n}\n\nfn main() {\n    let p = Pair(1i32, true);\n    assert_eq!(p.0, 1);\n    assert!(p.1);\n    assert_eq!(<() as Tr>::tag(), 0);\n    assert_eq!(<Pair<(), ()> as Tr>::tag(), 1);\n    assert_eq!(<Pair<(), i32> as Tr>::tag(), 2);\n    assert_eq!(<Pair<i32, i32> as Tr>::tag(), 3);\n    assert_eq!(<Pair<bool, i32> as Tr>::tag(), 4);\n    assert_eq!(<Pair<(), bool> as Tr>::tag(), 5);\n    assert_eq!(<Pair<i32, bool> as Tr>::tag(), 6);\n}\n",
+      "verbatim_sha256": "74d6f9ed5ba3bb052e4912153eb7bf691d398858704ece3d49465729f3d37562"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_09_enum_and_wrapper_tree",
+      "ir": {
+        "enums": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Maybe",
+            "variants": [
+              {
+                "fields": [
+                  {
+                    "name": "v",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ],
+                "name": "Just"
+              },
+              {
+                "fields": [],
+                "name": "Nothing"
+              }
+            ]
+          }
+        ],
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "e0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "e1",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Maybe"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "id": "e2",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Maybe"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "e3",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "param",
+                          "name": "T"
+                        }
+                      }
+                    ],
+                    "kind": "adt",
+                    "name": "Wrap"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Maybe"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 4
+              }
+            ],
+            "id": "e4",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "prim",
+                          "name": "bool"
+                        }
+                      }
+                    ],
+                    "kind": "adt",
+                    "name": "Wrap"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Maybe"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "gwb_09_enum_and_wrapper_tree",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nenum Maybe<T> {\n    Just(T),\n    Nothing,\n}\nstruct Wrap<T>(T);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> Tr for Maybe<T> {\n    default fn tag() -> i32 { 1 }\n}\nimpl Tr for Maybe<i32> {\n    fn tag() -> i32 { 2 }\n}\nimpl<T> Tr for Maybe<Wrap<T>> {\n    default fn tag() -> i32 { 3 }\n}\nimpl Tr for Maybe<Wrap<bool>> {\n    fn tag() -> i32 { 4 }\n}\n\nfn main() {\n    let m = Maybe::Just(Wrap(true));\n    if let Maybe::Just(w) = m {\n        assert!(w.0);\n    }\n    let _n: Maybe<i32> = Maybe::Nothing;\n    assert_eq!(<Maybe<i32> as Tr>::tag(), 2);\n    assert_eq!(<Maybe<Wrap<i32>> as Tr>::tag(), 3);\n    assert_eq!(<Maybe<Wrap<bool>> as Tr>::tag(), 4);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests enum ADT constructors mixed with struct wrappers in a sound specialization tree.",
+      "title": "Enum and wrapper specialization tree T -> Maybe<T> -> Maybe<Wrap<T>> -> Maybe<Wrap<bool>>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nenum Maybe<T> {\n    Just(T),\n    Nothing,\n}\nstruct Wrap<T>(T);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> Tr for Maybe<T> {\n    default fn tag() -> i32 { 1 }\n}\nimpl Tr for Maybe<i32> {\n    fn tag() -> i32 { 2 }\n}\nimpl<T> Tr for Maybe<Wrap<T>> {\n    default fn tag() -> i32 { 3 }\n}\nimpl Tr for Maybe<Wrap<bool>> {\n    fn tag() -> i32 { 4 }\n}\n\nfn main() {\n    let m = Maybe::Just(Wrap(true));\n    if let Maybe::Just(w) = m {\n        assert!(w.0);\n    }\n    let _n: Maybe<i32> = Maybe::Nothing;\n    assert_eq!(<Maybe<i32> as Tr>::tag(), 2);\n    assert_eq!(<Maybe<Wrap<i32>> as Tr>::tag(), 3);\n    assert_eq!(<Maybe<Wrap<bool>> as Tr>::tag(), 4);\n}\n",
+      "verbatim_sha256": "ce478c98f7b32fd914ef265cdb4dfd02c6edce0a69a3f23237b8316b84d77348"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_10_lattice_pair_meet",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A",
+                "B"
+              ]
+            },
+            "id": "top",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "A"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "B"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A"
+              ]
+            },
+            "id": "right_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "A"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "B"
+              ]
+            },
+            "id": "left_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "B"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "id": "meet_i32_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "gwb_10_lattice_pair_meet",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          },
+          {
+            "expect": "hold",
+            "id": "sel_meet",
+            "kind": "select_impl",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "a",
+                "ty": {
+                  "kind": "param",
+                  "name": "A"
+                }
+              },
+              {
+                "name": "b",
+                "ty": {
+                  "kind": "param",
+                  "name": "B"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "A",
+                "B"
+              ]
+            },
+            "name": "Pair"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Pair<A, B>(A, B);\n\ntrait RightDispatch {\n    fn tag_left_other() -> i32;\n    fn tag_left_i32() -> i32;\n}\nimpl<B> RightDispatch for B {\n    default fn tag_left_other() -> i32 { 0 }\n    default fn tag_left_i32() -> i32 { 2 }\n}\nimpl RightDispatch for i32 {\n    fn tag_left_other() -> i32 { 1 }\n    fn tag_left_i32() -> i32 { 3 }\n}\n\ntrait LeftDispatch<B> {\n    fn tag_pair() -> i32;\n}\nimpl<A, B> LeftDispatch<B> for A {\n    default fn tag_pair() -> i32 { <B as RightDispatch>::tag_left_other() }\n}\nimpl<B> LeftDispatch<B> for i32 {\n    fn tag_pair() -> i32 { <B as RightDispatch>::tag_left_i32() }\n}\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<A, B> Tr for Pair<A, B> {\n    fn tag() -> i32 { <A as LeftDispatch<B>>::tag_pair() }\n}\n\nfn main() {\n    let p = Pair(1i32, 2i32);\n    assert_eq!(p.0 + p.1, 3);\n    assert_eq!(<Pair<bool, bool> as Tr>::tag(), 0);\n    assert_eq!(<Pair<bool, i32> as Tr>::tag(), 1);\n    assert_eq!(<Pair<i32, bool> as Tr>::tag(), 2);\n    assert_eq!(<Pair<i32, i32> as Tr>::tag(), 3);\n}\n",
+      "rust_flags": [],
+      "source_note": "IR encodes the native 4-impl RFC 1210 lattice with unique MGU meet impl Pair<i32, i32>. Since rustc nightly lacks intersection-impl syntax (E0119), the Rust harness realizes the exact 4-arm meet semantics via 2-stage min_specialization helper traits (Miri-verified).",
+      "title": "RFC 1210 specialization lattice: Pair<A,B>, Pair<A,i32>, Pair<i32,B>, with unique meet Pair<i32,i32>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct Pair<A, B>(A, B);\n\ntrait RightDispatch {\n    fn tag_left_other() -> i32;\n    fn tag_left_i32() -> i32;\n}\nimpl<B> RightDispatch for B {\n    default fn tag_left_other() -> i32 { 0 }\n    default fn tag_left_i32() -> i32 { 2 }\n}\nimpl RightDispatch for i32 {\n    fn tag_left_other() -> i32 { 1 }\n    fn tag_left_i32() -> i32 { 3 }\n}\n\ntrait LeftDispatch<B> {\n    fn tag_pair() -> i32;\n}\nimpl<A, B> LeftDispatch<B> for A {\n    default fn tag_pair() -> i32 { <B as RightDispatch>::tag_left_other() }\n}\nimpl<B> LeftDispatch<B> for i32 {\n    fn tag_pair() -> i32 { <B as RightDispatch>::tag_left_i32() }\n}\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<A, B> Tr for Pair<A, B> {\n    fn tag() -> i32 { <A as LeftDispatch<B>>::tag_pair() }\n}\n\nfn main() {\n    let p = Pair(1i32, 2i32);\n    assert_eq!(p.0 + p.1, 3);\n    assert_eq!(<Pair<bool, bool> as Tr>::tag(), 0);\n    assert_eq!(<Pair<bool, i32> as Tr>::tag(), 1);\n    assert_eq!(<Pair<i32, bool> as Tr>::tag(), 2);\n    assert_eq!(<Pair<i32, i32> as Tr>::tag(), 3);\n}\n",
+      "verbatim_sha256": "761a421ae48c00f8336214165dde4ff2316a3a3fa0742bab3fdb11684e892250"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_11_lattice_self_vs_trait_arg_meet",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "id": "m_top",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Map",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "U"
+                }
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "m_arg",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Map",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "U"
+              ]
+            },
+            "id": "m_self",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Map",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "U"
+                }
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "id": "m_meet",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Map",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "gwb_11_lattice_self_vs_trait_arg_meet",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Map"
+          },
+          {
+            "expect": "hold",
+            "id": "sel_meet",
+            "kind": "select_impl",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Map",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ]
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "generics": {
+              "types": [
+                "U"
+              ]
+            },
+            "name": "Map"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait ArgDispatch {\n    fn tag_other_self() -> i32;\n    fn tag_i32_self() -> i32;\n}\nimpl<U> ArgDispatch for U {\n    default fn tag_other_self() -> i32 { 0 }\n    default fn tag_i32_self() -> i32 { 2 }\n}\nimpl ArgDispatch for bool {\n    fn tag_other_self() -> i32 { 1 }\n    fn tag_i32_self() -> i32 { 3 }\n}\n\ntrait Map<U> {\n    fn tag() -> i32;\n}\nimpl<T, U> Map<U> for T {\n    default fn tag() -> i32 { <U as ArgDispatch>::tag_other_self() }\n}\nimpl<U> Map<U> for i32 {\n    fn tag() -> i32 { <U as ArgDispatch>::tag_i32_self() }\n}\n\nfn main() {\n    assert_eq!(<() as Map<()>>::tag(), 0);\n    assert_eq!(<() as Map<bool>>::tag(), 1);\n    assert_eq!(<i32 as Map<()>>::tag(), 2);\n    assert_eq!(<i32 as Map<bool>>::tag(), 3);\n}\n",
+      "rust_flags": [],
+      "source_note": "IR encodes native 4-impl lattice meet across self_ty (i32) and trait_args (bool) with unique MGU meet Tr<bool> for i32; Rust harness realizes the exact 4-arm meet via 2-stage helper dispatch.",
+      "title": "RFC 1210 lattice across self_ty and trait_arg: Tr<U> for T, Tr<bool> for T, Tr<U> for i32, meet Tr<bool> for i32",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait ArgDispatch {\n    fn tag_other_self() -> i32;\n    fn tag_i32_self() -> i32;\n}\nimpl<U> ArgDispatch for U {\n    default fn tag_other_self() -> i32 { 0 }\n    default fn tag_i32_self() -> i32 { 2 }\n}\nimpl ArgDispatch for bool {\n    fn tag_other_self() -> i32 { 1 }\n    fn tag_i32_self() -> i32 { 3 }\n}\n\ntrait Map<U> {\n    fn tag() -> i32;\n}\nimpl<T, U> Map<U> for T {\n    default fn tag() -> i32 { <U as ArgDispatch>::tag_other_self() }\n}\nimpl<U> Map<U> for i32 {\n    fn tag() -> i32 { <U as ArgDispatch>::tag_i32_self() }\n}\n\nfn main() {\n    assert_eq!(<() as Map<()>>::tag(), 0);\n    assert_eq!(<() as Map<bool>>::tag(), 1);\n    assert_eq!(<i32 as Map<()>>::tag(), 2);\n    assert_eq!(<i32 as Map<bool>>::tag(), 3);\n}\n",
+      "verbatim_sha256": "7266c1aea2966bc2f1b66d6e2fd6305f015b588302f3417a3456a8751248c06e"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_12_sized_over_unsized",
+      "ir": {
+        "impls": [
+          {
+            "id": "sz_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Sized"
+          },
+          {
+            "id": "sz_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "Sized"
+          },
+          {
+            "id": "sz_unit",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Sized"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "S",
+                "value": false
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "unsized_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "SizeTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "S",
+                "value": true
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "sized_spec",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "SizeTag",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Sized"
+              }
+            ]
+          }
+        ],
+        "name": "gwb_12_sized_over_unsized",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "SizeTag"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Sized"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "S",
+                "ty": "bool"
+              }
+            ],
+            "name": "SizeTag"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait SizeTag {\n    fn is_sized() -> bool;\n}\nimpl<T: ?Sized> SizeTag for T {\n    default fn is_sized() -> bool { false }\n}\nimpl<T: Sized> SizeTag for T {\n    fn is_sized() -> bool { true }\n}\n\nfn main() {\n    assert!(<i32 as SizeTag>::is_sized());\n    assert!(!<str as SizeTag>::is_sized());\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests Tier-2 equal-header specialization with parametric lifetime-independent Sized marker trait (contrasts with P19b ground bound).",
+      "title": "Equal-header specialization impl<T: Sized> over default impl<T: ?Sized>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait SizeTag {\n    fn is_sized() -> bool;\n}\nimpl<T: ?Sized> SizeTag for T {\n    default fn is_sized() -> bool { false }\n}\nimpl<T: Sized> SizeTag for T {\n    fn is_sized() -> bool { true }\n}\n\nfn main() {\n    assert!(<i32 as SizeTag>::is_sized());\n    assert!(!<str as SizeTag>::is_sized());\n}\n",
+      "verbatim_sha256": "19b13f6709ede3fc55f8cae82262f36534cbcdaa49d10fbef930f6c0177928bc"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_13_copy_adt_wf_bound",
+      "ir": {
+        "impls": [
+          {
+            "id": "cm_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "CopyMark"
+          },
+          {
+            "id": "cm_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "CopyMark"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_box",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "CopyBox"
+            },
+            "trait": "Tr",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "CopyMark"
+              }
+            ]
+          }
+        ],
+        "name": "gwb_13_copy_adt_wf_bound",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "CopyBox",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "CopyMark"
+              }
+            ]
+          }
+        ],
+        "traits": [
+          {
+            "name": "CopyMark"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct CopyBox<T: Copy>(T);\n\ntrait Tr {\n    fn tag(&self) -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag(&self) -> i32 { 0 }\n}\nimpl<T: Copy> Tr for CopyBox<T> {\n    fn tag(&self) -> i32 { 1 }\n}\n\nfn main() {\n    let b = CopyBox(99i32);\n    assert_eq!(b.0, 99);\n    assert_eq!(b.tag(), 1);\n    assert_eq!(42i32.tag(), 0);\n}\n",
+      "rust_flags": [],
+      "source_note": "Compiles under pure min_specialization (no rustc_attrs) because T: Copy is an ADT WF predicate and transitively lifetime-independent.",
+      "title": "Specializing on struct CopyBox<T: Copy> with lifetime-independent Copy WF bound",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\nstruct CopyBox<T: Copy>(T);\n\ntrait Tr {\n    fn tag(&self) -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag(&self) -> i32 { 0 }\n}\nimpl<T: Copy> Tr for CopyBox<T> {\n    fn tag(&self) -> i32 { 1 }\n}\n\nfn main() {\n    let b = CopyBox(99i32);\n    assert_eq!(b.0, 99);\n    assert_eq!(b.tag(), 1);\n    assert_eq!(42i32.tag(), 0);\n}\n",
+      "verbatim_sha256": "f2192e30d49ffa952ff0456241e98838c2eef6fa7934d95d2295ce2fdb2e3e1b"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_14_copy_marker_equal_hdr_chain",
+      "ir": {
+        "impls": [
+          {
+            "id": "cm_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "CopyMark"
+          },
+          {
+            "id": "cm_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "CopyMark"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_copy",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "CopyMark"
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "id": "tr_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "gwb_14_copy_marker_equal_hdr_chain",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "CopyMark"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T: Copy> Tr for T {\n    default fn tag() -> i32 { 1 }\n}\nimpl Tr for i32 {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    assert_eq!(<String as Tr>::tag(), 0);\n    assert_eq!(<bool as Tr>::tag(), 1);\n    assert_eq!(<i32 as Tr>::tag(), 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Models sound equal-header specialization on lifetime-free CopyMark followed by concrete leaf i32.",
+      "title": "Equal-header lifetime-independent Copy specialization T -> T: Copy -> i32",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T: Copy> Tr for T {\n    default fn tag() -> i32 { 1 }\n}\nimpl Tr for i32 {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    assert_eq!(<String as Tr>::tag(), 0);\n    assert_eq!(<bool as Tr>::tag(), 1);\n    assert_eq!(<i32 as Tr>::tag(), 2);\n}\n",
+      "verbatim_sha256": "9cefa4719246d2726e08d6d02316a0f9721abd84475a054b2b7801158df7ae1a"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_15_pure_marker_specialization_trait",
+      "ir": {
+        "impls": [
+          {
+            "id": "pm_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "PureMark"
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "pm_wrap",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "PureMark",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "PureMark"
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_pm",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "PureMark"
+              }
+            ]
+          }
+        ],
+        "name": "gwb_15_pure_marker_specialization_trait",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "name": "PureMark"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization, rustc_attrs)]\n#![allow(internal_features)]\n\nstruct Wrap<T>(T);\n\n#[rustc_specialization_trait]\ntrait PureMark {}\nimpl PureMark for i32 {}\nimpl<T: PureMark> PureMark for Wrap<T> {}\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T: PureMark> Tr for T {\n    fn tag() -> i32 { 1 }\n}\n\nfn main() {\n    let w = Wrap(7i32);\n    assert_eq!(w.0, 7);\n    assert_eq!(<bool as Tr>::tag(), 0);\n    assert_eq!(<i32 as Tr>::tag(), 1);\n    assert_eq!(<Wrap<i32> as Tr>::tag(), 1);\n    assert_eq!(<Wrap<bool> as Tr>::tag(), 0);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests transitive SpecSafeTrait on a pure type-structure trait with recursive impl<T: PureMark> PureMark for Wrap<T>.",
+      "title": "Pure lifetime-free specialization trait PureMark with recursive Wrap<T> impl",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization, rustc_attrs)]\n#![allow(internal_features)]\n\nstruct Wrap<T>(T);\n\n#[rustc_specialization_trait]\ntrait PureMark {}\nimpl PureMark for i32 {}\nimpl<T: PureMark> PureMark for Wrap<T> {}\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T: PureMark> Tr for T {\n    fn tag() -> i32 { 1 }\n}\n\nfn main() {\n    let w = Wrap(7i32);\n    assert_eq!(w.0, 7);\n    assert_eq!(<bool as Tr>::tag(), 0);\n    assert_eq!(<i32 as Tr>::tag(), 1);\n    assert_eq!(<Wrap<i32> as Tr>::tag(), 1);\n    assert_eq!(<Wrap<bool> as Tr>::tag(), 0);\n}\n",
+      "verbatim_sha256": "b236f8382e259d40642bb29bf6662967882d8f23462e8405d5be96b455c5ce16"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_16_two_hop_pure_supertrait_spec",
+      "ir": {
+        "impls": [
+          {
+            "id": "ma_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "MarkA"
+          },
+          {
+            "id": "ma_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "MarkA"
+          },
+          {
+            "id": "mb_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "MarkB"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "t0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "t1",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "MarkA"
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "t2",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "MarkA"
+              },
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "MarkB"
+              }
+            ]
+          }
+        ],
+        "name": "gwb_16_two_hop_pure_supertrait_spec",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "MarkA"
+          },
+          {
+            "name": "MarkB",
+            "supertraits": [
+              {
+                "trait": "MarkA"
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization, rustc_attrs)]\n#![allow(internal_features)]\n\n#[rustc_specialization_trait]\ntrait MarkA {}\n#[rustc_specialization_trait]\ntrait MarkB: MarkA {}\n\nimpl MarkA for i32 {}\nimpl MarkA for bool {}\nimpl MarkB for i32 {}\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T: MarkA> Tr for T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<T: MarkA + MarkB> Tr for T {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    assert_eq!(<() as Tr>::tag(), 0);\n    assert_eq!(<bool as Tr>::tag(), 1);\n    assert_eq!(<i32 as Tr>::tag(), 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive control for multi-hop P16: both MarkA and MarkB are transitively lifetime-free.",
+      "title": "Two-hop lifetime-free trait hierarchy MarkB: MarkA specializing T -> T: MarkA -> T: MarkA + MarkB",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization, rustc_attrs)]\n#![allow(internal_features)]\n\n#[rustc_specialization_trait]\ntrait MarkA {}\n#[rustc_specialization_trait]\ntrait MarkB: MarkA {}\n\nimpl MarkA for i32 {}\nimpl MarkA for bool {}\nimpl MarkB for i32 {}\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<T: MarkA> Tr for T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<T: MarkA + MarkB> Tr for T {\n    fn tag() -> i32 { 2 }\n}\n\nfn main() {\n    assert_eq!(<() as Tr>::tag(), 0);\n    assert_eq!(<bool as Tr>::tag(), 1);\n    assert_eq!(<i32 as Tr>::tag(), 2);\n}\n",
+      "verbatim_sha256": "fed52ade5890560bec19ef7f7298d93af938b8deb1f4a4c570e4e256ffcc9a2d"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_17_default_assoc_checked_item_bound",
+      "ir": {
+        "impls": [
+          {
+            "id": "m_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Mark"
+          },
+          {
+            "id": "m_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "default": true,
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "o_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "OutTr"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ],
+            "id": "o_bool",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "OutTr"
+          }
+        ],
+        "name": "gwb_17_default_assoc_checked_item_bound",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "OutTr"
+          },
+          {
+            "assoc": "Out",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "id": "norm_bool",
+            "kind": "normalize",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "OutTr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "OutTr"
+                    },
+                    "trait": "Mark"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "OutTr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Mark {}\nimpl Mark for i32 {}\nimpl Mark for bool {}\n\ntrait OutTr {\n    type Out: Mark;\n    fn tag() -> i32;\n}\nimpl<T> OutTr for T {\n    default type Out = i32;\n    default fn tag() -> i32 { 0 }\n}\nimpl OutTr for bool {\n    type Out = bool;\n    fn tag() -> i32 { 1 }\n}\n\nfn require_mark<X: Mark>() {}\n\nfn main() {\n    require_mark::<<bool as OutTr>::Out>();\n    require_mark::<<() as OutTr>::Out>();\n    assert_eq!(<bool as OutTr>::tag(), 1);\n    assert_eq!(<() as OutTr>::tag(), 0);\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive control for #164548: both default Out=i32 and specialized Out=bool satisfy Mark.",
+      "title": "default type Out: Mark with checked item_bounds on both blanket and concrete impl",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Mark {}\nimpl Mark for i32 {}\nimpl Mark for bool {}\n\ntrait OutTr {\n    type Out: Mark;\n    fn tag() -> i32;\n}\nimpl<T> OutTr for T {\n    default type Out = i32;\n    default fn tag() -> i32 { 0 }\n}\nimpl OutTr for bool {\n    type Out = bool;\n    fn tag() -> i32 { 1 }\n}\n\nfn require_mark<X: Mark>() {}\n\nfn main() {\n    require_mark::<<bool as OutTr>::Out>();\n    require_mark::<<() as OutTr>::Out>();\n    assert_eq!(<bool as OutTr>::tag(), 1);\n    assert_eq!(<() as OutTr>::tag(), 0);\n}\n",
+      "verbatim_sha256": "d2bb901e10302641dac27c15dab26b6fe126b69910d04af60ac247d7c4114a2a"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_18_default_assoc_static_item_bound",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "default": true,
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "s_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "StaticOut"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ],
+            "id": "s_wrap",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "StaticOut"
+          }
+        ],
+        "name": "gwb_18_default_assoc_static_item_bound",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "StaticOut"
+          },
+          {
+            "assoc": "Out",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "id": "norm_wrap",
+            "kind": "normalize",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "StaticOut"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "outlives_ty",
+                    "lt": "'static",
+                    "ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "StaticOut"
+                    }
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "StaticOut"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\nstruct Wrap<T>(T);\n\ntrait StaticOut {\n    type Out: 'static;\n    fn tag() -> i32;\n}\nimpl<T> StaticOut for T {\n    default type Out = i32;\n    default fn tag() -> i32 { 0 }\n}\nimpl StaticOut for Wrap<i32> {\n    type Out = bool;\n    fn tag() -> i32 { 1 }\n}\n\nfn require_static<X: 'static>() {}\n\nfn main() {\n    let w = Wrap(1i32);\n    assert_eq!(w.0, 1);\n    require_static::<<Wrap<i32> as StaticOut>::Out>();\n    require_static::<<bool as StaticOut>::Out>();\n    assert_eq!(<Wrap<i32> as StaticOut>::tag(), 1);\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive control for #164548 outlives item_bounds: both default i32 and override bool outlive 'static.",
+      "title": "default type Out: 'static satisfied by blanket T and concrete Wrap<i32> override",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\nstruct Wrap<T>(T);\n\ntrait StaticOut {\n    type Out: 'static;\n    fn tag() -> i32;\n}\nimpl<T> StaticOut for T {\n    default type Out = i32;\n    default fn tag() -> i32 { 0 }\n}\nimpl StaticOut for Wrap<i32> {\n    type Out = bool;\n    fn tag() -> i32 { 1 }\n}\n\nfn require_static<X: 'static>() {}\n\nfn main() {\n    let w = Wrap(1i32);\n    assert_eq!(w.0, 1);\n    require_static::<<Wrap<i32> as StaticOut>::Out>();\n    require_static::<<bool as StaticOut>::Out>();\n    assert_eq!(<Wrap<i32> as StaticOut>::tag(), 1);\n}\n",
+      "verbatim_sha256": "b73e0c48246fb22a719951d74ef916b0adb26310a739741c53fa5a258d088e6a"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_19_default_assoc_3level_chain",
+      "ir": {
+        "impls": [
+          {
+            "id": "m_unit",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Mark"
+          },
+          {
+            "id": "m_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Mark"
+          },
+          {
+            "id": "m_bool",
+            "self_ty": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "trait": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "default": true,
+                "ty": {
+                  "kind": "prim",
+                  "name": "unit"
+                }
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "c0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "OutChain"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "default": true,
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "c1",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "OutChain"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ],
+            "id": "c2",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "OutChain"
+          }
+        ],
+        "name": "gwb_19_default_assoc_3level_chain",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "OutChain"
+          },
+          {
+            "assoc": "Out",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "bool"
+            },
+            "id": "norm_leaf",
+            "kind": "normalize",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "OutChain"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "OutChain"
+                    },
+                    "trait": "Mark"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "OutChain"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Mark {}\nimpl Mark for () {}\nimpl Mark for i32 {}\nimpl Mark for bool {}\n\nstruct Wrap<T>(T);\n\ntrait OutChain {\n    type Out: Mark;\n    fn tag() -> i32;\n}\nimpl<T> OutChain for T {\n    default type Out = ();\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> OutChain for Wrap<T> {\n    default type Out = i32;\n    default fn tag() -> i32 { 1 }\n}\nimpl OutChain for Wrap<bool> {\n    type Out = bool;\n    fn tag() -> i32 { 2 }\n}\n\nfn require_mark<X: Mark>() {}\n\nfn main() {\n    let w = Wrap(false);\n    assert!(!w.0);\n    require_mark::<<i32 as OutChain>::Out>();\n    require_mark::<<Wrap<i32> as OutChain>::Out>();\n    require_mark::<<Wrap<bool> as OutChain>::Out>();\n    assert_eq!(<Wrap<bool> as OutChain>::tag(), 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests multi-level default assoc type override where all 3 levels discharge Mark.",
+      "title": "Three-level default type Out: Mark chain T -> Wrap<T> -> Wrap<bool>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Mark {}\nimpl Mark for () {}\nimpl Mark for i32 {}\nimpl Mark for bool {}\n\nstruct Wrap<T>(T);\n\ntrait OutChain {\n    type Out: Mark;\n    fn tag() -> i32;\n}\nimpl<T> OutChain for T {\n    default type Out = ();\n    default fn tag() -> i32 { 0 }\n}\nimpl<T> OutChain for Wrap<T> {\n    default type Out = i32;\n    default fn tag() -> i32 { 1 }\n}\nimpl OutChain for Wrap<bool> {\n    type Out = bool;\n    fn tag() -> i32 { 2 }\n}\n\nfn require_mark<X: Mark>() {}\n\nfn main() {\n    let w = Wrap(false);\n    assert!(!w.0);\n    require_mark::<<i32 as OutChain>::Out>();\n    require_mark::<<Wrap<i32> as OutChain>::Out>();\n    require_mark::<<Wrap<bool> as OutChain>::Out>();\n    assert_eq!(<Wrap<bool> as OutChain>::tag(), 2);\n}\n",
+      "verbatim_sha256": "76c0b15980df2021f697e35c2746d43a2d468b062af620c778155d529a773555"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_20_min_spec_final_assoc_type",
+      "ir": {
+        "impls": [
+          {
+            "id": "cm_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "CopyMark"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "G",
+                "value": 0
+              }
+            ],
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "g_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Get"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "G",
+                "value": 1
+              }
+            ],
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "id": "g_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Get"
+          }
+        ],
+        "name": "gwb_20_min_spec_final_assoc_type",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Get"
+          },
+          {
+            "assoc": "Out",
+            "expect": "hold",
+            "expected": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "id": "norm_i32",
+            "kind": "normalize",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Get"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "CopyMark"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "G",
+                "ty": "i32"
+              }
+            ],
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Get"
+                    },
+                    "trait": "CopyMark"
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "Get"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Get {\n    type Out: Copy;\n    fn get(&self) -> Self::Out;\n}\nimpl<T> Get for T {\n    type Out = i32;\n    default fn get(&self) -> i32 { 0 }\n}\nimpl Get for i32 {\n    fn get(&self) -> i32 { *self }\n}\n\nfn main() {\n    assert_eq!(17i32.get(), 17);\n    assert_eq!(true.get(), 0);\n}\n",
+      "rust_flags": [],
+      "source_note": "Valid under pure min_specialization: parent fixes type Out = i32 (not default) and child specializes method.",
+      "title": "min_specialization with non-default final assoc type Out: Copy and specialized method",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Get {\n    type Out: Copy;\n    fn get(&self) -> Self::Out;\n}\nimpl<T> Get for T {\n    type Out = i32;\n    default fn get(&self) -> i32 { 0 }\n}\nimpl Get for i32 {\n    fn get(&self) -> i32 { *self }\n}\n\nfn main() {\n    assert_eq!(17i32.get(), 17);\n    assert_eq!(true.get(), 0);\n}\n",
+      "verbatim_sha256": "1203eb020441cd18657fff3f0edd4913de5f2175ba0cc98afd39228c6fbf5c24"
+    },
+    {
+      "category": "coherence",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_21_dyn_concrete_and_neg_disjoint",
+      "ir": {
+        "impls": [
+          {
+            "id": "p_a",
+            "self_ty": {
+              "kind": "adt",
+              "name": "SA"
+            },
+            "trait": "Tr"
+          },
+          {
+            "id": "n_b",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "SB"
+            },
+            "trait": "Tr"
+          },
+          {
+            "builtin": true,
+            "id": "d_tr",
+            "self_ty": {
+              "kind": "dyn_trait",
+              "lt": "'static",
+              "trait": "Tr"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "gwb_21_dyn_concrete_and_neg_disjoint",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "SA"
+          },
+          {
+            "name": "SB"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\ntrait Tr {\n    fn val(&self) -> i32;\n}\nstruct SA;\nstruct SB;\n\nimpl Tr for SA {\n    fn val(&self) -> i32 { 11 }\n}\nimpl !Tr for SB {}\n\nfn call_dyn(x: &dyn Tr) -> i32 {\n    x.val()\n}\n\nfn main() {\n    let a = SA;\n    let _b = SB;\n    assert_eq!(call_dyn(&a), 11);\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive control for V101-BUG-01 and #162069: positive, negative, and builtin dyn impls are pairwise disjoint.",
+      "title": "Disjoint concrete impl SA, negative impl !Tr for SB, and builtin dyn Tr",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\ntrait Tr {\n    fn val(&self) -> i32;\n}\nstruct SA;\nstruct SB;\n\nimpl Tr for SA {\n    fn val(&self) -> i32 { 11 }\n}\nimpl !Tr for SB {}\n\nfn call_dyn(x: &dyn Tr) -> i32 {\n    x.val()\n}\n\nfn main() {\n    let a = SA;\n    let _b = SB;\n    assert_eq!(call_dyn(&a), 11);\n}\n",
+      "verbatim_sha256": "02cc0fe81e84c6f5fea3f029bd430c25e04c4544350ef78c4f84586956d9e89f"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_22_spec_dyn_and_disjoint_neg",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "w_def",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "id": "w_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Tr"
+          },
+          {
+            "id": "n_notr",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "NoTr"
+            },
+            "trait": "Tr"
+          },
+          {
+            "builtin": true,
+            "id": "d_tr",
+            "self_ty": {
+              "kind": "dyn_trait",
+              "lt": "'static",
+              "trait": "Tr"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "gwb_22_spec_dyn_and_disjoint_neg",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          },
+          {
+            "name": "NoTr"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization, negative_impls)]\n\nstruct Wrap<T>(T);\nstruct NoTr;\n\ntrait Tr {\n    fn tag(&self) -> i32;\n}\nimpl<T> Tr for Wrap<T> {\n    default fn tag(&self) -> i32 { 0 }\n}\nimpl Tr for Wrap<i32> {\n    fn tag(&self) -> i32 { 1 }\n}\nimpl !Tr for NoTr {}\n\nfn call_dyn(x: &dyn Tr) -> i32 {\n    x.tag()\n}\n\nfn main() {\n    let _n = NoTr;\n    assert_eq!(call_dyn(&Wrap(5i32)), 1);\n    assert_eq!(call_dyn(&Wrap(true)), 0);\n}\n",
+      "rust_flags": [],
+      "source_note": "Combines specialization, negative impl, and dyn trait object cleanly with zero overlap.",
+      "title": "min_specialization Wrap<T>/Wrap<i32> coexisting with !Tr for NoTr and builtin dyn Tr",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization, negative_impls)]\n\nstruct Wrap<T>(T);\nstruct NoTr;\n\ntrait Tr {\n    fn tag(&self) -> i32;\n}\nimpl<T> Tr for Wrap<T> {\n    default fn tag(&self) -> i32 { 0 }\n}\nimpl Tr for Wrap<i32> {\n    fn tag(&self) -> i32 { 1 }\n}\nimpl !Tr for NoTr {}\n\nfn call_dyn(x: &dyn Tr) -> i32 {\n    x.tag()\n}\n\nfn main() {\n    let _n = NoTr;\n    assert_eq!(call_dyn(&Wrap(5i32)), 1);\n    assert_eq!(call_dyn(&Wrap(true)), 0);\n}\n",
+      "verbatim_sha256": "d6c0c338f6d5f54890c6567368a7d90c75fde48e3d090356666fbae355a844f6"
+    },
+    {
+      "category": "coherence",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_23_supertrait_dyn_and_neg_sub",
+      "ir": {
+        "impls": [
+          {
+            "id": "sup_a",
+            "self_ty": {
+              "kind": "adt",
+              "name": "SA"
+            },
+            "trait": "Sup"
+          },
+          {
+            "id": "sub_a",
+            "self_ty": {
+              "kind": "adt",
+              "name": "SA"
+            },
+            "trait": "Sub"
+          },
+          {
+            "id": "sup_b",
+            "self_ty": {
+              "kind": "adt",
+              "name": "SB"
+            },
+            "trait": "Sup"
+          },
+          {
+            "id": "neg_sub_b",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "SB"
+            },
+            "trait": "Sub"
+          },
+          {
+            "builtin": true,
+            "id": "dyn_sub",
+            "self_ty": {
+              "kind": "dyn_trait",
+              "lt": "'static",
+              "trait": "Sub"
+            },
+            "trait": "Sub"
+          },
+          {
+            "builtin": true,
+            "id": "dyn_sup",
+            "self_ty": {
+              "kind": "dyn_trait",
+              "lt": "'static",
+              "trait": "Sup"
+            },
+            "trait": "Sup"
+          }
+        ],
+        "name": "gwb_23_supertrait_dyn_and_neg_sub",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_sup",
+            "kind": "check_coherence",
+            "trait": "Sup"
+          },
+          {
+            "expect": "hold",
+            "id": "coh_sub",
+            "kind": "check_coherence",
+            "trait": "Sub"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "SA"
+          },
+          {
+            "name": "SB"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sup"
+          },
+          {
+            "name": "Sub",
+            "supertraits": [
+              {
+                "trait": "Sup"
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\ntrait Sup {\n    fn sup(&self) -> i32;\n}\ntrait Sub: Sup {\n    fn sub(&self) -> i32;\n}\n\nstruct SA;\nstruct SB;\n\nimpl Sup for SA {\n    fn sup(&self) -> i32 { 1 }\n}\nimpl Sub for SA {\n    fn sub(&self) -> i32 { 2 }\n}\nimpl Sup for SB {\n    fn sup(&self) -> i32 { 3 }\n}\nimpl !Sub for SB {}\n\nfn use_sub(x: &dyn Sub) -> i32 {\n    x.sup() + x.sub()\n}\nfn use_sup(x: &dyn Sup) -> i32 {\n    x.sup()\n}\n\nfn main() {\n    assert_eq!(use_sub(&SA), 3);\n    assert_eq!(use_sup(&SB), 3);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests synthetic dyn Sub supertrait impls staying disjoint from !Sub for concrete SB.",
+      "title": "Supertrait hierarchy Sub: Sup with SA: Sub, SB: Sup + !Sub, and builtin dyn Sub",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(negative_impls)]\n\ntrait Sup {\n    fn sup(&self) -> i32;\n}\ntrait Sub: Sup {\n    fn sub(&self) -> i32;\n}\n\nstruct SA;\nstruct SB;\n\nimpl Sup for SA {\n    fn sup(&self) -> i32 { 1 }\n}\nimpl Sub for SA {\n    fn sub(&self) -> i32 { 2 }\n}\nimpl Sup for SB {\n    fn sup(&self) -> i32 { 3 }\n}\nimpl !Sub for SB {}\n\nfn use_sub(x: &dyn Sub) -> i32 {\n    x.sup() + x.sub()\n}\nfn use_sup(x: &dyn Sup) -> i32 {\n    x.sup()\n}\n\nfn main() {\n    assert_eq!(use_sub(&SA), 3);\n    assert_eq!(use_sup(&SB), 3);\n}\n",
+      "verbatim_sha256": "8ed5f5a6a1638fb6beefcd8451ac4a2b4c437f788c7d7892dd616dfb90cfbabd"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_24_generic_neg_disjoint_wrapper",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "w_def",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "id": "w_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Wrap"
+            },
+            "trait": "Tr"
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "neg_box2",
+            "negative": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Box2"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "gwb_24_generic_neg_disjoint_wrapper",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Wrap"
+          },
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Box2"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization, negative_impls)]\n\nstruct Wrap<T>(T);\nstruct Box2<T>(T);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for Wrap<T> {\n    default fn tag() -> i32 { 0 }\n}\nimpl Tr for Wrap<i32> {\n    fn tag() -> i32 { 1 }\n}\nimpl<T> !Tr for Box2<T> {}\n\nfn main() {\n    let b = Box2(3i32);\n    let w = Wrap(3i32);\n    assert_eq!(b.0, w.0);\n    assert_eq!(<Wrap<i32> as Tr>::tag(), 1);\n    assert_eq!(<Wrap<bool> as Tr>::tag(), 0);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests unification-based PosNegDisjoint on two distinct parameterized ADTs.",
+      "title": "Generic negative impl<T> !Tr for Box2<T> disjoint from specializing Wrap<T> / Wrap<i32>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization, negative_impls)]\n\nstruct Wrap<T>(T);\nstruct Box2<T>(T);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<T> Tr for Wrap<T> {\n    default fn tag() -> i32 { 0 }\n}\nimpl Tr for Wrap<i32> {\n    fn tag() -> i32 { 1 }\n}\nimpl<T> !Tr for Box2<T> {}\n\nfn main() {\n    let b = Box2(3i32);\n    let w = Wrap(3i32);\n    assert_eq!(b.0, w.0);\n    assert_eq!(<Wrap<i32> as Tr>::tag(), 1);\n    assert_eq!(<Wrap<bool> as Tr>::tag(), 0);\n}\n",
+      "verbatim_sha256": "ef832ad2814634a356e88439894d28ff1eb5d1a089858929206b303be7fe57f1"
+    },
+    {
+      "category": "dyn",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_25_hrtb_dyn_upcast_coherence",
+      "ir": {
+        "impls": [
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "sup_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "Sup",
+            "trait_args": [
+              {
+                "kind": "lt",
+                "lt": "'a"
+              }
+            ]
+          },
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "sub_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "Sub",
+            "trait_args": [
+              {
+                "kind": "lt",
+                "lt": "'a"
+              }
+            ]
+          }
+        ],
+        "name": "gwb_25_hrtb_dyn_upcast_coherence",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_sup",
+            "kind": "check_coherence",
+            "trait": "Sup"
+          },
+          {
+            "expect": "hold",
+            "id": "coh_sub",
+            "kind": "check_coherence",
+            "trait": "Sub"
+          },
+          {
+            "env": {
+              "assumptions": [],
+              "lifetimes": [
+                "'r"
+              ],
+              "types": []
+            },
+            "expect": "hold",
+            "id": "upcast_sub_sup",
+            "kind": "sub_ty",
+            "sub": {
+              "binder": {
+                "lifetimes": [
+                  "'a"
+                ]
+              },
+              "kind": "dyn_trait",
+              "lt": "'r",
+              "trait": "Sub",
+              "trait_args": [
+                {
+                  "kind": "lt",
+                  "lt": "'a"
+                }
+              ]
+            },
+            "sup": {
+              "binder": {
+                "lifetimes": [
+                  "'b"
+                ]
+              },
+              "kind": "dyn_trait",
+              "lt": "'r",
+              "trait": "Sup",
+              "trait_args": [
+                {
+                  "kind": "lt",
+                  "lt": "'b"
+                }
+              ]
+            }
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "S"
+          }
+        ],
+        "traits": [
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "name": "Sup"
+          },
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "name": "Sub",
+            "supertraits": [
+              {
+                "trait": "Sup",
+                "trait_args": [
+                  {
+                    "kind": "lt",
+                    "lt": "'a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Sup<'a> {\n    fn get(&self, x: &'a i32) -> i32;\n}\ntrait Sub<'a>: Sup<'a> {\n    fn extra(&self, x: &'a i32) -> i32;\n}\n\nstruct S;\nimpl<'a> Sup<'a> for S {\n    fn get(&self, x: &'a i32) -> i32 { *x }\n}\nimpl<'a> Sub<'a> for S {\n    fn extra(&self, x: &'a i32) -> i32 { *x + 1 }\n}\n\nfn upcast<'r>(x: &'r (dyn for<'a> Sub<'a> + 'r)) -> &'r (dyn for<'a> Sup<'a> + 'r) {\n    x\n}\n\nfn main() {\n    let s = S;\n    let v = 7i32;\n    assert_eq!(upcast(&s).get(&v), 7);\n}\n",
+      "rust_flags": [],
+      "source_note": "Exercises HRTB dyn supertrait upcasting jointly with Wall B coherence.",
+      "title": "Higher-ranked dyn for<'a> Sub<'a> upcast to dyn for<'a> Sup<'a> with coherent impls",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Sup<'a> {\n    fn get(&self, x: &'a i32) -> i32;\n}\ntrait Sub<'a>: Sup<'a> {\n    fn extra(&self, x: &'a i32) -> i32;\n}\n\nstruct S;\nimpl<'a> Sup<'a> for S {\n    fn get(&self, x: &'a i32) -> i32 { *x }\n}\nimpl<'a> Sub<'a> for S {\n    fn extra(&self, x: &'a i32) -> i32 { *x + 1 }\n}\n\nfn upcast<'r>(x: &'r (dyn for<'a> Sub<'a> + 'r)) -> &'r (dyn for<'a> Sup<'a> + 'r) {\n    x\n}\n\nfn main() {\n    let s = S;\n    let v = 7i32;\n    assert_eq!(upcast(&s).get(&v), 7);\n}\n",
+      "verbatim_sha256": "3e59a7923ecde4a81ad294685632d78c97cf68b2090eacb0aa79c4bae07a87d8"
+    },
+    {
+      "category": "dyn",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_26_hrtb_dyn_164521_positive_control",
+      "ir": {
+        "impls": [
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "id": "holds_all",
+            "self_ty": {
+              "inner": {
+                "kind": "param",
+                "name": "T"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "Holds",
+            "where_clauses": [
+              {
+                "kind": "outlives_ty",
+                "lt": "'a",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "a_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "TrA",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "id": "b_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "TrB",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              },
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "U"
+                }
+              }
+            ]
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "id": "sub_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "Sub",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              },
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "U"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "gwb_26_hrtb_dyn_164521_positive_control",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_sub",
+            "kind": "check_coherence",
+            "trait": "Sub"
+          },
+          {
+            "env": {
+              "assumptions": [],
+              "lifetimes": [
+                "'r"
+              ],
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "expect": "hold",
+            "id": "upcast_ok",
+            "kind": "sub_ty",
+            "sub": {
+              "kind": "dyn_trait",
+              "lt": "'r",
+              "trait": "Sub",
+              "trait_args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "U"
+                  }
+                }
+              ]
+            },
+            "sup": {
+              "kind": "dyn_trait",
+              "lt": "'r",
+              "trait": "TrB",
+              "trait_args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "U"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "S"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Holds"
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "TrA"
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "name": "TrB"
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "name": "Sub",
+            "supertraits": [
+              {
+                "trait": "TrA",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ]
+              },
+              {
+                "trait": "TrB",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  },
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "U"
+                    }
+                  }
+                ]
+              }
+            ],
+            "where_clauses": [
+              {
+                "binder": {
+                  "lifetimes": [
+                    "'a"
+                  ]
+                },
+                "kind": "for_all",
+                "pred": {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "inner": {
+                      "kind": "param",
+                      "name": "Self"
+                    },
+                    "kind": "ref",
+                    "lt": "'a"
+                  },
+                  "trait": "Holds"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Holds {}\nimpl<'a, T: ?Sized + 'a> Holds for &'a T {}\n\ntrait TrA<T> {\n    fn a(&self, t: T) -> T;\n}\ntrait TrB<T, U> {\n    fn b(&self, t: T) -> i32;\n}\ntrait Sub<T, U>: TrA<T> + TrB<T, U>\nwhere\n    for<'a> &'a Self: Holds,\n{}\n\nstruct S;\nimpl<T> TrA<T> for S {\n    fn a(&self, t: T) -> T { t }\n}\nimpl<T, U> TrB<T, U> for S {\n    fn b(&self, _: T) -> i32 { 42 }\n}\nimpl<T, U> Sub<T, U> for S {}\n\nfn upcast<'r, T, U>(x: &'r (dyn Sub<T, U> + 'r)) -> &'r (dyn TrB<T, U> + 'r) {\n    x\n}\n\nfn main() {\n    let s = S;\n    assert_eq!(upcast::<i32, bool>(&s).b(7), 42);\n}\n",
+      "rust_flags": [],
+      "source_note": "Unlike red_164521, Holds is implemented for all &'a T (including &'a dyn Sub), so DynVtableConsistent holds and upcast is sound.",
+      "title": "Positive control for #164521: dyn Sub<T, U> -> dyn B<T, U> with blanket Holds for &'a T",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Holds {}\nimpl<'a, T: ?Sized + 'a> Holds for &'a T {}\n\ntrait TrA<T> {\n    fn a(&self, t: T) -> T;\n}\ntrait TrB<T, U> {\n    fn b(&self, t: T) -> i32;\n}\ntrait Sub<T, U>: TrA<T> + TrB<T, U>\nwhere\n    for<'a> &'a Self: Holds,\n{}\n\nstruct S;\nimpl<T> TrA<T> for S {\n    fn a(&self, t: T) -> T { t }\n}\nimpl<T, U> TrB<T, U> for S {\n    fn b(&self, _: T) -> i32 { 42 }\n}\nimpl<T, U> Sub<T, U> for S {}\n\nfn upcast<'r, T, U>(x: &'r (dyn Sub<T, U> + 'r)) -> &'r (dyn TrB<T, U> + 'r) {\n    x\n}\n\nfn main() {\n    let s = S;\n    assert_eq!(upcast::<i32, bool>(&s).b(7), 42);\n}\n",
+      "verbatim_sha256": "d69bacaae5f3b69b91492e64b0b07af8808cce7aa93448f3a939fb867251b498"
+    },
+    {
+      "category": "dyn",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_27_dyn_supertrait_assoc_upcast",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "id": "b_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "Base"
+          },
+          {
+            "id": "m_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "Mid"
+          },
+          {
+            "id": "l_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "Leaf"
+          }
+        ],
+        "name": "gwb_27_dyn_supertrait_assoc_upcast",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh_base",
+            "kind": "check_coherence",
+            "trait": "Base"
+          },
+          {
+            "env": {
+              "assumptions": [
+                {
+                  "a": "'l",
+                  "b": "'s",
+                  "kind": "outlives_lt"
+                }
+              ],
+              "lifetimes": [
+                "'l",
+                "'s"
+              ],
+              "types": []
+            },
+            "expect": "hold",
+            "id": "upcast_leaf_base",
+            "kind": "sub_ty",
+            "sub": {
+              "kind": "dyn_trait",
+              "lt": "'l",
+              "trait": "Leaf"
+            },
+            "sup": {
+              "assoc_bindings": [
+                {
+                  "assoc": "Out",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "dyn_trait",
+              "lt": "'s",
+              "trait": "Base"
+            }
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "S"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_types": [
+              {
+                "name": "Out"
+              }
+            ],
+            "name": "Base"
+          },
+          {
+            "name": "Mid",
+            "supertraits": [
+              {
+                "trait": "Base"
+              }
+            ]
+          },
+          {
+            "name": "Leaf",
+            "supertraits": [
+              {
+                "trait": "Mid"
+              }
+            ],
+            "where_clauses": [
+              {
+                "assoc": "Out",
+                "kind": "proj_eq",
+                "rhs": {
+                  "kind": "prim",
+                  "name": "i32"
+                },
+                "self_ty": {
+                  "kind": "param",
+                  "name": "Self"
+                },
+                "trait": "Base"
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Base {\n    type Out;\n    fn out(&self) -> Self::Out;\n}\ntrait Mid: Base {}\ntrait Leaf: Mid<Out = i32> {}\n\nstruct S;\nimpl Base for S {\n    type Out = i32;\n    fn out(&self) -> i32 { 55 }\n}\nimpl Mid for S {}\nimpl Leaf for S {}\n\nfn upcast<'l: 's, 's>(x: &'s (dyn Leaf + 'l)) -> &'s (dyn Base<Out = i32> + 's) {\n    x\n}\n\nfn main() {\n    let s = S;\n    assert_eq!(upcast(&s).out(), 55);\n}\n",
+      "rust_flags": [],
+      "source_note": "Combines 2-hop supertrait assoc equality, covariant object lifetime narrowing ('l: 's), and coherence.",
+      "title": "Two-hop dyn Leaf + 'l upcast to dyn Base<Out = i32> + 's with coherent concrete impls",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Base {\n    type Out;\n    fn out(&self) -> Self::Out;\n}\ntrait Mid: Base {}\ntrait Leaf: Mid<Out = i32> {}\n\nstruct S;\nimpl Base for S {\n    type Out = i32;\n    fn out(&self) -> i32 { 55 }\n}\nimpl Mid for S {}\nimpl Leaf for S {}\n\nfn upcast<'l: 's, 's>(x: &'s (dyn Leaf + 'l)) -> &'s (dyn Base<Out = i32> + 's) {\n    x\n}\n\nfn main() {\n    let s = S;\n    assert_eq!(upcast(&s).out(), 55);\n}\n",
+      "verbatim_sha256": "16328ebf6432a15e3d40521ac9e3d96e1e863afcc24abce9321825fb9ef664d9"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_28_ref_i32_over_ref_t",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "r0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "RefTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "id": "r1",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "param",
+                "name": "T"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "RefTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "r2",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "RefTag"
+          }
+        ],
+        "name": "gwb_28_ref_i32_over_ref_t",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "RefTag"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "RefTag"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait RefTag {\n    fn tag() -> i32;\n}\nimpl<T> RefTag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<'a, T> RefTag for &'a T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<'a> RefTag for &'a i32 {\n    fn tag() -> i32 { 2 }\n}\n\nfn check_ref<'a, T>(_x: &'a T) -> i32 {\n    <&'a T as RefTag>::tag()\n}\n\nfn main() {\n    let x = 5i32;\n    let b = true;\n    assert_eq!(<i32 as RefTag>::tag(), 0);\n    assert_eq!(check_ref(&b), 1);\n    assert_eq!(check_ref(&x), 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests unconstrained lifetime parameter 'a across 3 levels of ref specialization.",
+      "title": "Unconstrained-lifetime ref chain T -> &'a T -> &'a i32",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait RefTag {\n    fn tag() -> i32;\n}\nimpl<T> RefTag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<'a, T> RefTag for &'a T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<'a> RefTag for &'a i32 {\n    fn tag() -> i32 { 2 }\n}\n\nfn check_ref<'a, T>(_x: &'a T) -> i32 {\n    <&'a T as RefTag>::tag()\n}\n\nfn main() {\n    let x = 5i32;\n    let b = true;\n    assert_eq!(<i32 as RefTag>::tag(), 0);\n    assert_eq!(check_ref(&b), 1);\n    assert_eq!(check_ref(&x), 2);\n}\n",
+      "verbatim_sha256": "6196343c07c44960f415d238933111b1613dce984701804a928c0bb1c9ae3137"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_29_ref_imm_and_mut_branches",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "m0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "MutTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "id": "mi1",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "param",
+                "name": "T"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "MutTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "mi2",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "MutTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 3
+              }
+            ],
+            "default": true,
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "id": "mm1",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "param",
+                "name": "T"
+              },
+              "kind": "ref",
+              "lt": "'a",
+              "mut": true
+            },
+            "trait": "MutTag"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 4
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "mm2",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "ref",
+              "lt": "'a",
+              "mut": true
+            },
+            "trait": "MutTag"
+          }
+        ],
+        "name": "gwb_29_ref_imm_and_mut_branches",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "MutTag"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "MutTag"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait MutTag {\n    fn tag() -> i32;\n}\nimpl<T> MutTag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<'a, T> MutTag for &'a T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<'a> MutTag for &'a i32 {\n    fn tag() -> i32 { 2 }\n}\nimpl<'a, T> MutTag for &'a mut T {\n    default fn tag() -> i32 { 3 }\n}\nimpl<'a> MutTag for &'a mut i32 {\n    fn tag() -> i32 { 4 }\n}\n\nfn check_imm<'a, T>(_x: &'a T) -> i32 {\n    <&'a T as MutTag>::tag()\n}\nfn check_mut<'a, T>(_x: &'a mut T) -> i32 {\n    <&'a mut T as MutTag>::tag()\n}\n\nfn main() {\n    let mut x = 10i32;\n    let mut b = false;\n    assert_eq!(<i32 as MutTag>::tag(), 0);\n    assert_eq!(check_imm(&b), 1);\n    assert_eq!(check_imm(&x), 2);\n    assert_eq!(check_mut(&mut b), 3);\n    assert_eq!(check_mut(&mut x), 4);\n}\n",
+      "rust_flags": [],
+      "source_note": "Tests unconstrained lifetimes across both immutable and mutable reference branches.",
+      "title": "Disjoint &'a T / &'a i32 and &'a mut T / &'a mut i32 specialization branches",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait MutTag {\n    fn tag() -> i32;\n}\nimpl<T> MutTag for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<'a, T> MutTag for &'a T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<'a> MutTag for &'a i32 {\n    fn tag() -> i32 { 2 }\n}\nimpl<'a, T> MutTag for &'a mut T {\n    default fn tag() -> i32 { 3 }\n}\nimpl<'a> MutTag for &'a mut i32 {\n    fn tag() -> i32 { 4 }\n}\n\nfn check_imm<'a, T>(_x: &'a T) -> i32 {\n    <&'a T as MutTag>::tag()\n}\nfn check_mut<'a, T>(_x: &'a mut T) -> i32 {\n    <&'a mut T as MutTag>::tag()\n}\n\nfn main() {\n    let mut x = 10i32;\n    let mut b = false;\n    assert_eq!(<i32 as MutTag>::tag(), 0);\n    assert_eq!(check_imm(&b), 1);\n    assert_eq!(check_imm(&x), 2);\n    assert_eq!(check_mut(&mut b), 3);\n    assert_eq!(check_mut(&mut x), 4);\n}\n",
+      "verbatim_sha256": "74ea941d9a2c8b5e0f91ae6d0b37b9bc9c7c31db7c210404c6dc51cc2b803347"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "accept",
+      "id": "gwb_30_nested_distinct_lt_refs",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "dr0",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "DeepRef"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "lifetimes": [
+                "'a",
+                "'b"
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "id": "dr1",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "inner": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "kind": "ref",
+                "lt": "'b"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "DeepRef"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a",
+                "'b"
+              ]
+            },
+            "id": "dr2",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "inner": {
+                  "kind": "prim",
+                  "name": "i32"
+                },
+                "kind": "ref",
+                "lt": "'b"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "DeepRef"
+          }
+        ],
+        "name": "gwb_30_nested_distinct_lt_refs",
+        "obligations": [
+          {
+            "expect": "hold",
+            "id": "coh",
+            "kind": "check_coherence",
+            "trait": "DeepRef"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "DeepRef"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait DeepRef {\n    fn tag() -> i32;\n}\nimpl<T> DeepRef for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<'a, 'b, T> DeepRef for &'a &'b T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<'a, 'b> DeepRef for &'a &'b i32 {\n    fn tag() -> i32 { 2 }\n}\n\nfn check_deep<'a, 'b, T>(_x: &'a &'b T) -> i32 {\n    <&'a &'b T as DeepRef>::tag()\n}\n\nfn main() {\n    let x = 3i32;\n    let b = true;\n    let rx = &x;\n    let rb = &b;\n    assert_eq!(<i32 as DeepRef>::tag(), 0);\n    assert_eq!(check_deep(&rb), 1);\n    assert_eq!(check_deep(&rx), 2);\n}\n",
+      "rust_flags": [],
+      "source_note": "Positive control for #40582: lifetimes 'a and 'b are distinct and unconstrained (no equality or 'static).",
+      "title": "Nested distinct unconstrained lifetimes T -> &'a &'b T -> &'a &'b i32",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait DeepRef {\n    fn tag() -> i32;\n}\nimpl<T> DeepRef for T {\n    default fn tag() -> i32 { 0 }\n}\nimpl<'a, 'b, T> DeepRef for &'a &'b T {\n    default fn tag() -> i32 { 1 }\n}\nimpl<'a, 'b> DeepRef for &'a &'b i32 {\n    fn tag() -> i32 { 2 }\n}\n\nfn check_deep<'a, 'b, T>(_x: &'a &'b T) -> i32 {\n    <&'a &'b T as DeepRef>::tag()\n}\n\nfn main() {\n    let x = 3i32;\n    let b = true;\n    let rx = &x;\n    let rb = &b;\n    assert_eq!(<i32 as DeepRef>::tag(), 0);\n    assert_eq!(check_deep(&rb), 1);\n    assert_eq!(check_deep(&rx), 2);\n}\n",
+      "verbatim_sha256": "995b41e321c32790defb698436d345ba32cadb64d169f2e5d11b22163c504c20"
+    }
+  ],
+  "ir_count": 30,
+  "schema": "rust_ty_zoo_green_v1",
+  "version": "1.0.0"
+}

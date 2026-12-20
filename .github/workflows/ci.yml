@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean v4.34.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Hygiene check (no sorry/admit/native_decide/trustCompiler)
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          for p in sorted(pathlib.Path("lean").rglob("*.lean")):
+              text = p.read_text()
+              no_block = re.sub(r"/-.*?-/", "", text, flags=re.S)
+              clean = "\n".join(re.sub(r"--.*$", "", ln) for ln in no_block.splitlines())
+              m = re.search(r"\b(sorry|admit|native_decide|ofReduceBool|Lean\.trustCompiler)\b", clean)
+              if m:
+                  raise SystemExit(f"Disallowed token '{m.group(0)}' in {p}")
+          print("Lean hygiene OK")
+          PY
+      - name: Build MiniRustTy and minirustty-check
+        working-directory: lean
+        run: lake build MiniRustTy minirustty-check
+      - name: Run checked-in Wall A-D Green/Red corpora
+        run: python3 scripts/check_corpora.py

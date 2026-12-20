@@ -1,0 +1,6033 @@
+{
+  "category_counts": {
+    "disjoint_fields": 4,
+    "disjoint_slices": 4,
+    "opaque_closure_hrtb": 4,
+    "patterns_lifetimes": 4,
+    "place_mention": 4,
+    "polonius_pc3": 4,
+    "reinit_after_move": 4,
+    "storage_drop_nll": 3,
+    "two_phase": 5
+  },
+  "count": 36,
+  "data_sha256": "419371e9f10d8c57484ae4f7a8cf3439f7c663bcf99219262617828069ccbe1a",
+  "entries": [
+    {
+      "category": "two_phase",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_01_twophase_vec_push_len",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 2,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 3,
+                "subset_edges": []
+              },
+              {
+                "kind": "activate_two_phase",
+                "loan": 0
+              },
+              {
+                "arg_moves": [
+                  true,
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 1,
+                    "projs": []
+                  },
+                  {
+                    "local": 3,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 4,
+                "subset_edges": []
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 4,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "two_phase",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          },
+          {
+            "id": 1,
+            "kind": "shared",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "v",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_mut",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_len_ref",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "len_val",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_01_twophase_vec_push_len",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r_push"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r_len"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut v = vec![10usize, 20];\n    v.push(v.len());\n    assert_eq!(v, vec![10, 20, 2]);\n}\n",
+      "source_sha256": "bb0006dad68f25056cd0e7e68a749f7192380b13c26a6142765f3d13b85d682f"
+    },
+    {
+      "category": "two_phase",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_02_twophase_option_insert_cond",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 2,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 3,
+                "subset_edges": []
+              }
+            ],
+            "term": {
+              "cond": 3,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 4,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 10
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 3
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 4,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 20
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 3
+            }
+          },
+          {
+            "id": 3,
+            "stmts": [
+              {
+                "kind": "activate_two_phase",
+                "loan": 0
+              },
+              {
+                "arg_moves": [
+                  true,
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 1,
+                    "projs": []
+                  },
+                  {
+                    "local": 4,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 5,
+                "subset_edges": [
+                  {
+                    "sub": 0,
+                    "sup": 2
+                  }
+                ]
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 5,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 11
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 6,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "two_phase",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          },
+          {
+            "id": 1,
+            "kind": "shared",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "opt",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_recv",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_is",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "cond",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "val",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 5,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              2
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 6,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_02_twophase_option_insert_cond",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'recv"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'is"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut opt: Option<i32> = Some(5);\n    let r = opt.insert(if opt.is_some() { 10 } else { 20 });\n    *r += 1;\n    assert_eq!(opt, Some(11));\n}\n",
+      "source_sha256": "bca616dab46e57d73756994e9dcc18b5d1f18b6608b9c0319d5227c9e61fcef7"
+    },
+    {
+      "category": "two_phase",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_03_twophase_loop_push_len",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [],
+            "term": {
+              "kind": "goto",
+              "target": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [],
+            "term": {
+              "cond": 1,
+              "else_bb": 3,
+              "kind": "branch",
+              "then_bb": 2
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 3,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 4,
+                "subset_edges": []
+              },
+              {
+                "kind": "activate_two_phase",
+                "loan": 0
+              },
+              {
+                "arg_moves": [
+                  true,
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 2,
+                    "projs": []
+                  },
+                  {
+                    "local": 4,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 5,
+                "subset_edges": []
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 1
+            }
+          },
+          {
+            "id": 3,
+            "stmts": [
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 6,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "two_phase",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          },
+          {
+            "id": 1,
+            "kind": "shared",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "v",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "cond",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_mut",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_len",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "len_val",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 5,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "unit",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 6,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_03_twophase_loop_push_len",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'recv"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'len"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut v: Vec<usize> = Vec::new();\n    for _ in 0..3 {\n        v.push(v.len());\n    }\n    assert_eq!(v, vec![0, 1, 2]);\n}\n",
+      "source_sha256": "697e0480c19bd3f03ef1234eda755f311f7b4008a061e475f4715272cf3e0f7f"
+    },
+    {
+      "category": "two_phase",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_04_twophase_disjoint_fields",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 2,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false,
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 3,
+                    "projs": []
+                  },
+                  {
+                    "local": 1,
+                    "projs": [
+                      {
+                        "kind": "deref"
+                      }
+                    ]
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 4,
+                "subset_edges": []
+              },
+              {
+                "kind": "activate_two_phase",
+                "loan": 1
+              },
+              {
+                "arg_moves": [
+                  true,
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 2,
+                    "projs": []
+                  },
+                  {
+                    "local": 4,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 5,
+                "subset_edges": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 5
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 6,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 1,
+                  "kind": "field"
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "two_phase",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 0,
+                  "kind": "field"
+                }
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "kind": "shared",
+            "origin": 2,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 0,
+                  "kind": "field"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "p",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "rb",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_recv",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tmp_len",
+            "origins": [
+              2
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "val",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 5,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "unit",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 6,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_04_twophase_disjoint_fields",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'rb"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'recv"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'len"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Pair {\n    a: Vec<usize>,\n    b: usize,\n}\nfn main() {\n    let mut p = Pair { a: vec![1], b: 4 };\n    let rb = &mut p.b;\n    p.a.push(p.a.len() + *rb);\n    *rb += 1;\n    assert_eq!(p.a, vec![1, 5]);\n    assert_eq!(p.b, 5);\n}\n",
+      "source_sha256": "5694cd203719b0df06bb4f5f67e26088c8e1f6975acdf5ac3c78204fb95f110b"
+    },
+    {
+      "category": "two_phase",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_05_twophase_disjoint_elements",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 2,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false,
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 3,
+                    "projs": []
+                  },
+                  {
+                    "local": 1,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 4,
+                "subset_edges": []
+              },
+              {
+                "kind": "activate_two_phase",
+                "loan": 1
+              },
+              {
+                "arg_moves": [
+                  true,
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 2,
+                    "projs": []
+                  },
+                  {
+                    "local": 4,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 5,
+                "subset_edges": []
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 6,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 1
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "two_phase",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "kind": "shared",
+            "origin": 2,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 0
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "arr",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "second",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "first_recv",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "first_len",
+            "origins": [
+              2
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "arg",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 5,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "unit",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 6,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_05_twophase_disjoint_elements",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'sec"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'f_recv"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'f_len"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut arr = [vec![1usize], vec![2usize, 3usize]];\n    let [first, second] = &mut arr;\n    first.push(first.len() + second.len());\n    second.push(9);\n    assert_eq!(arr[0], vec![1, 3]);\n    assert_eq!(arr[1], vec![2, 3, 9]);\n}\n",
+      "source_sha256": "f91ba246cbf3c2db226e864d1e0f22bd90c3263fa01b8a6d3a0c8e00d9210169"
+    },
+    {
+      "category": "polonius_pc3",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_06_polonius_pc3_branch_option",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              }
+            ],
+            "term": {
+              "cond": 1,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [],
+            "term": {
+              "kind": "return",
+              "ret_local": 2,
+              "ret_outlives": [
+                {
+                  "sub": 1,
+                  "sup": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 42
+                }
+              },
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": [
+                {
+                  "sub": 2,
+                  "sup": 0
+                }
+              ]
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "deref"
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 2,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "deref"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "slot",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "cond",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r1",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r2",
+            "origins": [
+              2
+            ]
+          }
+        ],
+        "name": "gwd_06_polonius_pc3_branch_option",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "universal",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r1"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'r2"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn get_or_set<'a>(slot: &'a mut Option<i32>) -> &'a mut i32 {\n    if let Some(r) = slot.as_mut() {\n        return r;\n    }\n    *slot = Some(42);\n    slot.as_mut().unwrap()\n}\nfn main() {\n    let mut x = None;\n    let r = get_or_set(&mut x);\n    assert_eq!(*r, 42);\n    *r = 7;\n    assert_eq!(*get_or_set(&mut x), 7);\n}\n",
+      "source_sha256": "5e9f48835178aafed750957f385dfd13aef02eb087567cba7aa30c62d194238f"
+    },
+    {
+      "category": "polonius_pc3",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_07_polonius_pc3_branch_vec",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              }
+            ],
+            "term": {
+              "cond": 1,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 2,
+              "ret_outlives": [
+                {
+                  "sub": 1,
+                  "sup": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 99
+                }
+              },
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": [
+                {
+                  "sub": 2,
+                  "sup": 0
+                }
+              ]
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "deref"
+                },
+                {
+                  "kind": "const_index",
+                  "offset": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 2,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "deref"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "v",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "cond",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r2",
+            "origins": [
+              2
+            ]
+          }
+        ],
+        "name": "gwd_07_polonius_pc3_branch_vec",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "universal",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'r2"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn first_positive_or_push<'a>(v: &'a mut Vec<i32>) -> &'a mut i32 {\n    if let Some(r) = v.get_mut(0) {\n        if *r > 0 {\n            return r;\n        }\n    }\n    v.push(99);\n    v.last_mut().unwrap()\n}\nfn main() {\n    let mut v = vec![-1];\n    let r = first_positive_or_push(&mut v);\n    assert_eq!(*r, 99);\n    let mut v2 = vec![5];\n    assert_eq!(*first_positive_or_push(&mut v2), 5);\n}\n",
+      "source_sha256": "88301afd3b51e62aef0576b14bc6fb257d2db00a256db955ea6681feec5f514b"
+    },
+    {
+      "category": "polonius_pc3",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_08_polonius_pc3_loop_vec",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [],
+            "term": {
+              "cond": 1,
+              "else_bb": 4,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              }
+            ],
+            "term": {
+              "cond": 2,
+              "else_bb": 3,
+              "kind": "branch",
+              "then_bb": 2
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": [
+                {
+                  "sub": 1,
+                  "sup": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 3,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 7
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 0
+            }
+          },
+          {
+            "id": 4,
+            "stmts": [
+              {
+                "dst": 4,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 4,
+              "ret_outlives": [
+                {
+                  "sub": 2,
+                  "sup": 0
+                }
+              ]
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "deref"
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 2,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "deref"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "v",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "loop_c",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "hit_c",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r_end",
+            "origins": [
+              2
+            ]
+          }
+        ],
+        "name": "gwd_08_polonius_pc3_loop_vec",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "universal",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'r_end"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn find_or_grow<'a>(v: &'a mut Vec<i32>, target: i32) -> &'a mut i32 {\n    for _ in 0..3 {\n        if let Some(r) = v.last_mut() {\n            if *r == target {\n                return r;\n            }\n        }\n        v.push(target);\n    }\n    v.last_mut().unwrap()\n}\nfn main() {\n    let mut v = vec![1];\n    let r = find_or_grow(&mut v, 7);\n    assert_eq!(*r, 7);\n    assert_eq!(v, vec![1, 7]);\n}\n",
+      "source_sha256": "dba9fd48065d95ff92bad05521b17732057bf7e137d73f1388c19ddb3621749e"
+    },
+    {
+      "category": "polonius_pc3",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_09_polonius_pc3_loop_scalar",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [],
+            "term": {
+              "cond": 1,
+              "else_bb": 4,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              }
+            ],
+            "term": {
+              "cond": 2,
+              "else_bb": 3,
+              "kind": "branch",
+              "then_bb": 2
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": [
+                {
+                  "sub": 1,
+                  "sup": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 3,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 1
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 0
+            }
+          },
+          {
+            "id": 4,
+            "stmts": [],
+            "term": {
+              "kind": "return",
+              "ret_local": 0,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "deref"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "x",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "loop_c",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ge_c",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              1
+            ]
+          }
+        ],
+        "name": "gwd_09_polonius_pc3_loop_scalar",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "universal",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn bump_until<'a>(x: &'a mut i32, limit: i32) -> &'a mut i32 {\n    for _ in 0..5 {\n        let r: &mut i32 = &mut *x;\n        if *r >= limit {\n            return r;\n        }\n        *x += 1;\n    }\n    x\n}\nfn main() {\n    let mut x = 2;\n    let r = bump_until(&mut x, 5);\n    assert_eq!(*r, 5);\n    *r = 8;\n    assert_eq!(x, 8);\n}\n",
+      "source_sha256": "44e5e6f99ff7a2b60b89436b091e1aa512f48377ae8f1427328e61d486c31651"
+    },
+    {
+      "category": "disjoint_fields",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_10_disjoint_fields_mut_pair",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 11
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 22
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 0,
+                  "kind": "field"
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 1,
+                  "kind": "field"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "p",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r0",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r1",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_10_disjoint_fields_mut_pair",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r0"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r1"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Pair(i32, i32);\nfn main() {\n    let mut p = Pair(1, 2);\n    let r0 = &mut p.0;\n    let r1 = &mut p.1;\n    *r0 += 10;\n    *r1 += 20;\n    assert_eq!((*r0, *r1), (11, 22));\n}\n",
+      "source_sha256": "a0ff5d7b85772894b9da187b15b5384b9f1a5cb726b5d41f1eef1d9324f3024e"
+    },
+    {
+      "category": "disjoint_fields",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_11_disjoint_fields_nested",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 2,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "copy",
+                  "place": {
+                    "local": 3,
+                    "projs": [
+                      {
+                        "kind": "deref"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "copy",
+                  "place": {
+                    "local": 3,
+                    "projs": [
+                      {
+                        "kind": "deref"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 3,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 4,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 0,
+                  "kind": "field"
+                },
+                {
+                  "idx": 0,
+                  "kind": "field"
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 0,
+                  "kind": "field"
+                },
+                {
+                  "idx": 1,
+                  "kind": "field"
+                }
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "kind": "shared",
+            "origin": 2,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 1,
+                  "kind": "field"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "o",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "a",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "b",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "c",
+            "origins": [
+              2
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_11_disjoint_fields_nested",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'b"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'c"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Inner(i32, i32);\nstruct Outer(Inner, i32);\nfn main() {\n    let mut o = Outer(Inner(1, 2), 3);\n    let a = &mut o.0.0;\n    let b = &mut o.0.1;\n    let c = &o.1;\n    *a += *c;\n    *b += *c;\n    assert_eq!((*a, *b, *c), (4, 5, 3));\n}\n",
+      "source_sha256": "d7da41ae1139024dc10e503ce8e02d5d32f524eedc3d5ede6fe60ca8341ab369"
+    },
+    {
+      "category": "disjoint_fields",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_12_partial_move_read_other_field",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "move",
+                  "place": {
+                    "local": 0,
+                    "projs": [
+                      {
+                        "idx": 0,
+                        "kind": "field"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": []
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 1,
+                  "kind": "field"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "h",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "moved",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r1",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_12_partial_move_read_other_field",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r1"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Holders(Box<i32>, Box<i32>);\nfn main() {\n    let mut h = Holders(Box::new(10), Box::new(20));\n    let moved = h.0;\n    let r1 = &mut h.1;\n    **r1 += *moved;\n    assert_eq!(**r1, 30);\n}\n",
+      "source_sha256": "24eceb4ef5011568279bcd105241422952833413c47dc5d0815f7eba1b843642"
+    },
+    {
+      "category": "disjoint_fields",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_13_partial_move_reinit_whole",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "move",
+                  "place": {
+                    "local": 0,
+                    "projs": [
+                      {
+                        "idx": 0,
+                        "kind": "field"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 25
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "idx": 0,
+                      "kind": "field"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "move",
+                  "place": {
+                    "local": 1,
+                    "projs": []
+                  }
+                }
+              },
+              {
+                "arg_moves": [
+                  true
+                ],
+                "args": [
+                  {
+                    "local": 0,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 3,
+                "subset_edges": []
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 1,
+                  "kind": "field"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "h",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "moved",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r1",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_13_partial_move_reinit_whole",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r1"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Holders(Box<i32>, Box<i32>);\nfn sum_holders(h: Holders) -> i32 {\n    *h.0 + *h.1\n}\nfn main() {\n    let mut h = Holders(Box::new(10), Box::new(20));\n    let moved = h.0;\n    let r1 = &mut h.1;\n    **r1 += 5;\n    let _ = *r1;\n    h.0 = Box::new(*moved + 1);\n    assert_eq!(sum_holders(h), 36);\n}\n",
+      "source_sha256": "1a4ad9bc67b7ba4d24492c135e964d7e5d3cc82fd106abdbc901f3c4ad09f14a"
+    },
+    {
+      "category": "disjoint_slices",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_14_const_index_disjoint_mut",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 11
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 22
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 1
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "arr",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "a",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "b",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_14_const_index_disjoint_mut",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'b"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut arr = [10i32, 20, 30];\n    let [a, b, ..] = &mut arr;\n    *a += 1;\n    *b += 2;\n    assert_eq!((*a, *b), (11, 22));\n    assert_eq!(arr, [11, 22, 30]);\n}\n",
+      "source_sha256": "d6fddddc300c385f9c82bba3cb4ac61fe8562993987565728c7bd60e26b0bf18"
+    },
+    {
+      "category": "disjoint_slices",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_15_const_index_vs_subslice_mut",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 10
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    },
+                    {
+                      "kind": "const_index",
+                      "offset": 0
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 20
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "from": 1,
+                  "kind": "subslice",
+                  "to": 4
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "arr",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "head",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "tail",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_15_const_index_vs_subslice_mut",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'h"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'t"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut arr = [1i32, 2, 3, 4];\n    let [head, tail @ ..] = &mut arr;\n    *head = 10;\n    tail[0] = 20;\n    tail[2] = 40;\n    assert_eq!(*head, 10);\n    assert_eq!(arr, [10, 20, 3, 40]);\n}\n",
+      "source_sha256": "0ba64784b5554c734ed62c02760f5823d01f665d0ab2cce4c5fc0f7e3ca1e0cd"
+    },
+    {
+      "category": "disjoint_slices",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_16_subslice_disjoint_intervals",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    },
+                    {
+                      "kind": "const_index",
+                      "offset": 0
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 4
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    },
+                    {
+                      "kind": "const_index",
+                      "offset": 1
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 6
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "from": 0,
+                  "kind": "subslice",
+                  "to": 2
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 1,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "from": 2,
+                  "kind": "subslice",
+                  "to": 4
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "arr",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "left",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "right",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_16_subslice_disjoint_intervals",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'l"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut arr = [1i32, 2, 3, 4];\n    let (left, right) = arr.split_at_mut(2);\n    left[0] += right[0];\n    right[1] += left[1];\n    assert_eq!(left, &[4, 2]);\n    assert_eq!(right, &[3, 6]);\n}\n",
+      "source_sha256": "1c69650e77426d15d49fbd0c6badb71fc17ebef88e3f890185cae891cd201608"
+    },
+    {
+      "category": "disjoint_slices",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_17_const_index_partial_move_mut",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "move",
+                  "place": {
+                    "local": 0,
+                    "projs": [
+                      {
+                        "kind": "const_index",
+                        "offset": 0
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": []
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 1
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "arr",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "first",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "second",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_17_const_index_partial_move_mut",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'sec"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut arr = [Box::new(10i32), Box::new(20i32)];\n    let [first, ref mut second] = arr;\n    **second += *first;\n    assert_eq!(**second, 30);\n}\n",
+      "source_sha256": "0c8299a34ea2292f0fbdf58c85b2a7e4571edf01f97b79292fede0d058c5be3e"
+    },
+    {
+      "category": "place_mention",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_18_place_mention_init_ref",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "place_mention",
+                "place": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 2,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "v",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_18_place_mention_init_ref",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let v = String::from(\"ok\");\n    let r = &v;\n    let _ = *r;\n    assert_eq!(v, \"ok\");\n}\n",
+      "source_sha256": "3f83374fd72c829b4df03195d5137ee3c43b22764c7b7f8033ec50f5288f1e51"
+    },
+    {
+      "category": "place_mention",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_19_place_mention_nested_deref",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "dst": 2,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "kind": "place_mention",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    },
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 2,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    },
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          },
+          {
+            "id": 1,
+            "kind": "shared",
+            "origin": 1,
+            "place": {
+              "local": 1,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "v",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "rr",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_19_place_mention_nested_deref",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'rr"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let v = 42i32;\n    let r = &v;\n    let rr = &r;\n    let _ = **rr;\n    assert_eq!(**rr, 42);\n}\n",
+      "source_sha256": "59ec98e0f347ba790970cb0be5abbafec53f73f8606e2b4e5b4801a853f0621f"
+    },
+    {
+      "category": "place_mention",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_20_place_mention_uninit_zero_deref",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "kind": "storage_live",
+                "local": 0
+              },
+              {
+                "kind": "place_mention",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 7
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 1,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "x",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_20_place_mention_uninit_zero_deref",
+        "origins": [],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let x: i32;\n    let _ = x;\n    x = 7;\n    assert_eq!(x, 7);\n}\n",
+      "source_sha256": "f5d2764e9611a800ac9706d7a954e6fcde99fb3fb8620cccd33445d330c94756"
+    },
+    {
+      "category": "place_mention",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_21_place_mention_struct_field",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "kind": "place_mention",
+                "place": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "idx": 0,
+                      "kind": "field"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "place_mention",
+                "place": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "idx": 1,
+                      "kind": "field"
+                    },
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "idx": 0,
+                      "kind": "field"
+                    }
+                  ]
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": [
+                    {
+                      "idx": 1,
+                      "kind": "field"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 1,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "p",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_21_place_mention_struct_field",
+        "origins": [],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Pair(Box<i32>, Box<i32>);\nfn main() {\n    let p = Pair(Box::new(3), Box::new(4));\n    let _ = p.0;\n    let _ = *p.1;\n    assert_eq!(*p.0 + *p.1, 7);\n}\n",
+      "source_sha256": "17194594b8b30efd653dc9b005af1f55d4b78b0ca37284c6bbe52f5f4a336f55"
+    },
+    {
+      "category": "patterns_lifetimes",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_22_pattern_wildcard_destruct",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "bind_locals": [
+                  1
+                ],
+                "kind": "match_pattern",
+                "pat_outlives": [],
+                "place": {
+                  "local": 0,
+                  "projs": []
+                },
+                "reads_discriminant": true
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 2,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "m",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "a",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_22_pattern_wildcard_destruct",
+        "origins": [],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nenum Msg {\n    Pair(i32, i32),\n    Empty,\n}\nfn main() {\n    let m = Msg::Pair(10, 20);\n    let out = match m {\n        Msg::Pair(a, _) => a,\n        Msg::Empty => 0,\n    };\n    assert_eq!(out, 10);\n}\n",
+      "source_sha256": "bfc22db61e4c44904175d4bd3700d028090fd4687c9821e9c4db6ef25a7d03e1"
+    },
+    {
+      "category": "patterns_lifetimes",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_23_pattern_static_to_universal",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "bind_locals": [
+                  1
+                ],
+                "kind": "match_pattern",
+                "pat_outlives": [
+                  {
+                    "sub": 0,
+                    "sup": 1
+                  }
+                ],
+                "place": {
+                  "local": 0,
+                  "projs": []
+                },
+                "reads_discriminant": true
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 1,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "w",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              1
+            ]
+          }
+        ],
+        "name": "gwd_23_pattern_static_to_universal",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "static",
+            "name": "'static"
+          },
+          {
+            "id": 1,
+            "kind": "universal",
+            "name": "'a"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Wrap<'a>(&'a i32);\nstatic NUM: i32 = 42;\nfn unpack<'a>(_marker: &'a ()) -> &'a i32 {\n    let w: Wrap<'static> = Wrap(&NUM);\n    let Wrap::<'a>(r) = w;\n    r\n}\nfn main() {\n    let u = ();\n    assert_eq!(*unpack(&u), 42);\n}\n",
+      "source_sha256": "bc16833cb6c5b1b223ce32a7abeb177b2f261894493b6c34a3cbddbd7f5b99c0"
+    },
+    {
+      "category": "patterns_lifetimes",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_24_pattern_assumed_outlives",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "bind_locals": [
+                  1
+                ],
+                "kind": "match_pattern",
+                "pat_outlives": [
+                  {
+                    "sub": 0,
+                    "sup": 1
+                  }
+                ],
+                "place": {
+                  "local": 0,
+                  "projs": []
+                },
+                "reads_discriminant": true
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 1,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "w",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              1
+            ]
+          }
+        ],
+        "name": "gwd_24_pattern_assumed_outlives",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "universal",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "universal",
+            "name": "'b"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": [
+          {
+            "sub": 0,
+            "sup": 1
+          }
+        ]
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Wrap<'a>(&'a i32);\nfn narrow<'a: 'b, 'b>(w: Wrap<'a>) -> &'b i32 {\n    let Wrap::<'b>(r) = w;\n    r\n}\nfn main() {\n    let x = 9;\n    assert_eq!(*narrow(Wrap(&x)), 9);\n}\n",
+      "source_sha256": "647d81789d9e87218c528683bcdc280258e27282ab429e76e49d8267b4097699"
+    },
+    {
+      "category": "patterns_lifetimes",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_25_pattern_transitive_outlives",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "bind_locals": [
+                  1
+                ],
+                "kind": "match_pattern",
+                "pat_outlives": [
+                  {
+                    "sub": 0,
+                    "sup": 2
+                  }
+                ],
+                "place": {
+                  "local": 0,
+                  "projs": []
+                },
+                "reads_discriminant": true
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 1,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "w",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              2
+            ]
+          }
+        ],
+        "name": "gwd_25_pattern_transitive_outlives",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "universal",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "universal",
+            "name": "'b"
+          },
+          {
+            "id": 2,
+            "kind": "universal",
+            "name": "'c"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": [
+          {
+            "sub": 0,
+            "sup": 1
+          },
+          {
+            "sub": 1,
+            "sup": 2
+          }
+        ]
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Wrap<'a>(&'a i32);\nfn narrow3<'a, 'b, 'c>(w: Wrap<'a>) -> &'c i32\nwhere\n    'a: 'b,\n    'b: 'c,\n{\n    let Wrap::<'c>(r) = w;\n    r\n}\nfn main() {\n    let x = 13;\n    assert_eq!(*narrow3(Wrap(&x)), 13);\n}\n",
+      "source_sha256": "4f4731cd3b991a905a4e78ec835177645399d32621306a74d6dac58e0167851e"
+    },
+    {
+      "category": "opaque_closure_hrtb",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_26_opaque_drop_before_mut",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 1,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "opaque",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [
+                  {
+                    "opaque_origin": 1,
+                    "src_origin": 0
+                  }
+                ],
+                "ret_local": 2,
+                "subset_edges": []
+              },
+              {
+                "arg_moves": [
+                  true
+                ],
+                "args": [
+                  {
+                    "local": 2,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_ptr",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 3,
+                "subset_edges": [
+                  {
+                    "sub": 1,
+                    "sup": 2
+                  }
+                ]
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 3,
+                  "projs": []
+                }
+              },
+              {
+                "kind": "drop",
+                "local": 3
+              },
+              {
+                "dst": 4,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 4,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 5,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "kind": "const_index",
+                  "offset": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 3,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "v",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "rv",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": true,
+            "is_ref": false,
+            "name": "op",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": true,
+            "is_ref": false,
+            "name": "read",
+            "origins": [
+              2
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "vm",
+            "origins": [
+              3
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 5,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_26_opaque_drop_before_mut",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'rv"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'op"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'read"
+          },
+          {
+            "id": 3,
+            "kind": "local",
+            "name": "'vm"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn get<'a>(r: &'a u64) -> impl Fn() -> u64 + 'a {\n    move || *r\n}\nfn main() {\n    let mut v = vec![42u64];\n    let read = ((|a| a) as fn(_) -> _)(get(&v[0]));\n    let got = read();\n    drop(read);\n    v.clear();\n    v.push(got + 1);\n    assert_eq!(v, vec![43]);\n}\n",
+      "source_sha256": "3cf662fcfdf121e9f4aa59d9a9e61806ee7eceb1c615d11740a60d8a43156029"
+    },
+    {
+      "category": "opaque_closure_hrtb",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_27_opaque_fnptr_disjoint_field",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 1,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "opaque",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [
+                  {
+                    "opaque_origin": 1,
+                    "src_origin": 0
+                  }
+                ],
+                "ret_local": 2,
+                "subset_edges": []
+              },
+              {
+                "arg_moves": [
+                  true
+                ],
+                "args": [
+                  {
+                    "local": 2,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_ptr",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 3,
+                "subset_edges": [
+                  {
+                    "sub": 1,
+                    "sup": 2
+                  }
+                ]
+              },
+              {
+                "dst": 4,
+                "kind": "borrow",
+                "loan": 1,
+                "outlives": []
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 3,
+                  "projs": []
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 4,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 5,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 0,
+                  "kind": "field"
+                },
+                {
+                  "kind": "const_index",
+                  "offset": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 1,
+            "kind": "mut",
+            "origin": 3,
+            "place": {
+              "local": 0,
+              "projs": [
+                {
+                  "idx": 1,
+                  "kind": "field"
+                }
+              ]
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "t",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r0",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": true,
+            "is_ref": false,
+            "name": "op",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": true,
+            "is_ref": false,
+            "name": "read",
+            "origins": [
+              2
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "m1",
+            "origins": [
+              3
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 5,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_27_opaque_fnptr_disjoint_field",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r0"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'op"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'read"
+          },
+          {
+            "id": 3,
+            "kind": "local",
+            "name": "'m1"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nstruct Two(Vec<u64>, Vec<u64>);\nfn get<'a>(r: &'a u64) -> impl Fn() -> u64 + 'a {\n    move || *r\n}\nfn main() {\n    let mut t = Two(vec![11u64], vec![22u64]);\n    let read = ((|a| a) as fn(_) -> _)(get(&t.0[0]));\n    t.1.clear();\n    t.1.push(read());\n    assert_eq!(t.1, vec![11]);\n}\n",
+      "source_sha256": "f50aaabdb8429d56b6c93918a688c94cf4d0f10ed0468adf9abc559209845c5d"
+    },
+    {
+      "category": "opaque_closure_hrtb",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_28_hrtb_fnptr_valid_outlives",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 1,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "hrtb_fn_ptr",
+                "hrtb_check": [
+                  {
+                    "sub": 2,
+                    "sup": 2
+                  }
+                ],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 2,
+                "subset_edges": [
+                  {
+                    "sub": 0,
+                    "sup": 1
+                  }
+                ]
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 3,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "copy",
+                  "place": {
+                    "local": 2,
+                    "projs": [
+                      {
+                        "kind": "deref"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "copy",
+                  "place": {
+                    "local": 3,
+                    "projs": []
+                  }
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 4,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "x",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "rx",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": true,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "saved",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_28_hrtb_fnptr_valid_outlives",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'rx"
+          },
+          {
+            "id": 1,
+            "kind": "local",
+            "name": "'r"
+          },
+          {
+            "id": 2,
+            "kind": "placeholder",
+            "name": "'ph_x"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn id_ref<'x>(p: &'x i32) -> &'x i32 {\n    p\n}\nfn main() {\n    let mut x = 5i32;\n    let f: for<'x> fn(&'x i32) -> &'x i32 = id_ref;\n    let r = f(&x);\n    let saved = *r;\n    x = saved + 1;\n    assert_eq!(x, 6);\n}\n",
+      "source_sha256": "8cffeadf20e239da52105480f844523d606d6698fc96f36ce5200887765b0328"
+    },
+    {
+      "category": "opaque_closure_hrtb",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_29_opaque_return_entry_param_hrtb",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 3,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 0
+                }
+              }
+            ],
+            "term": {
+              "cond": 2,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 0,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "opaque",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [
+                  {
+                    "opaque_origin": 2,
+                    "src_origin": 0
+                  }
+                ],
+                "ret_local": 4,
+                "subset_edges": []
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 4,
+              "ret_outlives": [
+                {
+                  "sub": 2,
+                  "sup": 0
+                }
+              ]
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "arg_moves": [
+                  false
+                ],
+                "args": [
+                  {
+                    "local": 1,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "opaque",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [
+                  {
+                    "opaque_origin": 2,
+                    "src_origin": 0
+                  }
+                ],
+                "ret_local": 4,
+                "subset_edges": []
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 4,
+              "ret_outlives": [
+                {
+                  "sub": 2,
+                  "sup": 0
+                }
+              ]
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "s",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "t",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "flag",
+            "origins": []
+          },
+          {
+            "has_hrtb": true,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "_f",
+            "origins": [
+              1
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": true,
+            "is_ref": false,
+            "name": "ret_op",
+            "origins": [
+              2
+            ]
+          }
+        ],
+        "name": "gwd_29_opaque_return_entry_param_hrtb",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "universal",
+            "name": "'a"
+          },
+          {
+            "id": 1,
+            "kind": "placeholder",
+            "name": "'ph_u8"
+          },
+          {
+            "id": 2,
+            "kind": "local",
+            "name": "'op"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nuse std::fmt::Display;\nfn g(_: &u8) {}\nfn keep<'a>(s: &'a String, t: &'a String, flag: bool) -> impl Display + use<'a> {\n    let _f: fn(&u8) = g;\n    if flag {\n        return s;\n    }\n    t\n}\nfn main() {\n    let a = String::from(\"alpha\");\n    let b = String::from(\"beta\");\n    assert_eq!(format!(\"{}\", keep(&a, &b, true)), \"alpha\");\n    assert_eq!(format!(\"{}\", keep(&a, &b, false)), \"beta\");\n}\n",
+      "source_sha256": "90dc5853de6fa739e443d1e27b4061f147685243b7be6be56c45fe07ce3350dd"
+    },
+    {
+      "category": "reinit_after_move",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_30_reinit_scalar_branch_join",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "kind": "storage_live",
+                "local": 1
+              }
+            ],
+            "term": {
+              "cond": 0,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 10
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 3
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 20
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 3
+            }
+          },
+          {
+            "id": 3,
+            "stmts": [
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 1,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 1,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "flag",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "x",
+            "origins": []
+          }
+        ],
+        "name": "gwd_30_reinit_scalar_branch_join",
+        "origins": [],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn choose(flag: bool) -> i32 {\n    let x: i32;\n    if flag {\n        x = 10;\n    } else {\n        x = 20;\n    }\n    x\n}\nfn main() {\n    assert_eq!(choose(true), 10);\n    assert_eq!(choose(false), 20);\n}\n",
+      "source_sha256": "a57e56f82559cf01772272058297d14cf06f3518e99bf19038adf7a3417fdb3b"
+    },
+    {
+      "category": "reinit_after_move",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_31_reinit_noncopy_after_move",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "arg_moves": [
+                  true
+                ],
+                "args": [
+                  {
+                    "local": 0,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 1,
+                "subset_edges": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 15
+                }
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 2,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "b",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "first",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_31_reinit_noncopy_after_move",
+        "origins": [],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn take(b: Box<i32>) -> i32 {\n    *b\n}\nfn main() {\n    let mut b = Box::new(10);\n    let first = take(b);\n    b = Box::new(first + 5);\n    assert_eq!(*b, 15);\n}\n",
+      "source_sha256": "77d4903e92cc6e36fbff094c6f62519feab21ecadd356798d08a92ef36a12ba9"
+    },
+    {
+      "category": "reinit_after_move",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_32_reinit_noncopy_branch_join",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "arg_moves": [
+                  true
+                ],
+                "args": [
+                  {
+                    "local": 1,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 2,
+                "subset_edges": []
+              }
+            ],
+            "term": {
+              "cond": 0,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 4
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 3
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 5
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 3
+            }
+          },
+          {
+            "id": 3,
+            "stmts": [
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 3,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 4,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 1,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "flag",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "b",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "base",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 4,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_32_reinit_noncopy_branch_join",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn take(b: Box<i32>) -> i32 {\n    *b\n}\nfn run(flag: bool) -> i32 {\n    let mut b = Box::new(3);\n    let base = take(b);\n    if flag {\n        b = Box::new(base + 1);\n    } else {\n        b = Box::new(base + 2);\n    }\n    let r = &b;\n    **r\n}\nfn main() {\n    assert_eq!(run(true), 4);\n    assert_eq!(run(false), 5);\n}\n",
+      "source_sha256": "15eb23ea92477091d6538564869724bef6363b67a64fe836e9d9a0ae2682139f"
+    },
+    {
+      "category": "reinit_after_move",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_33_reinit_loop",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [],
+            "term": {
+              "cond": 1,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "arg_moves": [
+                  true
+                ],
+                "args": [
+                  {
+                    "local": 0,
+                    "projs": []
+                  }
+                ],
+                "callee_kind": "fn_def",
+                "hrtb_check": [],
+                "kind": "call",
+                "opaque_captures": [],
+                "ret_local": 2,
+                "subset_edges": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "move",
+                  "place": {
+                    "local": 2,
+                    "projs": []
+                  }
+                }
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 0
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 3,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "b",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "cond",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "next",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "ret",
+            "origins": []
+          }
+        ],
+        "name": "gwd_33_reinit_loop",
+        "origins": [],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn bump(b: Box<i32>) -> Box<i32> {\n    Box::new(*b + 1)\n}\nfn main() {\n    let mut b = Box::new(0);\n    for _ in 0..4 {\n        let next = bump(b);\n        b = next;\n    }\n    assert_eq!(*b, 4);\n}\n",
+      "source_sha256": "1c5c896d5ca8ffb7b30f6515e0d893dbd0c3ee1d873d9aeca20ceecc68f5e1bc"
+    },
+    {
+      "category": "storage_drop_nll",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_34_nll_drop_after_last_use",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "copy",
+                  "place": {
+                    "local": 1,
+                    "projs": [
+                      {
+                        "kind": "deref"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "drop",
+                "local": 0
+              },
+              {
+                "kind": "storage_dead",
+                "local": 0
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 2,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": false,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "x",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "copy",
+            "origins": []
+          }
+        ],
+        "name": "gwd_34_nll_drop_after_last_use",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let x = Box::new(77i32);\n    let r = &x;\n    let copy = **r;\n    drop(x);\n    assert_eq!(copy, 77);\n}\n",
+      "source_sha256": "1a3e4848a5284fb8a8931854328b8191712cf84c4e129fe4d03c96ec830c9602"
+    },
+    {
+      "category": "storage_drop_nll",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_35_nll_mut_expires_then_overwrite",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [
+              {
+                "dst": 1,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 1,
+                  "projs": [
+                    {
+                      "kind": "deref"
+                    }
+                  ]
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 5
+                }
+              },
+              {
+                "kind": "storage_dead",
+                "local": 1
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 10
+                }
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "copy",
+                  "place": {
+                    "local": 0,
+                    "projs": []
+                  }
+                }
+              },
+              {
+                "kind": "storage_dead",
+                "local": 0
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 2,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "mut",
+            "origin": 0,
+            "place": {
+              "local": 0,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "x",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": false,
+            "is_copy": false,
+            "is_mut_ref": true,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              0
+            ]
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "out",
+            "origins": []
+          }
+        ],
+        "name": "gwd_35_nll_mut_expires_then_overwrite",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut x = 1i32;\n    let r = &mut x;\n    *r = 5;\n    x = 10;\n    assert_eq!(x, 10);\n}\n",
+      "source_sha256": "5f794445c1a93c6c39c352a29ae5551c8cfcf591e307c068ba76b7ea77885d63"
+    },
+    {
+      "category": "storage_drop_nll",
+      "edition": "2024",
+      "expected": "accept",
+      "id": "gwd_36_nll_storage_reuse_loop",
+      "ir": {
+        "blocks": [
+          {
+            "id": 0,
+            "stmts": [],
+            "term": {
+              "cond": 1,
+              "else_bb": 2,
+              "kind": "branch",
+              "then_bb": 1
+            }
+          },
+          {
+            "id": 1,
+            "stmts": [
+              {
+                "kind": "storage_live",
+                "local": 2
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 2,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "const_val",
+                  "val": 2
+                }
+              },
+              {
+                "dst": 3,
+                "kind": "borrow",
+                "loan": 0,
+                "outlives": []
+              },
+              {
+                "kind": "assign",
+                "lhs": {
+                  "local": 0,
+                  "projs": []
+                },
+                "outlives": [],
+                "rhs": {
+                  "kind": "copy",
+                  "place": {
+                    "local": 3,
+                    "projs": [
+                      {
+                        "kind": "deref"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "kind": "storage_dead",
+                "local": 3
+              },
+              {
+                "kind": "storage_dead",
+                "local": 2
+              }
+            ],
+            "term": {
+              "kind": "goto",
+              "target": 0
+            }
+          },
+          {
+            "id": 2,
+            "stmts": [
+              {
+                "kind": "use_place",
+                "place": {
+                  "local": 0,
+                  "projs": []
+                }
+              }
+            ],
+            "term": {
+              "kind": "return",
+              "ret_local": 0,
+              "ret_outlives": []
+            }
+          }
+        ],
+        "entry": 0,
+        "loans": [
+          {
+            "id": 0,
+            "kind": "shared",
+            "origin": 0,
+            "place": {
+              "local": 2,
+              "projs": []
+            }
+          }
+        ],
+        "locals": [
+          {
+            "has_hrtb": false,
+            "id": 0,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "acc",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 1,
+            "init_at_entry": true,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "cond",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 2,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": false,
+            "name": "tmp",
+            "origins": []
+          },
+          {
+            "has_hrtb": false,
+            "id": 3,
+            "init_at_entry": false,
+            "is_copy": true,
+            "is_mut_ref": false,
+            "is_opaque": false,
+            "is_ref": true,
+            "name": "r",
+            "origins": [
+              0
+            ]
+          }
+        ],
+        "name": "gwd_36_nll_storage_reuse_loop",
+        "origins": [
+          {
+            "id": 0,
+            "kind": "local",
+            "name": "'r"
+          }
+        ],
+        "schema": "rust_cfg_v1",
+        "universal_assumptions": []
+      },
+      "source": "#![forbid(unsafe_code)]\nfn main() {\n    let mut acc = 0i32;\n    for i in 1..=4 {\n        let tmp = i * 2;\n        let r = &tmp;\n        acc += *r;\n    }\n    assert_eq!(acc, 20);\n}\n",
+      "source_sha256": "a9923585f9f38778ae74c156eb0ed8f5a7a7b35fac56ac37e3dbfea0537e58e8"
+    }
+  ],
+  "schema": "rust_cfg_zoo_green_v1",
+  "version": "1.0.0",
+  "wall": "D"
+}

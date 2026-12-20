@@ -1,0 +1,2094 @@
+{
+  "count": 10,
+  "covered_issues": [
+    109387,
+    135011,
+    135246,
+    149743
+  ],
+  "data_sha256": "a23fd9d235da9035ce57b999f1930f9ec7b11e070faee6cc7bfc2d5251bb22f9",
+  "entries": [
+    {
+      "category": "opaque_alias_cycle",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Strict rust_ir_v1 uses inline opaque Ty in impl<T> Trait<T> for T (closed by AssocDepAcyclic); ir_v1_1 carries top-level opaques with hidden_ty=T (closed by both AssocDepAcyclic and OpaqueDepAcyclic).",
+      "id": "red_109387_tait_assoc_cycle",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "assoc": "Assoc",
+                  "kind": "proj",
+                  "self_ty": {
+                    "bounds": [
+                      {
+                        "trait": "Trait",
+                        "trait_args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "param",
+                              "name": "T"
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "kind": "opaque",
+                    "name": "Ty"
+                  },
+                  "trait": "Trait",
+                  "trait_args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "T"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "imp_trait_cycle",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Trait",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "red_109387_tait_assoc_cycle",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_assoc_default",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "Assoc",
+              "kind": "proj",
+              "self_ty": {
+                "kind": "prim",
+                "name": "unit"
+              },
+              "trait": "Trait",
+              "trait_args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "unit"
+                  }
+                }
+              ]
+            },
+            "trait": "Default"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Default"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Trait",
+                      "trait_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "T"
+                          }
+                        }
+                      ]
+                    },
+                    "trait": "Default"
+                  }
+                ],
+                "name": "Assoc"
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Trait"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "ir_v1_1": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "assoc": "Assoc",
+                  "kind": "proj",
+                  "self_ty": {
+                    "args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "param",
+                          "name": "T"
+                        }
+                      }
+                    ],
+                    "kind": "opaque_ref",
+                    "name": "Ty"
+                  },
+                  "trait": "Trait",
+                  "trait_args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "T"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "imp_trait_cycle",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Trait",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "red_109387_tait_assoc_cycle_v1_1",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_assoc_default",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "Assoc",
+              "kind": "proj",
+              "self_ty": {
+                "kind": "prim",
+                "name": "unit"
+              },
+              "trait": "Trait",
+              "trait_args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "unit"
+                  }
+                }
+              ]
+            },
+            "trait": "Default"
+          }
+        ],
+        "opaques": [
+          {
+            "bounds": [
+              {
+                "trait": "Trait",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ]
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "hidden_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "name": "Ty"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Default"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Trait",
+                      "trait_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "T"
+                          }
+                        }
+                      ]
+                    },
+                    "trait": "Default"
+                  }
+                ],
+                "name": "Assoc"
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Trait"
+          }
+        ]
+      },
+      "ir_v1_1_note": "MiniRustTy v1.1 top-level opaques encoding with hidden_ty=T for OpaqueDepAcyclic + OpaqueNoSelfCycle.",
+      "issue": 109387,
+      "issue_url": "https://github.com/rust-lang/rust/issues/109387",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "accept",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "error",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "accept",
+        "nightly": "accept",
+        "polonius_next": "accept",
+        "stable": "reject"
+      },
+      "mechanism_class": "opaque_alias_bound_assoc_cycle",
+      "rust_code": "#![feature(type_alias_impl_trait)]\n\ntrait Trait<T> {\n    type Assoc: Default;\n}\n\ntype Ty<T> = impl Trait<T>;\n\nimpl<T> Trait<T> for T {\n    type Assoc = <Ty<T> as Trait<T>>::Assoc;\n}\n\n#[allow(unused)]\n#[define_opaque(Ty)]\nfn define<T>(x: T) -> Ty<T> { x }\n\nfn main() {\n    let _ = <() as Trait<()>>::Assoc::default();\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#109387: TAIT alias bound allows cyclic associated-type reasoning",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![feature(type_alias_impl_trait)]\n\ntrait Trait<T> {\n    type Assoc: Default;\n}\n\ntype Ty<T> = impl Trait<T>;\n\nimpl<T> Trait<T> for T {\n    type Assoc = <Ty<T> as Trait<T>>::Assoc;\n}\n\n#[allow(unused)]\n#[define_opaque(Ty)]\nfn define<T>(x: T) -> Ty<T> { x }\n\nfn main() {\n    let _ = <() as Trait<()>>::Assoc::default();\n}\n",
+      "verbatim_sha256": "567b791b8e3be255b3666a33918528ecc5d684f68479a2a9b13bf3aac6e1cc6e",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C3-InductiveNormAndItemBound",
+        "AssocDepAcyclic",
+        "OpaqueDepAcyclic"
+      ]
+    },
+    {
+      "category": "opaque_alias_cycle",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Check-only #109387 repro (passes nightly/next-solver/Miri) with strict rust_ir_v1 inline IR plus ir_v1_1 direct Tait->Tait self-opaque cycle that leaked accept on pre-W5 Lean.",
+      "id": "red_109387_tait_check_only",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "assoc": "Assoc",
+                  "kind": "proj",
+                  "self_ty": {
+                    "bounds": [
+                      {
+                        "trait": "Trait",
+                        "trait_args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "param",
+                              "name": "T"
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "kind": "opaque",
+                    "name": "Ty"
+                  },
+                  "trait": "Trait",
+                  "trait_args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "T"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "imp_trait_cycle",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Trait",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "red_109387_tait_check_only",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_unit_trait",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Trait",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "unit"
+                }
+              }
+            ]
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Default"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Trait",
+                      "trait_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "T"
+                          }
+                        }
+                      ]
+                    },
+                    "trait": "Default"
+                  }
+                ],
+                "name": "Assoc"
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Trait"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "ir_v1_1": {
+        "name": "red_109387_opaque_self_v1_1",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_tait_copy",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [],
+              "kind": "opaque_ref",
+              "name": "Tait"
+            },
+            "trait": "Copy"
+          }
+        ],
+        "opaques": [
+          {
+            "bounds": [
+              {
+                "trait": "Copy"
+              }
+            ],
+            "hidden_ty": {
+              "args": [],
+              "kind": "opaque_ref",
+              "name": "Tait"
+            },
+            "name": "Tait"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Copy"
+          }
+        ]
+      },
+      "ir_v1_1_note": "Direct v1.1 top-level opaques self-cycle (Tait hidden_ty = Tait) matching w5_repro_baseline wc_base_red_109387_opaque_self.",
+      "issue": 109387,
+      "issue_url": "https://github.com/rust-lang/rust/issues/109387",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "accept",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "ok",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "accept",
+        "nightly": "accept",
+        "polonius_next": "accept",
+        "stable": "reject"
+      },
+      "mechanism_class": "opaque_self_bound_cycle",
+      "rust_code": "#![feature(type_alias_impl_trait)]\n\ntrait Trait<T> {\n    type Assoc: Default;\n}\n\ntype Ty<T> = impl Trait<T>;\n\nimpl<T> Trait<T> for T {\n    type Assoc = <Ty<T> as Trait<T>>::Assoc;\n}\n\n#[allow(unused)]\n#[define_opaque(Ty)]\nfn define<T>(x: T) -> Ty<T> { x }\n\nfn main() {}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#109387 (check-only / direct opaque self-cycle): passes cargo check and Miri",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![feature(type_alias_impl_trait)]\n\ntrait Trait<T> {\n    type Assoc: Default;\n}\n\ntype Ty<T> = impl Trait<T>;\n\nimpl<T> Trait<T> for T {\n    type Assoc = <Ty<T> as Trait<T>>::Assoc;\n}\n\n#[allow(unused)]\n#[define_opaque(Ty)]\nfn define<T>(x: T) -> Ty<T> { x }\n\nfn main() {}\n",
+      "verbatim_sha256": "0dd8cd6547928af37973977864931fadc4866857e1f0cea4ecf783f20d2c615d",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C3-InductiveNormAndItemBound",
+        "OpaqueNoSelfCycle",
+        "OpaqueDepAcyclic",
+        "AssocDepAcyclic"
+      ]
+    },
+    {
+      "category": "cyclic_assoc_type",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Exact 1-to-1 IR encoding of steffahn's reduced MetaImpossible core from #135011 (accepted by stable/nightly/next-solver and leaked accept on pre-W5 Lean).",
+      "id": "red_135011_meta_impossible_core",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "assoc": "Assoc",
+                  "kind": "proj",
+                  "self_ty": {
+                    "assoc": "Assoc",
+                    "kind": "proj",
+                    "self_ty": {
+                      "kind": "param",
+                      "name": "T"
+                    },
+                    "trait": "MetaMetaImpossible"
+                  },
+                  "trait": "MetaImpossible"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "imp_meta",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "MetaImpossible",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "MetaMetaImpossible"
+              }
+            ]
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "kind": "prim",
+                  "name": "unit"
+                }
+              }
+            ],
+            "id": "imp_metameta",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "MetaMetaImpossible"
+          }
+        ],
+        "name": "red_135011_meta_impossible_core",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_meta",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "MetaImpossible"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Impossible"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "MetaImpossible"
+                    },
+                    "trait": "Impossible"
+                  }
+                ],
+                "name": "Assoc"
+              }
+            ],
+            "name": "MetaImpossible"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "MetaMetaImpossible"
+                    },
+                    "trait": "MetaImpossible"
+                  }
+                ],
+                "name": "Assoc"
+              }
+            ],
+            "name": "MetaMetaImpossible"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 135011,
+      "issue_url": "https://github.com/rust-lang/rust/issues/135011",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "accept",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "ok",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "accept",
+        "nightly": "accept",
+        "polonius_next": "accept",
+        "stable": "accept"
+      },
+      "mechanism_class": "non_shrinking_assoc_def_cycle",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Impossible: Sized {}\n\ntrait MetaImpossible {\n    type Assoc: Impossible;\n}\n\ntrait MetaMetaImpossible {\n    type Assoc: MetaImpossible;\n}\n\nimpl<T: MetaMetaImpossible> MetaImpossible for T {\n    type Assoc = <T::Assoc as MetaImpossible>::Assoc;\n}\n\nimpl MetaMetaImpossible for () {\n    type Assoc = ();\n}\n\nfn require_meta<T: MetaImpossible>() {}\n\nfn main() {\n    require_meta::<()>();\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#135011 (MetaImpossible core): cyclically defined associated type proves Impossible",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Impossible: Sized {}\n\ntrait MetaImpossible {\n    type Assoc: Impossible;\n}\n\ntrait MetaMetaImpossible {\n    type Assoc: MetaImpossible;\n}\n\nimpl<T: MetaMetaImpossible> MetaImpossible for T {\n    type Assoc = <T::Assoc as MetaImpossible>::Assoc;\n}\n\nimpl MetaMetaImpossible for () {\n    type Assoc = ();\n}\n\nfn require_meta<T: MetaImpossible>() {}\n\nfn main() {\n    require_meta::<()>();\n}\n",
+      "verbatim_sha256": "0021f9a82b338eef8256f26c7d92ba3bb2ee20a152c1145ece8f9304e7672698",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C3-InductiveNormAndItemBound",
+        "AssocDepAcyclic"
+      ]
+    },
+    {
+      "category": "cyclic_assoc_type",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_core",
+      "fidelity_note": "Verbatim full safe-transmute Rust repro (accepted by stable/nightly/next-solver; triggers Miri Layout ICE) with faithful IR of the cyclic TyEq/TyEqImpl/FakeRefl ProofDef core.",
+      "id": "red_135011_cyclic_assoc_transmute",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Is",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "S",
+                "T"
+              ]
+            },
+            "id": "imp_type_is",
+            "self_ty": {
+              "kind": "param",
+              "name": "S"
+            },
+            "trait": "TypeIs",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          },
+          {
+            "generics": {
+              "types": [
+                "L",
+                "R"
+              ]
+            },
+            "id": "imp_derive_fake",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "L"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "R"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "FakeRefl"
+            },
+            "trait": "DeriveEqFromImpl"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "ProofDef",
+                "ty": {
+                  "assoc": "ProofDef",
+                  "kind": "proj",
+                  "self_ty": {
+                    "assoc": "Proof",
+                    "assoc_args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "prim",
+                          "name": "unit"
+                        }
+                      }
+                    ],
+                    "kind": "proj",
+                    "self_ty": {
+                      "kind": "param",
+                      "name": "P"
+                    },
+                    "trait": "TyEqImpl"
+                  },
+                  "trait": "TyEq"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "P"
+              ]
+            },
+            "id": "imp_tyeq_blanket",
+            "self_ty": {
+              "kind": "param",
+              "name": "P"
+            },
+            "trait": "TyEq",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "P"
+                },
+                "trait": "TyEqImpl"
+              },
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "P"
+                },
+                "trait": "DeriveEqFromImpl"
+              }
+            ]
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "LHS",
+                "ty": {
+                  "kind": "param",
+                  "name": "L"
+                }
+              },
+              {
+                "assoc": "RHS",
+                "ty": {
+                  "kind": "param",
+                  "name": "R"
+                }
+              },
+              {
+                "assoc": "Proof",
+                "generics": {
+                  "types": [
+                    "Dummy"
+                  ]
+                },
+                "ty": {
+                  "args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "L"
+                      }
+                    },
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "R"
+                      }
+                    }
+                  ],
+                  "kind": "adt",
+                  "name": "FakeRefl"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "L",
+                "R"
+              ]
+            },
+            "id": "imp_tyeqimpl_fake",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "L"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "R"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "FakeRefl"
+            },
+            "trait": "TyEqImpl"
+          }
+        ],
+        "name": "red_135011_cyclic_assoc_transmute",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_fake_tyeq",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "bool"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "FakeRefl"
+            },
+            "trait": "TyEq"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "a",
+                "ty": {
+                  "kind": "param",
+                  "name": "L"
+                }
+              },
+              {
+                "name": "b",
+                "ty": {
+                  "kind": "param",
+                  "name": "R"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "L",
+                "R"
+              ]
+            },
+            "name": "FakeRefl"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_types": [
+              {
+                "name": "Is"
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "TypeIs"
+          },
+          {
+            "name": "DeriveEqFromImpl"
+          },
+          {
+            "assoc_types": [
+              {
+                "name": "LHS"
+              },
+              {
+                "name": "RHS"
+              },
+              {
+                "generics": {
+                  "types": [
+                    "Dummy"
+                  ]
+                },
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Proof",
+                      "assoc_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "Dummy"
+                          }
+                        }
+                      ],
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "TyEqImpl"
+                    },
+                    "trait": "TyEq"
+                  }
+                ],
+                "name": "Proof"
+              }
+            ],
+            "name": "TyEqImpl"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "ProofDef",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "TyEq"
+                    },
+                    "trait": "TypeIs",
+                    "trait_args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "assoc": "RHS",
+                          "kind": "proj",
+                          "self_ty": {
+                            "kind": "param",
+                            "name": "Self"
+                          },
+                          "trait": "TyEqImpl"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "assoc": "Is",
+                    "kind": "proj_eq",
+                    "rhs": {
+                      "assoc": "LHS",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "TyEqImpl"
+                    },
+                    "self_ty": {
+                      "assoc": "ProofDef",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "TyEq"
+                    },
+                    "trait": "TypeIs",
+                    "trait_args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "assoc": "RHS",
+                          "kind": "proj",
+                          "self_ty": {
+                            "kind": "param",
+                            "name": "Self"
+                          },
+                          "trait": "TyEqImpl"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "name": "ProofDef"
+              }
+            ],
+            "name": "TyEq",
+            "supertraits": [
+              {
+                "trait": "TyEqImpl"
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 135011,
+      "issue_url": "https://github.com/rust-lang/rust/issues/135011",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "accept",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "error",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "accept",
+        "nightly": "accept",
+        "polonius_next": "accept",
+        "stable": "accept"
+      },
+      "mechanism_class": "non_shrinking_assoc_def_cycle",
+      "rust_code": "#![forbid(unsafe_code)]\ntrait TypeIs<T> { type Is; }\nimpl<_Self, T> TypeIs<T> for _Self { type Is = T; }\ntrait TyEq: TyEqImpl { type ProofDef: TypeIs<Self::RHS, Is = Self::LHS>; }\ntrait TyEqImpl {\n    type LHS; type RHS;\n    type Proof<_Dummy>: TyEq<LHS = Self::LHS, RHS = Self::RHS>;\n    type ProofValue;\n    type ProofIsProofValue: TyEq<LHS = Self::Proof<()>, RHS = Self::ProofValue>;\n}\ntrait DeriveEqFromImpl {}\nimpl<P: TyEqImpl + DeriveEqFromImpl> TyEq for P {\n    type ProofDef = <P::Proof<()> as TyEq>::ProofDef;\n}\nstruct Refl<T>(T);\nimpl<T> TyEqImpl for Refl<T> {\n    type LHS = T; type RHS = T;\n    type Proof<_Dummy> = Refl<T>; type ProofValue = Refl<T>;\n    type ProofIsProofValue = Refl<Refl<T>>;\n}\nimpl<T> TyEq for Refl<T> { type ProofDef = (); }\nstruct FakeRefl<L, R>(L, R);\nimpl<L, R> DeriveEqFromImpl for FakeRefl<L, R> {}\nimpl<L, R> TyEqImpl for FakeRefl<L, R> {\n    type LHS = L; type RHS = R;\n    type Proof<_Dummy> = FakeRefl<L, R>; type ProofValue = FakeRefl<L, R>;\n    type ProofIsProofValue = Refl<FakeRefl<L, R>>;\n}\nstruct RewriteReflRight<P>(P);\nimpl<P> DeriveEqFromImpl for RewriteReflRight<P> {}\nimpl<P, L, R> TyEqImpl for RewriteReflRight<P> where P: TyEq<LHS = L, RHS = R> {\n    type LHS = L; type RHS = R;\n    type Proof<_Dummy: RewriteReflRightHelper> = _Dummy::RewriteRight<Refl<L>, R, P::ProofDef>;\n    type ProofValue = Refl<L>; type ProofIsProofValue = Refl<Refl<L>>;\n}\ntrait RewriteReflRightHelper {\n    type RewriteRight<P, R, Rw>: TyEq<LHS = P::LHS, RHS = R>\n    where P: TyEq<RHS = <Rw as TypeIs<R>>::Is>;\n}\nimpl<_Dummy> RewriteReflRightHelper for _Dummy {\n    type RewriteRight<P, R, Rw> = P where P: TyEq<RHS = <Rw as TypeIs<R>>::Is>;\n}\nfn transmute<L, R>(x: L) -> R { transmute_inner_1::<L, R, RewriteReflRight<FakeRefl<L, R>>>(x) }\nfn transmute_inner_1<L, R, P: TyEq<LHS = L, RHS = R>>(x: L) -> R {\n    transmute_inner_2::<<P::ProofIsProofValue as TyEq>::ProofDef, L, R, P::ProofValue, P>(x)\n}\nfn transmute_inner_2<Rw, L, R, Actual, P: TyEq<LHS = L, RHS = R, ProofValue = Actual>>(x: L) -> R\nwhere <Rw as TypeIs<P::ProofValue>>::Is: TyEq<LHS = L, RHS = R> {\n    transmute_inner_3::<L, R, Actual>(x)\n}\nfn transmute_inner_3<L, R, P: TyEq<LHS = L, RHS = R>>(x: L) -> R { transmute_inner_4::<R, P::ProofDef>(x) }\nfn transmute_inner_4<R, Rw>(x: <Rw as TypeIs<R>>::Is) -> R { x }\nfn main() {\n    let bad: bool = transmute(2_u8);\n    assert!(bad || !bad);\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#135011: Safe transmute via cyclically defined TyEq::ProofDef",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\ntrait TypeIs<T> { type Is; }\nimpl<_Self, T> TypeIs<T> for _Self { type Is = T; }\ntrait TyEq: TyEqImpl { type ProofDef: TypeIs<Self::RHS, Is = Self::LHS>; }\ntrait TyEqImpl {\n    type LHS; type RHS;\n    type Proof<_Dummy>: TyEq<LHS = Self::LHS, RHS = Self::RHS>;\n    type ProofValue;\n    type ProofIsProofValue: TyEq<LHS = Self::Proof<()>, RHS = Self::ProofValue>;\n}\ntrait DeriveEqFromImpl {}\nimpl<P: TyEqImpl + DeriveEqFromImpl> TyEq for P {\n    type ProofDef = <P::Proof<()> as TyEq>::ProofDef;\n}\nstruct Refl<T>(T);\nimpl<T> TyEqImpl for Refl<T> {\n    type LHS = T; type RHS = T;\n    type Proof<_Dummy> = Refl<T>; type ProofValue = Refl<T>;\n    type ProofIsProofValue = Refl<Refl<T>>;\n}\nimpl<T> TyEq for Refl<T> { type ProofDef = (); }\nstruct FakeRefl<L, R>(L, R);\nimpl<L, R> DeriveEqFromImpl for FakeRefl<L, R> {}\nimpl<L, R> TyEqImpl for FakeRefl<L, R> {\n    type LHS = L; type RHS = R;\n    type Proof<_Dummy> = FakeRefl<L, R>; type ProofValue = FakeRefl<L, R>;\n    type ProofIsProofValue = Refl<FakeRefl<L, R>>;\n}\nstruct RewriteReflRight<P>(P);\nimpl<P> DeriveEqFromImpl for RewriteReflRight<P> {}\nimpl<P, L, R> TyEqImpl for RewriteReflRight<P> where P: TyEq<LHS = L, RHS = R> {\n    type LHS = L; type RHS = R;\n    type Proof<_Dummy: RewriteReflRightHelper> = _Dummy::RewriteRight<Refl<L>, R, P::ProofDef>;\n    type ProofValue = Refl<L>; type ProofIsProofValue = Refl<Refl<L>>;\n}\ntrait RewriteReflRightHelper {\n    type RewriteRight<P, R, Rw>: TyEq<LHS = P::LHS, RHS = R>\n    where P: TyEq<RHS = <Rw as TypeIs<R>>::Is>;\n}\nimpl<_Dummy> RewriteReflRightHelper for _Dummy {\n    type RewriteRight<P, R, Rw> = P where P: TyEq<RHS = <Rw as TypeIs<R>>::Is>;\n}\nfn transmute<L, R>(x: L) -> R { transmute_inner_1::<L, R, RewriteReflRight<FakeRefl<L, R>>>(x) }\nfn transmute_inner_1<L, R, P: TyEq<LHS = L, RHS = R>>(x: L) -> R {\n    transmute_inner_2::<<P::ProofIsProofValue as TyEq>::ProofDef, L, R, P::ProofValue, P>(x)\n}\nfn transmute_inner_2<Rw, L, R, Actual, P: TyEq<LHS = L, RHS = R, ProofValue = Actual>>(x: L) -> R\nwhere <Rw as TypeIs<P::ProofValue>>::Is: TyEq<LHS = L, RHS = R> {\n    transmute_inner_3::<L, R, Actual>(x)\n}\nfn transmute_inner_3<L, R, P: TyEq<LHS = L, RHS = R>>(x: L) -> R { transmute_inner_4::<R, P::ProofDef>(x) }\nfn transmute_inner_4<R, Rw>(x: <Rw as TypeIs<R>>::Is) -> R { x }\nfn main() {\n    let bad: bool = transmute(2_u8);\n    assert!(bad || !bad);\n}\n",
+      "verbatim_sha256": "b854a71dcb2e922bc4ab977087824d78116800d84aa54d2c39f643044ec89dd6",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C3-InductiveNormAndItemBound",
+        "AssocDepAcyclic"
+      ]
+    },
+    {
+      "category": "cyclic_assoc_type",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Exact 1-to-1 IR of lcnr/Nadrieril's minimal diverging GAT associated-type cycle (omega combinator) from #135011.",
+      "id": "red_135011_diverges_gat_cycle",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Usize",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "imp_trivial",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Trivial"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Diverge",
+                "generics": {
+                  "types": [
+                    "Recur"
+                  ]
+                },
+                "ty": {
+                  "assoc": "Diverge",
+                  "assoc_args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "Recur"
+                      }
+                    }
+                  ],
+                  "kind": "proj",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "Recur"
+                  },
+                  "trait": "Diverges",
+                  "trait_args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "T"
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "imp_diverges",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Diverges",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "red_135011_diverges_gat_cycle",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_diverges",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "prim",
+              "name": "unit"
+            },
+            "trait": "Diverges",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "prim",
+                  "name": "bool"
+                }
+              }
+            ]
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_types": [
+              {
+                "name": "Usize"
+              }
+            ],
+            "name": "Trivial"
+          },
+          {
+            "assoc_types": [
+              {
+                "generics": {
+                  "types": [
+                    "Recur"
+                  ]
+                },
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Diverge",
+                      "assoc_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "Recur"
+                          }
+                        }
+                      ],
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Diverges",
+                      "trait_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "T"
+                          }
+                        }
+                      ]
+                    },
+                    "trait": "Trivial"
+                  },
+                  {
+                    "assoc": "Usize",
+                    "kind": "proj_eq",
+                    "rhs": {
+                      "kind": "param",
+                      "name": "T"
+                    },
+                    "self_ty": {
+                      "assoc": "Diverge",
+                      "assoc_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "Recur"
+                          }
+                        }
+                      ],
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Diverges",
+                      "trait_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "T"
+                          }
+                        }
+                      ]
+                    },
+                    "trait": "Trivial"
+                  }
+                ],
+                "name": "Diverge",
+                "where_clauses": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "kind": "param",
+                      "name": "Recur"
+                    },
+                    "trait": "Diverges",
+                    "trait_args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "param",
+                          "name": "T"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "Diverges"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 135011,
+      "issue_url": "https://github.com/rust-lang/rust/issues/135011",
+      "live_rustc_miri": {
+        "next_solver": "accept",
+        "nightly": "accept",
+        "note": "Reduced GAT core from #135011 comments (lcnr/Nadrieril); accepted by stable/nightly.",
+        "stable": "accept"
+      },
+      "mechanism_class": "non_shrinking_gat_assoc_cycle",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Trivial {\n    type Usize;\n}\nimpl<T> Trivial for T {\n    type Usize = usize;\n}\n\ntrait Diverges<T> {\n    type Diverge<Recur: Diverges<T>>: Trivial<Usize = T>;\n}\n\nimpl<T> Diverges<T> for () {\n    type Diverge<Recur: Diverges<T>> = Recur::Diverge<Recur>;\n}\n\nfn require_diverges<D: Diverges<bool>>() {}\n\nfn main() {\n    require_diverges::<()>();\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#135011 (lcnr/Nadrieril GAT variant): Diverges::Diverge<Recur> = Recur::Diverge<Recur>",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Trivial {\n    type Usize;\n}\nimpl<T> Trivial for T {\n    type Usize = usize;\n}\n\ntrait Diverges<T> {\n    type Diverge<Recur: Diverges<T>>: Trivial<Usize = T>;\n}\n\nimpl<T> Diverges<T> for () {\n    type Diverge<Recur: Diverges<T>> = Recur::Diverge<Recur>;\n}\n\nfn require_diverges<D: Diverges<bool>>() {}\n\nfn main() {\n    require_diverges::<()>();\n}\n",
+      "verbatim_sha256": "947ac98fc574b7b493293765eb393793155d2a25eba7e140de68038ec1c3348a",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C3-InductiveNormAndItemBound",
+        "AssocDepAcyclic"
+      ]
+    },
+    {
+      "category": "self_proving_item_bound",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Exact 1-to-1 IR matching w5_repro_baseline wc_base_red_135246_item_bound_self (live Miri UB constructing invalid bool 0x02; timed out in 5s on pre-W5 Lean).",
+      "id": "red_135246_item_bound_self_prove",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Proof",
+                "ty": {
+                  "kind": "param",
+                  "name": "R"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "L",
+                "R"
+              ]
+            },
+            "id": "imp_tr",
+            "self_ty": {
+              "kind": "param",
+              "name": "L"
+            },
+            "trait": "Tr",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "R"
+                }
+              }
+            ],
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "L"
+                },
+                "trait": "Tr",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "R"
+                    }
+                  }
+                ]
+              },
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "R"
+                },
+                "trait": "Tr",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "R"
+                    }
+                  }
+                ]
+              },
+              {
+                "assoc": "Proof",
+                "kind": "proj_eq",
+                "rhs": {
+                  "assoc": "Proof",
+                  "kind": "proj",
+                  "self_ty": {
+                    "assoc": "Proof",
+                    "kind": "proj",
+                    "self_ty": {
+                      "kind": "param",
+                      "name": "L"
+                    },
+                    "trait": "Tr",
+                    "trait_args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "param",
+                          "name": "R"
+                        }
+                      }
+                    ]
+                  },
+                  "trait": "Tr",
+                  "trait_args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "kind": "param",
+                        "name": "R"
+                      }
+                    }
+                  ]
+                },
+                "self_ty": {
+                  "kind": "param",
+                  "name": "R"
+                },
+                "trait": "Tr",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "R"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "red_135246_item_bound_self_prove",
+        "obligations": [],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Proof",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Tr",
+                      "trait_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "R"
+                          }
+                        }
+                      ]
+                    },
+                    "trait": "Tr",
+                    "trait_args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "param",
+                          "name": "R"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "assoc": "Proof",
+                    "kind": "proj_eq",
+                    "rhs": {
+                      "kind": "param",
+                      "name": "Self"
+                    },
+                    "self_ty": {
+                      "assoc": "Proof",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Tr",
+                      "trait_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "R"
+                          }
+                        }
+                      ]
+                    },
+                    "trait": "Tr",
+                    "trait_args": [
+                      {
+                        "kind": "ty",
+                        "ty": {
+                          "kind": "param",
+                          "name": "R"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "name": "Proof"
+              }
+            ],
+            "generics": {
+              "types": [
+                "R"
+              ]
+            },
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 135246,
+      "issue_url": "https://github.com/rust-lang/rust/issues/135246",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "accept",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "ub",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "accept",
+        "nightly": "accept",
+        "polonius_next": "accept",
+        "stable": "accept"
+      },
+      "mechanism_class": "item_bound_self_bootstrapping",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Trait<R>: Sized {\n    type Proof: Trait<R, Proof = Self>;\n}\n\nimpl<L, R> Trait<R> for L {\n    type Proof = R\n    where\n        L: Trait<R>,\n        R: Trait<R, Proof = <L::Proof as Trait<R>>::Proof>;\n}\n\nfn transmute<L: Trait<R>, R>(r: L) -> <L::Proof as Trait<R>>::Proof {\n    r\n}\n\nfn main() {\n    let bad: bool = transmute::<u8, bool>(2u8);\n    assert!(bad || !bad);\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#135246: Item bounds non-productively prove themselves -> safe transmute Miri UB",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Trait<R>: Sized {\n    type Proof: Trait<R, Proof = Self>;\n}\n\nimpl<L, R> Trait<R> for L {\n    type Proof = R\n    where\n        L: Trait<R>,\n        R: Trait<R, Proof = <L::Proof as Trait<R>>::Proof>;\n}\n\nfn transmute<L: Trait<R>, R>(r: L) -> <L::Proof as Trait<R>>::Proof {\n    r\n}\n\nfn main() {\n    let bad: bool = transmute::<u8, bool>(2u8);\n    assert!(bad || !bad);\n}\n",
+      "verbatim_sha256": "540f65fb835c7c320caf2051480f34c48ba8f3ce2a7a4ade0f8e903d05a79ff2",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C3-InductiveNormAndItemBound",
+        "NoSelfItemBoundElab",
+        "BoundedItemBoundElab"
+      ]
+    },
+    {
+      "category": "unproductive_coinductive_auto",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Note: rustc accepts without injected #![forbid(unsafe_code)]; batch harness rejected only due to injected forbid(unsafe_code).",
+      "id": "red_149743_coinductive_mycell_sync",
+      "ir": {
+        "impls": [
+          {
+            "id": "imp_sync",
+            "self_ty": {
+              "kind": "adt",
+              "name": "MyCell"
+            },
+            "trait": "Sync",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "adt",
+                  "name": "MyCell"
+                },
+                "trait": "Sync"
+              }
+            ]
+          }
+        ],
+        "name": "red_149743_coinductive_mycell_sync",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_mycell_sync",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "MyCell"
+            },
+            "trait": "Sync"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "MyCell"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Sync"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 149743,
+      "issue_url": "https://github.com/rust-lang/rust/issues/149743",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "reject",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "error",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "reject",
+        "nightly": "reject",
+        "polonius_next": "reject",
+        "stable": "reject"
+      },
+      "mechanism_class": "unproductive_manual_auto_impl_cycle",
+      "rust_code": "use std::cell::Cell;\n\nstruct MyCell(Cell<i32>);\n\nunsafe impl Sync for MyCell where MyCell: Sync {}\n\nimpl MyCell {\n    fn set(&self, x: i32) {\n        self.0.set(x);\n    }\n}\n\nfn main() {\n    let c = MyCell(Cell::new(0));\n    std::thread::scope(|s| {\n        s.spawn(|| { c.set(1); });\n        s.spawn(|| { c.set(2); });\n    });\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#149743: Manual unsafe impl Sync for MyCell where MyCell: Sync bootstraps Sync",
+      "toolchain": "stable",
+      "verbatim_rs": "use std::cell::Cell;\n\nstruct MyCell(Cell<i32>);\n\nunsafe impl Sync for MyCell where MyCell: Sync {}\n\nimpl MyCell {\n    fn set(&self, x: i32) {\n        self.0.set(x);\n    }\n}\n\nfn main() {\n    let c = MyCell(Cell::new(0));\n    std::thread::scope(|s| {\n        s.spawn(|| { c.set(1); });\n        s.spawn(|| { c.set(2); });\n    });\n}\n",
+      "verbatim_sha256": "88fe7670dcc89169036e4bbff62ffad3bb2a6e6d90311b78ef7cbccbd54f2a3c",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C1-ProductiveStep",
+        "C2-NoUnproductiveCycle",
+        "C4-CoinductiveModelSoundness"
+      ]
+    },
+    {
+      "category": "unproductive_coinductive_auto",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "100% #![forbid(unsafe_code)] safe-Rust analogue of #149743 accepted by stable and nightly rustc: manual cyclic Unpin impl over PhantomPinned.",
+      "id": "red_149743_unpin_safe_cycle",
+      "ir": {
+        "impls": [
+          {
+            "id": "neg_pinmarker_unpin",
+            "negative": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "PinMarker"
+            },
+            "trait": "Unpin"
+          },
+          {
+            "id": "imp_mypin_cycle",
+            "self_ty": {
+              "kind": "adt",
+              "name": "MyPin"
+            },
+            "trait": "Unpin",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "adt",
+                  "name": "MyPin"
+                },
+                "trait": "Unpin"
+              }
+            ]
+          }
+        ],
+        "name": "red_149743_unpin_safe_cycle",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_mypin_unpin",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "adt",
+              "name": "MyPin"
+            },
+            "trait": "Unpin"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "v",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "name": "PinMarker"
+          },
+          {
+            "fields": [
+              {
+                "name": "p",
+                "ty": {
+                  "kind": "adt",
+                  "name": "PinMarker"
+                }
+              }
+            ],
+            "name": "MyPin"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Unpin"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 149743,
+      "issue_url": "https://github.com/rust-lang/rust/issues/149743",
+      "live_rustc_miri": {
+        "next_solver": "accept",
+        "nightly": "accept",
+        "note": "Verified accepted by rustc +nightly with #![forbid(unsafe_code)] and zero feature flags.",
+        "stable": "accept"
+      },
+      "mechanism_class": "unproductive_manual_auto_impl_cycle",
+      "rust_code": "#![forbid(unsafe_code)]\n\nuse std::marker::PhantomPinned;\n\nstruct MyPin(PhantomPinned);\n\nimpl Unpin for MyPin where MyPin: Unpin {}\n\nfn require_unpin<T: Unpin>() {}\n\nfn main() {\n    let _ = MyPin(PhantomPinned);\n    require_unpin::<MyPin>();\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#149743 (safe Unpin variant): #![forbid(unsafe_code)] impl Unpin for MyPin where MyPin: Unpin",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\nuse std::marker::PhantomPinned;\n\nstruct MyPin(PhantomPinned);\n\nimpl Unpin for MyPin where MyPin: Unpin {}\n\nfn require_unpin<T: Unpin>() {}\n\nfn main() {\n    let _ = MyPin(PhantomPinned);\n    require_unpin::<MyPin>();\n}\n",
+      "verbatim_sha256": "f1d4375ae2b3a308c459bf5f8ed4a3a233622a05c8c0c970402e60a24509aa5b",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C1-ProductiveStep",
+        "C2-NoUnproductiveCycle",
+        "C4-CoinductiveModelSoundness"
+      ]
+    },
+    {
+      "category": "unproductive_coinductive_auto",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Exact 1-to-1 IR matching w5_repro_baseline wc_base_red_149743_weird (accepted by stable/nightly/next-solver/Miri).",
+      "id": "red_149743_weird_identity_send",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "generics": {
+                  "types": [
+                    "T"
+                  ]
+                },
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ],
+            "id": "imp_id",
+            "self_ty": {
+              "kind": "adt",
+              "name": "Identity"
+            },
+            "trait": "Apply"
+          }
+        ],
+        "name": "red_149743_weird_identity_send",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "q_weird_send",
+            "kind": "trait_bound",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "adt",
+                    "name": "Identity"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Weird"
+            },
+            "trait": "Send"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "Identity"
+          },
+          {
+            "fields": [
+              {
+                "name": "f",
+                "ty": {
+                  "assoc": "Assoc",
+                  "assoc_args": [
+                    {
+                      "kind": "ty",
+                      "ty": {
+                        "args": [
+                          {
+                            "kind": "ty",
+                            "ty": {
+                              "kind": "param",
+                              "name": "A"
+                            }
+                          }
+                        ],
+                        "kind": "adt",
+                        "name": "Weird"
+                      }
+                    }
+                  ],
+                  "kind": "proj",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "A"
+                  },
+                  "trait": "Apply"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "A"
+              ]
+            },
+            "name": "Weird",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "A"
+                },
+                "trait": "Apply"
+              }
+            ]
+          }
+        ],
+        "traits": [
+          {
+            "name": "Send"
+          },
+          {
+            "assoc_types": [
+              {
+                "generics": {
+                  "types": [
+                    "T"
+                  ]
+                },
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "assoc_args": [
+                        {
+                          "kind": "ty",
+                          "ty": {
+                            "kind": "param",
+                            "name": "T"
+                          }
+                        }
+                      ],
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Apply"
+                    },
+                    "trait": "Send"
+                  }
+                ],
+                "name": "Assoc",
+                "where_clauses": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "kind": "param",
+                      "name": "T"
+                    },
+                    "trait": "Send"
+                  }
+                ]
+              }
+            ],
+            "name": "Apply"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 149743,
+      "issue_url": "https://github.com/rust-lang/rust/issues/149743",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "accept",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "ok",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "accept",
+        "nightly": "accept",
+        "polonius_next": "accept",
+        "stable": "accept"
+      },
+      "mechanism_class": "projection_masked_coinductive_cycle",
+      "rust_code": "#![forbid(unsafe_code)]\n\ntrait Apply {\n    type Assoc<T: Send>: Send;\n}\n\nstruct Identity;\n\nimpl Apply for Identity {\n    type Assoc<T: Send> = T;\n}\n\nstruct Weird<A: Apply>(<A as Apply>::Assoc<Self>);\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    require_send::<Weird<Identity>>();\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#149743 (theemathas Weird<Identity>): projection-masked self-containing field",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n\ntrait Apply {\n    type Assoc<T: Send>: Send;\n}\n\nstruct Identity;\n\nimpl Apply for Identity {\n    type Assoc<T: Send> = T;\n}\n\nstruct Weird<A: Apply>(<A as Apply>::Assoc<Self>);\n\nfn require_send<T: Send>() {}\n\nfn main() {\n    require_send::<Weird<Identity>>();\n}\n",
+      "verbatim_sha256": "e66c686c138ca5c422d88148e96c13e11fd0176b609e7b9b333970ef22fac45f",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C1-ProductiveStep",
+        "C2-NoUnproductiveCycle",
+        "C4-CoinductiveModelSoundness"
+      ]
+    },
+    {
+      "category": "unproductive_coinductive_non_auto",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Canonical Wall C / a-mir-formality killer (leaked accept on pre-W5 a-mir-formality; rejected by rustc and MiniRustTy C1/C2).",
+      "id": "adv_k04_coinductive_item_bound",
+      "ir": {
+        "impls": [
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "il",
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Loop",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "T"
+                },
+                "trait": "Loop"
+              }
+            ]
+          }
+        ],
+        "name": "k04",
+        "obligations": [
+          {
+            "env": {},
+            "expect": "fail",
+            "id": "tb",
+            "kind": "trait_bound",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Loop"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "name": "Loop"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 0,
+      "issue_url": "",
+      "live_rustc_miri": {
+        "assumptions_on_binders": "reject",
+        "diff_report_sha256": "8506e3ba943fa5638c383aff9cf55280395dee9a1d1a3a49cc871daf2c518a8c",
+        "miri": "error",
+        "miri_report_sha256": "ca4350878a6ed40790bb5fb7423427c2eaa10aa2ceaedafcee68b44a6ab05386",
+        "next_solver": "reject",
+        "nightly": "reject",
+        "polonius_next": "reject",
+        "stable": "reject"
+      },
+      "mechanism_class": "coinductive_unguarded_non_auto_cycle",
+      "rust_code": "#![forbid(unsafe_code)]\ntrait Loop {}\nimpl<T: Loop> Loop for T {}\nfn req<X: Loop>() {}\nfn bad() { req::<i32>(); }\nfn main() {}\n",
+      "rust_flags": [],
+      "title": "adv_k04: Self-referential non-auto impl<T: Loop> Loop for T queried for i32: Loop",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\ntrait Loop {}\nimpl<T: Loop> Loop for T {}\nfn req<X: Loop>() {}\nfn bad() { req::<i32>(); }\nfn main() {}\n",
+      "verbatim_sha256": "4789d07927d9ce6951e87fb1ec6016471bd654261d82ab5e7088d1cb88695271",
+      "wall": "C",
+      "wall_c_invariants": [
+        "C1-ProductiveStep",
+        "C2-NoUnproductiveCycle"
+      ]
+    }
+  ],
+  "ir_count": 10,
+  "ir_v1_1_count": 2,
+  "schema": "rust_ty_zoo_red_v1",
+  "version": "1.0.0",
+  "wall": "C",
+  "wall_c_count": 10
+}

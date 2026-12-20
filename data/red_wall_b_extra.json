@@ -1,0 +1,1243 @@
+{
+  "count": 6,
+  "data_sha256": "ec0b6498dbebb51102aee452a9d0af9ee784bf007b29eba74e2305328eca071e",
+  "entries": [
+    {
+      "category": "dyn",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_type_level",
+      "fidelity_note": "Captures exact trait hierarchy Sub<T,U>: TrA<T> + TrB<T,U> where for<'a> &'a Self: Holds, concrete impl<'a> Holds for &'a S (omitting &'a dyn Sub), WF(dyn Sub) and upcast SubTy(dyn Sub, dyn TrB). Omits method bodies A::a/B::b since W6-DynVtable rejects the inconsistent dyn Sub statically.",
+      "id": "red_164521_ir",
+      "ir": {
+        "impls": [
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "holds_s",
+            "self_ty": {
+              "inner": {
+                "kind": "adt",
+                "name": "S"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "Holds"
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "a_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "TrA",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "id": "b_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "TrB",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              },
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "U"
+                }
+              }
+            ]
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "id": "sub_s",
+            "self_ty": {
+              "kind": "adt",
+              "name": "S"
+            },
+            "trait": "Sub",
+            "trait_args": [
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              },
+              {
+                "kind": "ty",
+                "ty": {
+                  "kind": "param",
+                  "name": "U"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "red_164521_ir",
+        "obligations": [
+          {
+            "env": {
+              "assumptions": [],
+              "lifetimes": [
+                "'r"
+              ],
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "expect": "fail",
+            "id": "wf_dyn_sub",
+            "kind": "wf",
+            "ty": {
+              "kind": "dyn_trait",
+              "lt": "'r",
+              "trait": "Sub",
+              "trait_args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "U"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "env": {
+              "assumptions": [],
+              "lifetimes": [
+                "'r"
+              ],
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "expect": "fail",
+            "id": "upcast_dyn_sub_b",
+            "kind": "sub_ty",
+            "sub": {
+              "kind": "dyn_trait",
+              "lt": "'r",
+              "trait": "Sub",
+              "trait_args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "U"
+                  }
+                }
+              ]
+            },
+            "sup": {
+              "kind": "dyn_trait",
+              "lt": "'r",
+              "trait": "TrB",
+              "trait_args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "T"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "U"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "S"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Holds"
+          },
+          {
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "name": "TrA"
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "name": "TrB"
+          },
+          {
+            "generics": {
+              "types": [
+                "T",
+                "U"
+              ]
+            },
+            "name": "Sub",
+            "supertraits": [
+              {
+                "trait": "TrA",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  }
+                ]
+              },
+              {
+                "trait": "TrB",
+                "trait_args": [
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "T"
+                    }
+                  },
+                  {
+                    "kind": "ty",
+                    "ty": {
+                      "kind": "param",
+                      "name": "U"
+                    }
+                  }
+                ]
+              }
+            ],
+            "where_clauses": [
+              {
+                "binder": {
+                  "lifetimes": [
+                    "'a"
+                  ]
+                },
+                "kind": "for_all",
+                "pred": {
+                  "kind": "trait_bound",
+                  "self_ty": {
+                    "inner": {
+                      "kind": "param",
+                      "name": "Self"
+                    },
+                    "kind": "ref",
+                    "lt": "'a"
+                  },
+                  "trait": "Holds"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 164521,
+      "issue_url": "https://github.com/rust-lang/rust/issues/164521",
+      "mechanism_class": "dyn_vtable_impossible_where_clause",
+      "rust_code": "#![forbid(unsafe_code)]\n#![allow(dead_code)]\n\ntrait Holds {}\nimpl<'a> Holds for &'a S {}\n\ntrait A<T> { fn a(&self, t: T) -> T; }\ntrait B<T, U> { fn b(&self, t: T) -> U; }\ntrait Sub<T, U>: A<T> + B<T, U> where for<'a> &'a Self: Holds {}\n\nstruct S;\nimpl<T> A<T> for S { fn a(&self, t: T) -> T { t } }\nimpl<T, U> B<T, U> for S { fn b(&self, _: T) -> U { unreachable!() } }\nimpl<T, U> Sub<T, U> for S {}\n\n#[inline(never)]\nfn upcast<'a, T, U>(x: &'a dyn Sub<T, U>) -> &'a dyn B<T, U> { x }\n\nfn transmute<T, U>(t: T) -> U { upcast::<T, U>(&S).b(t) }\n\npub fn main() {\n    let x = 5u8;\n    let addr: usize = transmute(&x);\n    println!(\"{}\", addr);\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#164521: dyn Sub<T,U> upcast with unprovable for<'a> &'a Self: Holds clause",
+      "toolchain": "stable",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![allow(dead_code)]\n\ntrait Holds {}\nimpl<'a> Holds for &'a S {}\n\ntrait A<T> { fn a(&self, t: T) -> T; }\ntrait B<T, U> { fn b(&self, t: T) -> U; }\ntrait Sub<T, U>: A<T> + B<T, U> where for<'a> &'a Self: Holds {}\n\nstruct S;\nimpl<T> A<T> for S { fn a(&self, t: T) -> T { t } }\nimpl<T, U> B<T, U> for S { fn b(&self, _: T) -> U { unreachable!() } }\nimpl<T, U> Sub<T, U> for S {}\n\n#[inline(never)]\nfn upcast<'a, T, U>(x: &'a dyn Sub<T, U>) -> &'a dyn B<T, U> { x }\n\nfn transmute<T, U>(t: T) -> U { upcast::<T, U>(&S).b(t) }\n\npub fn main() {\n    let x = 5u8;\n    let addr: usize = transmute(&x);\n    println!(\"{}\", addr);\n}\n",
+      "verbatim_sha256": "ffe10889c22a972352bf7e761f2cc46d6d661ea03c623e933c056309e58d5627",
+      "wall": "B"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "defunctionalized_model",
+      "fidelity_note": "Models #160045 at the Wall B trait-coherence layer: Rev<I> specializes SpecCollect on TrustedLen while TrustedLen has a lifetime-constrained impl and overlaps a builtin dyn TrustedLen object. Omits std::iter::Rev runtime size_hint arithmetic and unsafe trait safety contract (unrepresentable in rust_ir_v1).",
+      "id": "red_160045_ir",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Item",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "iter_ref",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "lt",
+                  "lt": "'a"
+                }
+              ],
+              "kind": "adt",
+              "name": "RefIter"
+            },
+            "trait": "Iter"
+          },
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "de_ref",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "lt",
+                  "lt": "'a"
+                }
+              ],
+              "kind": "adt",
+              "name": "RefIter"
+            },
+            "trait": "DoubleEnded"
+          },
+          {
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "tl_ref_static",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "lt",
+                  "lt": "'a"
+                }
+              ],
+              "kind": "adt",
+              "name": "RefIter"
+            },
+            "trait": "TrustedLen",
+            "where_clauses": [
+              {
+                "a": "'a",
+                "b": "'static",
+                "kind": "outlives_lt"
+              }
+            ]
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Item",
+                "ty": {
+                  "assoc": "Item",
+                  "kind": "proj",
+                  "self_ty": {
+                    "kind": "param",
+                    "name": "I"
+                  },
+                  "trait": "Iter"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "I"
+              ]
+            },
+            "id": "iter_rev",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "I"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Rev"
+            },
+            "trait": "Iter",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "I"
+                },
+                "trait": "Iter"
+              }
+            ]
+          },
+          {
+            "generics": {
+              "types": [
+                "I"
+              ]
+            },
+            "id": "tl_rev",
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "I"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Rev"
+            },
+            "trait": "TrustedLen",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "I"
+                },
+                "trait": "DoubleEnded"
+              },
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "I"
+                },
+                "trait": "TrustedLen"
+              }
+            ]
+          },
+          {
+            "builtin": true,
+            "generics": {
+              "types": [
+                "X"
+              ]
+            },
+            "id": "dyn_tl_builtin",
+            "self_ty": {
+              "kind": "dyn_trait",
+              "lt": "'static",
+              "trait": "TrustedLen"
+            },
+            "trait": "TrustedLen"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "FAST",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "I"
+              ]
+            },
+            "id": "sc_default",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "I"
+            },
+            "trait": "SpecCollect",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "I"
+                },
+                "trait": "Iter"
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "FAST",
+                "value": 1
+              }
+            ],
+            "generics": {
+              "types": [
+                "I"
+              ]
+            },
+            "id": "sc_rev_spec",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "I"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Rev"
+            },
+            "trait": "SpecCollect",
+            "where_clauses": [
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "I"
+                },
+                "trait": "DoubleEnded"
+              },
+              {
+                "kind": "trait_bound",
+                "self_ty": {
+                  "kind": "param",
+                  "name": "I"
+                },
+                "trait": "TrustedLen"
+              }
+            ]
+          }
+        ],
+        "name": "red_160045_ir",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "coh_spec_collect",
+            "kind": "check_coherence",
+            "trait": "SpecCollect"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "iter",
+                "ty": {
+                  "kind": "param",
+                  "name": "I"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "I"
+              ]
+            },
+            "name": "Rev"
+          },
+          {
+            "fields": [
+              {
+                "name": "p",
+                "ty": {
+                  "inner": {
+                    "kind": "prim",
+                    "name": "i32"
+                  },
+                  "kind": "ref",
+                  "lt": "'a"
+                }
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "name": "RefIter"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_types": [
+              {
+                "name": "Item"
+              }
+            ],
+            "name": "Iter"
+          },
+          {
+            "name": "DoubleEnded",
+            "supertraits": [
+              {
+                "trait": "Iter"
+              }
+            ]
+          },
+          {
+            "name": "TrustedLen",
+            "supertraits": [
+              {
+                "trait": "Iter"
+              }
+            ]
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "FAST",
+                "ty": "i32"
+              }
+            ],
+            "name": "SpecCollect"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 160045,
+      "issue_url": "https://github.com/rust-lang/rust/issues/160045",
+      "mechanism_class": "rev_trusted_len_dyn_spec_unsound",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Iter {\n    type Item;\n}\ntrait DoubleEnded: Iter {}\ntrait TrustedLen: Iter {}\n\nstruct Rev<I>(I);\nstruct RefIter<'a>(&'a i32);\n\nimpl<'a> Iter for RefIter<'a> {\n    type Item = i32;\n}\nimpl<'a> DoubleEnded for RefIter<'a> {}\nimpl<'a: 'static> TrustedLen for RefIter<'a> {}\n\nimpl<I: Iter> Iter for Rev<I> {\n    type Item = I::Item;\n}\nimpl<I: DoubleEnded + TrustedLen> TrustedLen for Rev<I> {}\n\ntrait SpecCollect {\n    fn fast_tag() -> i32;\n}\nimpl<I: Iter> SpecCollect for I {\n    default fn fast_tag() -> i32 { 0 }\n}\nimpl<I: DoubleEnded + TrustedLen> SpecCollect for Rev<I> {\n    fn fast_tag() -> i32 { 1 }\n}\n\nfn main() {}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#160045: Rev<I> TrustedLen specialization with dyn trait object / lifetime-gated impl",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(min_specialization)]\n\ntrait Iter {\n    type Item;\n}\ntrait DoubleEnded: Iter {}\ntrait TrustedLen: Iter {}\n\nstruct Rev<I>(I);\nstruct RefIter<'a>(&'a i32);\n\nimpl<'a> Iter for RefIter<'a> {\n    type Item = i32;\n}\nimpl<'a> DoubleEnded for RefIter<'a> {}\nimpl<'a: 'static> TrustedLen for RefIter<'a> {}\n\nimpl<I: Iter> Iter for Rev<I> {\n    type Item = I::Item;\n}\nimpl<I: DoubleEnded + TrustedLen> TrustedLen for Rev<I> {}\n\ntrait SpecCollect {\n    fn fast_tag() -> i32;\n}\nimpl<I: Iter> SpecCollect for I {\n    default fn fast_tag() -> i32 { 0 }\n}\nimpl<I: DoubleEnded + TrustedLen> SpecCollect for Rev<I> {\n    fn fast_tag() -> i32 { 1 }\n}\n\nfn main() {}\n",
+      "verbatim_sha256": "c1fc544fe333c17be011f9c817db86cbbd96ede761525ffe5532fc7fa43f908e",
+      "wall": "B"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_type_level",
+      "fidelity_note": "Encodes default type Assoc = i32 (satisfies Mark) overridden by specializing impl Tr for NoMark { type Assoc = NoMark } (violates NoMark: Mark). Rejected by W5-AssocBounds (AssocItemBoundsOk).",
+      "id": "red_164548_ir_spec_item_bound",
+      "ir": {
+        "impls": [
+          {
+            "id": "m_i32",
+            "self_ty": {
+              "kind": "prim",
+              "name": "i32"
+            },
+            "trait": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "default": true,
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "tr_def",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Assoc",
+                "ty": {
+                  "kind": "adt",
+                  "name": "NoMark"
+                }
+              }
+            ],
+            "id": "tr_bad_spec",
+            "min_specialization": true,
+            "self_ty": {
+              "kind": "adt",
+              "name": "NoMark"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "red_164548_ir_spec_item_bound",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "coh_tr",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          },
+          {
+            "expect": "fail",
+            "id": "assoc_mark_fail",
+            "kind": "trait_bound",
+            "self_ty": {
+              "assoc": "Assoc",
+              "kind": "proj",
+              "self_ty": {
+                "kind": "adt",
+                "name": "NoMark"
+              },
+              "trait": "Tr"
+            },
+            "trait": "Mark"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "name": "NoMark"
+          }
+        ],
+        "traits": [
+          {
+            "name": "Mark"
+          },
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "trait_bound",
+                    "self_ty": {
+                      "assoc": "Assoc",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "Tr"
+                    },
+                    "trait": "Mark"
+                  }
+                ],
+                "name": "Assoc"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 164548,
+      "issue_url": "https://github.com/rust-lang/rust/issues/164548",
+      "mechanism_class": "default_type_assoc_item_bound_bypass",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Mark {}\nimpl Mark for i32 {}\nstruct NoMark;\n\ntrait Tr {\n    type Assoc: Mark;\n}\nimpl<T> Tr for T {\n    default type Assoc = i32;\n}\nimpl Tr for NoMark {\n    type Assoc = NoMark;\n}\n\nfn main() {}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#164548: specializing associated type override violates trait item_bound",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait Mark {}\nimpl Mark for i32 {}\nstruct NoMark;\n\ntrait Tr {\n    type Assoc: Mark;\n}\nimpl<T> Tr for T {\n    default type Assoc = i32;\n}\nimpl Tr for NoMark {\n    type Assoc = NoMark;\n}\n\nfn main() {}\n",
+      "verbatim_sha256": "a3d664a4754bd6e663869734998ce98c6933cc361a03243d74866c534a10a24d",
+      "wall": "B"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_type_level",
+      "fidelity_note": "Encodes default type Out = &'a T violating trait item_bound Out: 'static while concrete override Out = i32 satisfies 'static. Rejected by W5-AssocBounds checking item_bounds on every default type.",
+      "id": "red_164548_ir_default_static_bound",
+      "ir": {
+        "impls": [
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "default": true,
+                "ty": {
+                  "inner": {
+                    "kind": "param",
+                    "name": "T"
+                  },
+                  "kind": "ref",
+                  "lt": "'a"
+                }
+              }
+            ],
+            "default": true,
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ],
+              "types": [
+                "T"
+              ]
+            },
+            "id": "sa_def_bad",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "param",
+                "name": "T"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "StaticAssoc"
+          },
+          {
+            "assoc_types": [
+              {
+                "assoc": "Out",
+                "ty": {
+                  "kind": "prim",
+                  "name": "i32"
+                }
+              }
+            ],
+            "generics": {
+              "lifetimes": [
+                "'a"
+              ]
+            },
+            "id": "sa_i32_ok",
+            "min_specialization": true,
+            "self_ty": {
+              "inner": {
+                "kind": "prim",
+                "name": "i32"
+              },
+              "kind": "ref",
+              "lt": "'a"
+            },
+            "trait": "StaticAssoc"
+          }
+        ],
+        "name": "red_164548_ir_default_static_bound",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "coh_sa",
+            "kind": "check_coherence",
+            "trait": "StaticAssoc"
+          },
+          {
+            "env": {
+              "assumptions": [],
+              "lifetimes": [
+                "'x"
+              ],
+              "types": []
+            },
+            "expect": "fail",
+            "id": "out_static_fail",
+            "kind": "outlives_ty",
+            "lt": "'static",
+            "ty": {
+              "assoc": "Out",
+              "kind": "proj",
+              "self_ty": {
+                "inner": {
+                  "kind": "prim",
+                  "name": "bool"
+                },
+                "kind": "ref",
+                "lt": "'x"
+              },
+              "trait": "StaticAssoc"
+            }
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_types": [
+              {
+                "item_bounds": [
+                  {
+                    "kind": "outlives_ty",
+                    "lt": "'static",
+                    "ty": {
+                      "assoc": "Out",
+                      "kind": "proj",
+                      "self_ty": {
+                        "kind": "param",
+                        "name": "Self"
+                      },
+                      "trait": "StaticAssoc"
+                    }
+                  }
+                ],
+                "name": "Out"
+              }
+            ],
+            "name": "StaticAssoc"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 164548,
+      "issue_url": "https://github.com/rust-lang/rust/issues/164548",
+      "mechanism_class": "default_type_outlives_item_bound_bypass",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait StaticAssoc {\n    type Out: 'static;\n}\nimpl<'a, T> StaticAssoc for &'a T {\n    default type Out = &'a T;\n}\nimpl<'a> StaticAssoc for &'a i32 {\n    type Out = i32;\n}\n\nfn main() {}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#164548: default type Out = &'a T violates 'static item_bound under specialization",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait StaticAssoc {\n    type Out: 'static;\n}\nimpl<'a, T> StaticAssoc for &'a T {\n    default type Out = &'a T;\n}\nimpl<'a> StaticAssoc for &'a i32 {\n    type Out = i32;\n}\n\nfn main() {}\n",
+      "verbatim_sha256": "c5ec1980bd023fcf3aab723f4f3ad30dc8a4f1b0f74c5c68beb5c33ebe452f4c",
+      "wall": "B"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Exact 1-to-1 IR encoding of canonical RFC 1210 (#31844) T: 'static specialization (rejected by W4-LtIndep: OutlivesTy fails LtFreePred).",
+      "id": "red_31844_ir_lt_bound_spec",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "S",
+                "value": false
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "is_def",
+            "min_specialization": false,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "IsStatic"
+          },
+          {
+            "assoc_consts": [
+              {
+                "name": "S",
+                "value": true
+              }
+            ],
+            "generics": {
+              "types": [
+                "T"
+              ]
+            },
+            "id": "is_static",
+            "min_specialization": false,
+            "self_ty": {
+              "kind": "param",
+              "name": "T"
+            },
+            "trait": "IsStatic",
+            "where_clauses": [
+              {
+                "kind": "outlives_ty",
+                "lt": "'static",
+                "ty": {
+                  "kind": "param",
+                  "name": "T"
+                }
+              }
+            ]
+          }
+        ],
+        "name": "red_31844_ir_lt_bound_spec",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "coh_is_static",
+            "kind": "check_coherence",
+            "trait": "IsStatic"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "S",
+                "ty": "bool"
+              }
+            ],
+            "name": "IsStatic"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 31844,
+      "issue_url": "https://github.com/rust-lang/rust/issues/31844",
+      "mechanism_class": "rfc1210_static_lifetime_dispatch",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait IsStatic {\n    fn is_static() -> bool;\n}\nimpl<T> IsStatic for T {\n    default fn is_static() -> bool { false }\n}\nimpl<T: 'static> IsStatic for T {\n    fn is_static() -> bool { true }\n}\n\nfn main() {\n    let _ = <&'static i32 as IsStatic>::is_static();\n}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#31844: RFC 1210 lifetime-bound specialization impl<T: 'static> over impl<T>",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\ntrait IsStatic {\n    fn is_static() -> bool;\n}\nimpl<T> IsStatic for T {\n    default fn is_static() -> bool { false }\n}\nimpl<T: 'static> IsStatic for T {\n    fn is_static() -> bool { true }\n}\n\nfn main() {\n    let _ = <&'static i32 as IsStatic>::is_static();\n}\n",
+      "verbatim_sha256": "059fe5079343d6074fa6f9a9e6588a8953e82b18da32d213fa754bace26db9c2",
+      "wall": "B"
+    },
+    {
+      "category": "min_specialization",
+      "edition": "2021",
+      "expected_oracle_class": "reject",
+      "fidelity_class": "faithful_verbatim",
+      "fidelity_note": "Exact 1-to-1 IR encoding of RFC 1210 (#31844) non-lattice sibling overlap without MGU meet impl Pair<i32, i32> (contrast with gwb_10_lattice_pair_meet).",
+      "id": "red_31844_ir_diamond_no_meet",
+      "ir": {
+        "impls": [
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 0
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A",
+                "B"
+              ]
+            },
+            "id": "top",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "A"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "B"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 1
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "A"
+              ]
+            },
+            "id": "right_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "A"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          },
+          {
+            "assoc_consts": [
+              {
+                "default": true,
+                "name": "K",
+                "value": 2
+              }
+            ],
+            "default": true,
+            "generics": {
+              "types": [
+                "B"
+              ]
+            },
+            "id": "left_i32",
+            "min_specialization": true,
+            "self_ty": {
+              "args": [
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "prim",
+                    "name": "i32"
+                  }
+                },
+                {
+                  "kind": "ty",
+                  "ty": {
+                    "kind": "param",
+                    "name": "B"
+                  }
+                }
+              ],
+              "kind": "adt",
+              "name": "Pair"
+            },
+            "trait": "Tr"
+          }
+        ],
+        "name": "red_31844_ir_diamond_no_meet",
+        "obligations": [
+          {
+            "expect": "fail",
+            "id": "coh_diamond",
+            "kind": "check_coherence",
+            "trait": "Tr"
+          }
+        ],
+        "schema": "rust_ir_v1",
+        "structs": [
+          {
+            "fields": [
+              {
+                "name": "a",
+                "ty": {
+                  "kind": "param",
+                  "name": "A"
+                }
+              },
+              {
+                "name": "b",
+                "ty": {
+                  "kind": "param",
+                  "name": "B"
+                }
+              }
+            ],
+            "generics": {
+              "types": [
+                "A",
+                "B"
+              ]
+            },
+            "name": "Pair"
+          }
+        ],
+        "traits": [
+          {
+            "assoc_consts": [
+              {
+                "name": "K",
+                "ty": "i32"
+              }
+            ],
+            "name": "Tr"
+          }
+        ]
+      },
+      "ir_scope": "ir",
+      "issue": 31844,
+      "issue_url": "https://github.com/rust-lang/rust/issues/31844",
+      "mechanism_class": "rfc1210_missing_lattice_meet",
+      "rust_code": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\nstruct Pair<A, B>(A, B);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<A, B> Tr for Pair<A, B> {\n    default fn tag() -> i32 { 0 }\n}\nimpl<A> Tr for Pair<A, i32> {\n    default fn tag() -> i32 { 1 }\n}\nimpl<B> Tr for Pair<i32, B> {\n    default fn tag() -> i32 { 2 }\n}\n\nfn main() {}\n",
+      "rust_flags": [],
+      "title": "rust-lang/rust#31844: RFC 1210 diamond overlap Pair<A,i32> vs Pair<i32,B> missing meet impl",
+      "toolchain": "nightly",
+      "verbatim_rs": "#![forbid(unsafe_code)]\n#![feature(specialization)]\n#![allow(incomplete_features)]\n\nstruct Pair<A, B>(A, B);\n\ntrait Tr {\n    fn tag() -> i32;\n}\nimpl<A, B> Tr for Pair<A, B> {\n    default fn tag() -> i32 { 0 }\n}\nimpl<A> Tr for Pair<A, i32> {\n    default fn tag() -> i32 { 1 }\n}\nimpl<B> Tr for Pair<i32, B> {\n    default fn tag() -> i32 { 2 }\n}\n\nfn main() {}\n",
+      "verbatim_sha256": "55c3cfc0c76957bbbb283867065e4c1eaae1539434ae9743b81771b389f62a24",
+      "wall": "B"
+    }
+  ],
+  "ir_count": 6,
+  "schema": "rust_ty_zoo_red_v1",
+  "version": "1.0.0",
+  "wall_a_count": 0,
+  "wall_b_count": 6
+}
