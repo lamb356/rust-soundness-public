@@ -7,6 +7,8 @@ Pure core **Lean `v4.34.0`** (zero Mathlib, zero `sorry`) formalization and exec
 - **Wall C (Productive Coinduction & Opaque/Associated-Type Non-Circularity):** Five-invariant calculus (`C1-ProductiveStep`..`C5-WallABCComposition`) with formal `StepKind` productivity classification, guarded recursive ADT auto-trait coinduction, strictly decreasing `AssocDepAcyclic`, and step-indexed `AutoValidGfp`.
 - **Wall D (Core NLL / Polonius Borrowck CFG Soundness):** Four-invariant CFG borrow-checking & Polonius calculus (`D1-TwoPhaseReachability`..`D4-PoloniusExactOriginPropagation`) over `rust_cfg_v1` with concrete operational CFG memory semantics (`CfgState`, `evalPlace`, `.stuck`) and multi-step safety.
 
+A 26-module slice of this suite also serves as the `rs26` benchmark for [`lamb-kernel`](https://github.com/lamb356/lamb-kernel-public), a fast Lean 4 type-checking kernel and incremental edit daemon in Rust.
+
 ## Quickstart
 
 Requires `elan` with Lean `v4.34.0` (pinned in `lean-toolchain`) and Python 3.11+.
